@@ -7513,6 +7513,23 @@ main {
 </div>
 </div>
 </div>
+</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=92bd66f7-ea6a-4408-806b-d6791e21be08">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [33]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">math</span>
+<span class="kn">import</span> <span class="nn">time</span>
+<span class="kn">import</span> <span class="nn">random</span>
+<span class="kn">import</span> <span class="nn">sys</span><span class="p">;</span> <span class="n">sys</span><span class="o">.</span><span class="n">set_int_max_str_digits</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
 </div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=08c361ac-1879-46c9-b232-44dd10e8a679">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8658,70 +8675,6 @@ This is comparable to a <a href="./vis/modulo_clock.html">clock</a>.</p>
 </div>
 </div>
 </div>
-</div></div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bf0f5abb-c71a-45e1-a7e3-c62dd399a0fd">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Exponentiation (power of) some value modulo $ n $ e.g., $ 2^4 \mod 15 $</p>
-</div>
-</div>
-</div>
-</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=99d35204-9986-4004-bc2f-ec5d59607f9e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [50]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="mi">2</span><span class="o">**</span><span class="mi">4</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[50]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>16</pre>
-</div>
-</div>
-</div>
-</div>
-</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87e0eedb-60b1-4d14-987d-3d4686e239ab">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [51]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># python build in</span>
-<span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">15</span><span class="p">)</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[51]:</div>
-<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>1</pre>
-</div>
-</div>
-</div>
-</div>
 </div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6935010f-039c-4d81-aeab-a10510962483">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -8729,7 +8682,7 @@ This is comparable to a <a href="./vis/modulo_clock.html">clock</a>.</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Integers-modulo-$n$">Integers modulo $n$<a class="anchor-link" href="#Integers-modulo-$n$">¶</a></h3><p><a id="mod"></a></p>
+<h3 id="Integers-modulo-$N$">Integers modulo $N$<a class="anchor-link" href="#Integers-modulo-$N$">¶</a></h3><p><a id="mod"></a></p>
 </div>
 </div>
 </div>
@@ -8741,11 +8694,11 @@ This is comparable to a <a href="./vis/modulo_clock.html">clock</a>.</p>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
-<li>set of integers modulo $n$: $$ \mathbb{Z}_n=\{0,1,2,...,n-1\} $$</li>
+<li>set of integers modulo $N$: $$ \mathbb{Z}_N=\{0,1,2,...,N-1\} $$</li>
 <li>sometimes also denoted as $ \mathbb{Z}/n\mathbb{Z} $, which stands for $ \mathbb{Z} $ without all multiples of $ n $</li>
 </ul>
 <p><strong>Example:</strong>
-If $n=15$ then
+If $N=15$ then
 $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 </div>
 </div>
@@ -8781,10 +8734,10 @@ $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [44]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">Zn</span><span class="o">.</span><span class="n">list</span><span class="p">()</span> <span class="c1"># list all elements</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">Zn</span><span class="o">.</span><span class="n">list</span><span class="p">()</span> <span class="c1"># list all elements where n=15</span>
 </pre></div>
 </div>
 </div>
@@ -8795,7 +8748,7 @@ $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[44]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[27]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]</pre>
 </div>
@@ -8807,7 +8760,7 @@ $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [45]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">Zn</span><span class="o">.</span><span class="n">order</span><span class="p">()</span> <span class="c1"># number of elements </span>
@@ -8821,7 +8774,7 @@ $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[45]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[28]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>15</pre>
 </div>
@@ -8835,7 +8788,7 @@ $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Integers-modulo-$n$">Integers modulo $n$<a class="anchor-link" href="#Integers-modulo-$n$">¶</a></h3>
+<h3 id="Integers-modulo-$N$">Integers modulo $N$<a class="anchor-link" href="#Integers-modulo-$N$">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8896,10 +8849,10 @@ $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [48]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">Zn</span><span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="mi">3</span><span class="p">)</span> <span class="c1"># result in the set of integers mod n</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">Zn</span><span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="mi">3</span><span class="p">)</span> <span class="o">==</span> <span class="mi">6</span><span class="o">*</span><span class="mi">3</span> <span class="o">%</span> <span class="mi">15</span> <span class="o">==</span> <span class="mi">3</span> <span class="c1"># result in the set of integers mod n</span>
 </pre></div>
 </div>
 </div>
@@ -8910,9 +8863,9 @@ $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[48]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[25]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>3</pre>
+<pre>True</pre>
 </div>
 </div>
 </div>
@@ -8922,10 +8875,10 @@ $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [55]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">Zn</span><span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="mi">8</span><span class="p">)</span> <span class="c1"># equivalent result in set of int. mod n</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">Zn</span><span class="p">(</span><span class="mi">6</span><span class="o">*</span><span class="mi">8</span><span class="p">)</span> <span class="o">==</span> <span class="mi">6</span><span class="o">*</span><span class="mi">8</span> <span class="o">%</span> <span class="mi">15</span> <span class="o">==</span> <span class="mi">3</span> <span class="c1"># equivalent result in set of int. mod n</span>
 </pre></div>
 </div>
 </div>
@@ -8936,9 +8889,9 @@ $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[55]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[26]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>3</pre>
+<pre>True</pre>
 </div>
 </div>
 </div>
@@ -8950,7 +8903,7 @@ $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>If we want to refer to the remainder we write $[ 6 \cdot 3 \mod 15 ] = [ 6 \cdot 8 \mod 15 ] = [ 3 \mod 15 ]$</p>
+<p>If we want to refer explicitly to the remainder (in this case 3) we write $[ 6 \cdot 3 \mod 15 ] = [ 6 \cdot 8 \mod 15 ] = [ 3 \mod 15 ]$</p>
 </div>
 </div>
 </div>
@@ -8963,12 +8916,12 @@ $ \mathbb{Z}_n=\{0,1,2,3,4,5,6,7,8,9,10,11,12,13,14\} $</p>
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>This <em>congruence</em> modulo $n$ is denoted by
 $$ 
-6 \cdot 3 \equiv 3 \pmod{15} 
+18 \equiv 3 \pmod{15} 
 $$</p>
 </div>
 </div>
 </div>
-</div></div></section><section>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1fb28c6e-37d5-4c4f-abc1-71969c979046">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9021,42 +8974,60 @@ $$</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4fb3c334-581d-4343-b7f2-ff73e502171c">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=141f69bb-12af-41d1-ba7c-6363c18bb33b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [106]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 36 and 21 are congruent mod 15, since 15 divides 36 - 21 = 15</span>
-<span class="c1"># but [21 mod 15] = 6 is not 36</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"36 % 15 = 21 % 15 = </span><span class="si">{</span><span class="mi">21</span><span class="o">%</span><span class="mi">15</span><span class="si">}</span><span class="s2">      "</span><span class="p">);</span> <span class="k">assert</span> <span class="mi">36</span> <span class="o">%</span> <span class="mi">15</span> <span class="o">==</span> <span class="mi">21</span> <span class="o">%</span> <span class="mi">15</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(36 - 21) % 15    = </span><span class="si">{</span><span class="p">(</span><span class="mi">36</span><span class="o">-</span><span class="mi">21</span><span class="p">)</span><span class="o">%</span><span class="mi">15</span><span class="si">}</span><span class="s2"> "</span><span class="p">);</span> <span class="k">assert</span> <span class="p">(</span><span class="mi">36</span> <span class="o">-</span> <span class="mi">21</span><span class="p">)</span> <span class="o">%</span> <span class="mi">15</span> <span class="o">==</span> <span class="mi">0</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(21 - 36) % 15    = -15 % 15 = 0 "</span><span class="p">);</span> <span class="k">assert</span> <span class="p">(</span><span class="mi">21</span> <span class="o">-</span> <span class="mi">36</span><span class="p">)</span> <span class="o">%</span> <span class="mi">15</span> <span class="o">==</span> <span class="mi">0</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(21 % 15)         = </span><span class="si">{</span><span class="mi">21</span><span class="o">%</span><span class="mi">15</span><span class="si">}</span><span class="s2"> != 36"</span><span class="p">);</span> <span class="k">assert</span> <span class="p">(</span><span class="mi">21</span> <span class="o">%</span> <span class="mi">15</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">36</span>
-</pre></div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Congruence modulo $ N $ is an <em><a href="https://en.wikipedia.org/wiki/Equivalence_relation">equivalence relation</a></em>, thus it is:</p>
 </div>
 </div>
 </div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e59dd1e8-403b-4084-b145-09b703d9fa44">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>36 % 15 = 21 % 15 = 6      
-(36 - 21) % 15    = 0 
-(21 - 36) % 15    = -15 % 15 = 0 
-(21 % 15)         = 6 != 36
-</pre>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>reflexive</strong> (equal to it self)
+$$ a \equiv a \pmod N $$</li>
+</ul>
 </div>
 </div>
 </div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3fa4a478-59ae-479b-9fce-8d32d11dd444">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-</div></section><section>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>symmetric</strong>
+$$ a \equiv b \pmod N \implies b \equiv a \pmod N $$</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c41020f-0a6b-4d56-b403-d35302f6dc18">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>transitive</strong>
+$$ \texttt{if  } a \equiv b \pmod N \texttt{  and  } b \equiv c \pmod N \texttt{ then } a \equiv c \pmod N $$</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=693066e6-17d9-412e-9a8a-813c0bafec7e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9066,8 +9037,30 @@ $$</p>
 <h3 id="Reduce-then-compute">Reduce then compute<a class="anchor-link" href="#Reduce-then-compute">¶</a></h3><p>Congruence modulo $ N $ respects addition, subtraction and multiplication: if $ a \equiv a' \pmod N $ and $ b \equiv b' \pmod N $ then
 $$
 a + b \equiv a' + b' \pmod N \qquad a - b \equiv a' - b' \pmod N \qquad a \cdot b \equiv a' \cdot b' \pmod N
-$$
-Hence we can <em>"reduce and then add/multiply"</em> instead of <em>"add/multiply and then reduce"</em>, which keeps all intermediate numbers smaller than $ N $.</p>
+$$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=006b00bd-fd2d-4bbd-97c3-e5aaf19187c0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div style="background-color:#e7f1ff; color:#052c65; padding:10px 14px; border-left:5px solid #0d6efd; border-radius:4px">
+We can <span style="font-style:italic;">reduce and then add/multiply</span> instead of <span style="font-style:italic;">add/multiply and then reduce</span>, which keeps all intermediate numbers smaller than $ N $
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2d8ff9f7-afd3-4883-b0ad-20705f86c790">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Example</strong> ([<a href="https://www.cs.umd.edu/~jkatz/imc.html">ITMC</a>] Example 8.5): compute $ [1093028 \cdot 190301 \bmod 100] $
 $$
 1093028 \cdot 190301 \equiv 28 \cdot 1 = 28 \pmod{100}
@@ -9075,12 +9068,12 @@ $$</p>
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e184ff38-4f8d-4691-b006-3a780672ceb4">
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e184ff38-4f8d-4691-b006-3a780672ceb4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [107]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">N</span> <span class="o">=</span> <span class="mi">1093028</span><span class="p">,</span> <span class="mi">190301</span><span class="p">,</span> <span class="mi">100</span>
@@ -9095,7 +9088,7 @@ $$</p>
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[107]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[31]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>True</pre>
 </div>
@@ -9148,8 +9141,108 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Modular-exponentiation">Modular exponentiation<a class="anchor-link" href="#Modular-exponentiation">¶</a></h2><p><a id="sqm"></a>
-How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N $ are large numbers, e.g., 2048-bit as in RSA or Diffie-Hellman?</p>
+<h2 id="Modular-exponentiation">Modular exponentiation<a class="anchor-link" href="#Modular-exponentiation">¶</a></h2>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a591a12-401a-4daf-ab8e-e26613a98f67">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Exponentiation (power of) some value modulo $ n $ e.g., $ 2^4 \mod 15 $</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=99d35204-9986-4004-bc2f-ec5d59607f9e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [45]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="mi">2</span><span class="o">**</span><span class="mi">4</span> 
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[45]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>16</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b5f42e17-db90-406f-b660-11ebe8b088e0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [46]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="mi">2</span><span class="o">**</span><span class="mi">4</span> <span class="o">%</span> <span class="mi">15</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[46]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>1</pre>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87e0eedb-60b1-4d14-987d-3d4686e239ab">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [47]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">pow</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="mi">4</span><span class="p">,</span><span class="mi">15</span><span class="p">)</span> <span class="c1"># python build in </span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[47]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>1</pre>
+</div>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8aa6e1a5-e108-4276-ba23-e5fa3366815b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Modular-exponentiation">Modular exponentiation<a class="anchor-link" href="#Modular-exponentiation">¶</a></h3><p><a id="sqm"></a>
+How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N $ are large numbers, e.g., 2048-bit as in RSA or Diffie-Hellman, and why is there a special <code>pow()</code> function for it?</p>
 </div>
 </div>
 </div>
@@ -9160,38 +9253,152 @@ How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Naive:</strong></p>
+<p><span style="color:red; font-weight:bold;"><strong>Naive modular exponentiation:</strong></span></p>
 <ul>
 <li>Multiply $ a $ with itself $ e - 1 $ times and reduce afterwards</li>
-<li>Around $2^{266}$ atoms in the observable universe, can't do $2^{2047}$ multiplications!</li>
-<li>Even a naive python impl. internally does not compute $a^e$ with $e − 1$ multiplications (it already uses <em>square-and-multiply</em>). The problem is that it never reduces mod $N$, so the operands double in size with every squaring.</li>
 </ul>
 </div>
 </div>
 </div>
-</div></div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7d930faa-73c5-418e-ac6d-cf7cfa1c54e6">
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=ae851196-6088-40e0-85c2-a6614fd60bb6">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [125]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">naive_mod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">N</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span><span class="o">**</span><span class="n">e</span> <span class="o">%</span> <span class="n">N</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e31b8138-c525-40bd-a15a-191000276cc8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<ul>
-<li>$ a^e $ has about $ e \cdot \|a\| $ bits and requires that amout of storage</li>
-<li>$\ell = \|e\|$ then $e \approx 2^\ell$, so $\|a^e\| \approx 2^\ell \cdot \|a\| $,  which is <em>exponential</em> in $\ell$</li>
-<li>a $2048$ bit base $ a $ raised by a $ 16 $ bit exponent $ e$  already requires <code>16 MiB</code></li>
-</ul>
+<h3 id="Modular-exponentiation">Modular exponentiation<a class="anchor-link" href="#Modular-exponentiation">¶</a></h3>
 </div>
 </div>
 </div>
-</div></div><div class="fragment">
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8eec98d8-9421-4ac7-9e8e-f8532f89414f">
+</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=461aff69-8acf-450c-9ca0-7be7990b1668">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><strong>Efficient:</strong> reduce after every multiplication (<em>reduce, then multiply</em>) and use the binary representation of $ e $ → <em>square-and-multiply</em></p>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [96]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">naive_mod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">N</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span><span class="o">**</span><span class="n">e</span> <span class="o">%</span> <span class="n">N</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=5a242cd4-da1c-40bb-b7a4-505d0501da93">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [153]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<span class="c1"># get 2048 bit numbers as base and exponent, as common in cryptography</span>
+<span class="n">N</span><span class="o">=</span><span class="n">random</span><span class="o">.</span><span class="n">getrandbits</span><span class="p">(</span><span class="mi">2048</span><span class="p">)</span><span class="o">|</span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">2047</span><span class="p">)</span><span class="o">|</span><span class="mi">1</span> <span class="c1"># get 2048 random bits and ensure first and last is 1 </span>
+<span class="n">a</span><span class="o">=</span><span class="n">random</span><span class="o">.</span><span class="n">getrandbits</span><span class="p">(</span><span class="mi">2048</span><span class="p">)</span><span class="o">|</span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">2047</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3aca5663-706d-4f0a-82f4-b027b3c5ca79">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [154]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">%</span><span class="k">time</span> result = naive_mod(a,2**8-1,N) # 8 bit exponent
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>CPU times: user 2.66 ms, sys: 0 ns, total: 2.66 ms
+Wall time: 2.66 ms
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c71ba784-2897-4212-8fe5-2c147f473002">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [155]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">%</span><span class="k">time</span> result = naive_mod(a,2**16-1,N) # 16 bit exponent
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>CPU times: user 1.01 s, sys: 6.86 ms, total: 1.01 s
+Wall time: 1 s
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a8b060e8-8ee2-4d5d-b632-8dcb0077355c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [156]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">%</span><span class="k">time</span> result = naive_mod(a,2**19-1,N) # 18 bit exponent
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>CPU times: user 4.44 s, sys: 69 ms, total: 4.51 s
+Wall time: 4.47 s
+</pre>
+</div>
 </div>
 </div>
 </div>
@@ -9206,12 +9413,23 @@ How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e7eb7569-e6b7-40bf-a86e-6c7dc90c7d61">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=140fd057-2e13-49c0-b66c-b35e6c7d13e2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Around $2^{272}$ atoms in the observable universe, can't do $2^{2047}$ multiplications!</p>
+</div>
+</div>
+</div>
+</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e7eb7569-e6b7-40bf-a86e-6c7dc90c7d61">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [168]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [159]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="mi">2</span><span class="o">**</span><span class="mi">272</span> <span class="c1"># atoms in the observable universe</span>
@@ -9225,22 +9443,22 @@ How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[168]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[159]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>7588550360256754183279148073529370729071901715047420004889892225542594864082845696</pre>
 </div>
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b4d120ed-1cab-4a56-a380-ef56df04c3f1">
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b4d120ed-1cab-4a56-a380-ef56df04c3f1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [169]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [161]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="mi">2</span><span class="o">**</span><span class="mi">2048</span> <span class="c1"># a 20248 bit number used as base and exponent in crypto</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="mi">2</span><span class="o">**</span><span class="mi">2047</span> <span class="c1"># a 2048 bit number used as base and exponent in crypto</span>
 </pre></div>
 </div>
 </div>
@@ -9251,63 +9469,22 @@ How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[169]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[161]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>32317006071311007300714876688669951960444102669715484032130345427524655138867890893197201411522913463688717960921898019494119559150490921095088152386448283120630877367300996091750197750389652106796057638384067568276792218642619756161838094338476170470581645852036305042887575891541065808607552399123930385521914333389668342420684974786564569494856176035326322058077805659331026192708460314150258592864177116725943603718461857357598351152301645904403697613233287231227125684710820209725157101726931323469678542580656697935045997268352998638215525166389437335543602135433229604645318478604952148193555853611059596230656</pre>
+<pre>16158503035655503650357438344334975980222051334857742016065172713762327569433945446598600705761456731844358980460949009747059779575245460547544076193224141560315438683650498045875098875194826053398028819192033784138396109321309878080919047169238085235290822926018152521443787945770532904303776199561965192760957166694834171210342487393282284747428088017663161029038902829665513096354230157075129296432088558362971801859230928678799175576150822952201848806616643615613562842355410104862578550863465661734839271290328348967522998634176499319107762583194718667771801067716614802322659239302476074096777926805529798115328</pre>
 </div>
 </div>
 </div>
 </div>
-</div></div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d1698897-f852-49be-ad5e-5dd5f60ffeca">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Modular-exponentiation">Modular exponentiation<a class="anchor-link" href="#Modular-exponentiation">¶</a></h3>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=65d32994-7758-4e13-aad7-8e46b97c7061">
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=00f8534b-d416-4e7f-94f7-2ce9300bd474">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [163]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [158]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Small example</span>
-<span class="n">a</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">N</span><span class="o">=</span><span class="mi">7</span><span class="p">,</span><span class="mi">13</span><span class="p">,</span><span class="mi">15</span>
-<span class="n">x</span><span class="o">=</span><span class="n">a</span><span class="o">**</span><span class="n">e</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"x:"</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="s2">"x bitlen:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">bit_length</span><span class="p">(),</span> <span class="s2">"result: "</span><span class="p">,</span><span class="n">x</span><span class="o">%</span><span class="k">N</span>, x%N == pow(a,e,N))
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>x: 96889010407 x bitlen: 37 result:  7 True
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bb538279-7492-4cd9-a5a6-8ba886a05e32">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [122]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">2048</span><span class="p">)</span><span class="o">**</span><span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="mi">2048</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="o">%</span><span class="k">time</span> result = naive_mod(a,2**2048-1,N) # 2048 bit exponent
 </pre></div>
 </div>
 </div>
@@ -9323,8 +9500,11 @@ How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N
 <pre>
 <span class="ansi-red-fg">---------------------------------------------------------------------------</span>
 <span class="ansi-red-fg">OverflowError</span>                             Traceback (most recent call last)
-<span class="ansi-green-fg">/tmp/ipykernel_53/3933108692.py</span> in <span class="ansi-cyan-fg">&lt;module&gt;</span>
-<span class="ansi-green-fg">----&gt; 1</span><span class="ansi-red-fg"> </span><span class="ansi-blue-fg">(</span>Integer<span class="ansi-blue-fg">(</span><span class="ansi-cyan-fg">2</span><span class="ansi-blue-fg">)</span><span class="ansi-blue-fg">**</span>Integer<span class="ansi-blue-fg">(</span><span class="ansi-cyan-fg">2048</span><span class="ansi-blue-fg">)</span><span class="ansi-blue-fg">)</span><span class="ansi-blue-fg">**</span><span class="ansi-blue-fg">(</span>Integer<span class="ansi-blue-fg">(</span><span class="ansi-cyan-fg">2</span><span class="ansi-blue-fg">)</span><span class="ansi-blue-fg">**</span>Integer<span class="ansi-blue-fg">(</span><span class="ansi-cyan-fg">2048</span><span class="ansi-blue-fg">)</span><span class="ansi-blue-fg">)</span>
+<span class="ansi-green-fg">&lt;timed exec&gt;</span> in <span class="ansi-cyan-fg">&lt;module&gt;</span>
+
+<span class="ansi-green-fg">/tmp/ipykernel_51/404219793.py</span> in <span class="ansi-cyan-fg">naive_mod</span><span class="ansi-blue-fg">(a, e, N)</span>
+<span class="ansi-green-intense-fg ansi-bold">      1</span> <span class="ansi-green-fg">def</span> naive_mod<span class="ansi-blue-fg">(</span>a<span class="ansi-blue-fg">,</span>e<span class="ansi-blue-fg">,</span>N<span class="ansi-blue-fg">)</span><span class="ansi-blue-fg">:</span>
+<span class="ansi-green-fg">----&gt; 2</span><span class="ansi-red-fg">     </span><span class="ansi-green-fg">return</span> a<span class="ansi-blue-fg">**</span>e <span class="ansi-blue-fg">%</span> N
 
 <span class="ansi-green-fg">/usr/lib/python3/dist-packages/sage/rings/integer.pyx</span> in <span class="ansi-cyan-fg">sage.rings.integer.Integer.__pow__ (build/cythonized/sage/rings/integer.c:14511)</span><span class="ansi-blue-fg">()</span>
 <span class="ansi-green-intense-fg ansi-bold">   2149</span> 
@@ -9346,6 +9526,59 @@ How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N
 </div>
 </div>
 </div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e55e37ec-d331-419b-be99-9d672acad6d0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Modular-exponentiation">Modular exponentiation<a class="anchor-link" href="#Modular-exponentiation">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b90af283-d661-45a0-abf3-bf95b9860565">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [96]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">naive_mod</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">N</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span><span class="o">**</span><span class="n">e</span> <span class="o">%</span> <span class="n">N</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0baa3969-b05d-4051-adf4-9f9867cdc6e9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Even a naive python impl. internally does not compute $a^e$ with $e − 1$ multiplications (it already uses <em>square-and-multiply</em>). The problem is this code <strong>only reduces mod $N$ at the end</strong>, so the operands double in size with every squaring.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7d930faa-73c5-418e-ac6d-cf7cfa1c54e6">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><span style="color:red; font-weight:bold;"><strong>Naive modular exponentiation:</strong></span></p>
+<ul>
+<li>$ a^e $ has about $ e \cdot \|a\| $ bits and requires that amout of storage</li>
+<li>$\ell = \|e\|$ then $e \approx 2^\ell$, so $\|a^e\| \approx 2^\ell \cdot \|a\| $,  which is <em>exponential</em> in $\ell$</li>
+<li>a $2048$ bit base $ a $ raised by a $ 16 $ bit exponent $ e$  already requires <code>16 MiB</code></li>
+</ul>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7015d411-b78a-4bde-ba2f-36594920f20b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9356,26 +9589,35 @@ How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N
 </div>
 </div>
 </div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cb4e055d-80de-4273-bc72-d2af47a46116">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Efficient:</strong> Reduce after every multiplication (<em>reduce, then multiply</em>) and use the binary representation of $ e $ → <em>square-and-multiply</em>. This is done in the <code>pow(a,e,N)</code> function.</p>
+</div>
+</div>
+</div>
 </div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6ce56068-ed1d-411b-91b0-39a57b3866a8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [172]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [43]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">time</span><span class="o">,</span> <span class="nn">random</span><span class="o">,</span> <span class="nn">sys</span><span class="p">;</span> <span class="n">sys</span><span class="o">.</span><span class="n">set_int_max_str_digits</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
-<span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
 <span class="n">N</span><span class="o">=</span><span class="n">random</span><span class="o">.</span><span class="n">getrandbits</span><span class="p">(</span><span class="mi">2048</span><span class="p">)</span><span class="o">|</span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">2047</span><span class="p">)</span><span class="o">|</span><span class="mi">1</span>
 <span class="n">a</span><span class="o">=</span><span class="n">random</span><span class="o">.</span><span class="n">getrandbits</span><span class="p">(</span><span class="mi">2048</span><span class="p">)</span><span class="o">|</span><span class="p">(</span><span class="mi">1</span><span class="o">&lt;&lt;</span><span class="mi">2047</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"e bits, x bits, x size, time exp., time reduce, pow() time"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"exp. bits, x bits, x size, time exp., time reduce, pow() time"</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">ebits</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span><span class="mi">12</span><span class="p">,</span><span class="mi">14</span><span class="p">,</span><span class="mi">16</span><span class="p">]:</span>
     <span class="n">e</span><span class="o">=</span><span class="mi">2</span><span class="o">**</span><span class="n">ebits</span>
     <span class="n">t</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">x</span><span class="o">=</span><span class="n">a</span><span class="o">**</span><span class="n">e</span><span class="p">;</span> <span class="n">t1</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="o">-</span><span class="n">t</span>
     <span class="n">t</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">r</span><span class="o">=</span><span class="n">x</span><span class="o">%</span><span class="k">N</span>; t2=time.perf_counter()-t
     <span class="n">t</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">();</span> <span class="n">p</span><span class="o">=</span><span class="nb">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">N</span><span class="p">);</span> <span class="n">t3</span><span class="o">=</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="o">-</span><span class="n">t</span>
-    <span class="k">assert</span> <span class="n">r</span><span class="o">==</span><span class="n">p</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">ebits</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">bit_length</span><span class="p">()</span><span class="si">:</span><span class="s2">13</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">bit_length</span><span class="p">()</span><span class="o">/</span><span class="mi">8</span><span class="o">/</span><span class="mi">2</span><span class="o">**</span><span class="mi">20</span><span class="p">)</span><span class="si">:</span><span class="s2"> 2.2f</span><span class="si">}</span><span class="s2"> MiB"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">s"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">t2</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">s"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\t</span><span class="s2">pow: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">t3</span><span class="p">)</span><span class="o">*</span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">ms"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">r</span><span class="o">==</span><span class="n">p</span><span class="p">;</span> <span class="nb">print</span><span class="p">(</span><span class="n">ebits</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">bit_length</span><span class="p">()</span><span class="si">:</span><span class="s2">11</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">bit_length</span><span class="p">()</span><span class="o">/</span><span class="mi">8</span><span class="o">/</span><span class="mi">2</span><span class="o">**</span><span class="mi">20</span><span class="p">)</span><span class="si">:</span><span class="s2"> 02.2f</span><span class="si">}</span><span class="s2"> MiB"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">t1</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">s"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">t2</span><span class="p">)</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">s"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="se">\t</span><span class="s2">pow: </span><span class="si">{</span><span class="nb">float</span><span class="p">(</span><span class="n">t3</span><span class="p">)</span><span class="o">*</span><span class="mf">1e3</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">ms"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -9388,24 +9630,24 @@ How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>e bits, x bits, x size, time exp., time reduce, pow() time
-10       2096704  0.25 MiB 0.0036s 0.0008s 	pow: 0.0629ms
-12       8386815  1.00 MiB 0.0150s 0.0031s 	pow: 0.0665ms
-14      33547258  4.00 MiB 0.0837s 0.0129s 	pow: 0.0748ms
-16     134189031  16.00 MiB 0.3951s 0.0505s 	pow: 0.0736ms
+<pre>exp. bits, x bits, x size, time exp., time reduce, pow() time
+10     2096704  0.25 MiB 0.0082s 0.0016s 	pow: 0.0926ms
+12     8386815  1.00 MiB 0.0315s 0.0064s 	pow: 0.1080ms
+14    33547258  4.00 MiB 0.1705s 0.0254s 	pow: 0.1128ms
+16   134189031  16.00 MiB 0.8202s 0.1068s 	pow: 0.1128ms
 </pre>
 </div>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2cbb23dc-0b37-4a25-ba34-4d93f4f23d24">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Square-and-multiply">Square-and-multiply<a class="anchor-link" href="#Square-and-multiply">¶</a></h3><p>Write the exponent in binary $ e = (e_{n-1} \dots e_1 e_0)_2 = \sum_{i=0}^{n-1} e_i 2^i $, then $ a^{e} = \prod_{i \,:\, e_i = 1} a^{2^i} $. Starting with the most significant bit:</p>
+<h2 id="Square-and-multiply">Square-and-multiply<a class="anchor-link" href="#Square-and-multiply">¶</a></h2><p>Write the exponent in binary $ e = (e_{n-1} \dots e_1 e_0)_2 = \sum_{i=0}^{n-1} e_i 2^i $, then $ a^{e} = \prod_{i \,:\, e_i = 1} a^{2^i} $. Starting with the most significant bit:</p>
 </div>
 </div>
 </div>
@@ -9454,7 +9696,7 @@ How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="Square-and-multiply">Square-and-multiply<a class="anchor-link" href="#Square-and-multiply">¶</a></h4>
+<h3 id="Square-and-multiply-code">Square-and-multiply code<a class="anchor-link" href="#Square-and-multiply-code">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9495,7 +9737,7 @@ How can we compute $ [a^e \bmod N] $ (<code>pow(a,e,N)</code>), if $ e $ and $ N
 <th style="text-align:left">square in every step</th>
 <th style="text-align:center">multiply only if $ e_i = 1 $</th>
 <th style="text-align:center">result</th>
-<th style="text-align:center">result equals</th>
+<th style="text-align:center">result as exponentiation</th>
 </tr>
 </thead>
 <tbody>
@@ -9621,7 +9863,7 @@ bit = 1  r = 3
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Square-and-multiply-and-side-channels">Square-and-multiply and side channels<a class="anchor-link" href="#Square-and-multiply-and-side-channels">¶</a></h3>
+<h3 id="Square-and-multiply-side-channels">Square-and-multiply side channels<a class="anchor-link" href="#Square-and-multiply-side-channels">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9632,13 +9874,26 @@ bit = 1  r = 3
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The <em>multiply</em> step is only executed if the current exponent bit is $ 1 $. If the exponent is <strong>secret</strong> (e.g., the RSA decryption exponent $ d $ or a Diffie-Hellman secret key), the running time or power consumption of each loop iteration leaks the bits of the exponent (<em>timing</em> and <em>simple power analysis</em> attacks).</p>
+<p>The <em>multiply</em> step is only executed if the current exponent bit is $ 1 $. If the exponent is <strong>secret</strong> (e.g., the RSA decryption exponent $ d $ or a Diffie-Hellman secret key), the running time or power consumption of each loop iteration leaks the bits of the exponent.</p>
+<div style="background-color:#ffcccc; color:darkred; padding:10px 14px; border-left:5px solid red; border-radius:4px">
+<span style="font-style:italic;">Timing</span> and  <span style="font-style:italic;">power analysis</span> side channel attacks possible.
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dfd122c1-dd44-4ec1-89d5-3deeb2d4ba5f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Countermeasures:</p>
 <ul>
-<li><strong>Montgomery ladder:</strong> exactly one multiplication and one squaring per bit, independent of the value of the bit</li>
 <li><strong>Constant-time implementations:</strong> no secret-dependent branches or memory accesses (e.g., conditional swaps instead of <code>if</code>)</li>
+<li><strong>Montgomery ladder:</strong> exactly one multiplication and one squaring per bit, independent of the value of the bit</li>
 </ul>
-<p>The same algorithm works in <em>any</em> group (see <a href="./Number_Theory_II.slides.html#group">Number Theory II</a>). In elliptic-curve groups, which are written additively, it becomes <em>double-and-add</em> for computing $ k \cdot G $.</p>
+<p>The same algorithm works in <em>any</em> group (see <a href="./Number_Theory_II.slides.html#group">Number Theory II</a>). In elliptic-curve groups, which are written additively, it becomes <em>double-and-add</em> for computing $ k \cdot G $ (see <a href="./ECC.slides.html">ECC</a>).</p>
 </div>
 </div>
 </div>
@@ -9649,15 +9904,25 @@ bit = 1  r = 3
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Greatest-common-divisor-(GCD)">Greatest common divisor (GCD)<a class="anchor-link" href="#Greatest-common-divisor-(GCD)">¶</a></h2><p>The <strong>greatest common divisor</strong> (gcd) of two or more integers, which are not all zero, is the largest positive integer that divides each of the integers without remainder.</p>
-<ul>
-<li>Commutative: $$ \gcd(a,b) =  \gcd(b,a) $$</li>
-<li>Associative: $$ \gcd(a,b,c) = \gcd(\gcd(a,b),c) =  \gcd(a,\gcd(b,c)) $$</li>
-</ul>
+<h2 id="Greatest-common-divisor-(GCD)">Greatest common divisor (GCD)<a class="anchor-link" href="#Greatest-common-divisor-(GCD)">¶</a></h2><p>The <strong>greatest common divisor</strong> (gcd) of two (or more integers), which are not all zero, is the <em>largest positive integer</em> that <em>divides each</em> of the integers <em>without remainder</em>.</p>
 </div>
 </div>
 </div>
 </div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=391881ee-2cdb-463d-a893-a675b0822a34">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Commutative:</strong> $$ \gcd(a,b) =  \gcd(b,a) $$</li>
+<li><strong>Associative:</strong> $$ \gcd(a,b,c) = \gcd(\gcd(a,b),c) =  \gcd(a,\gcd(b,c)) $$</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a3f9ccf1-3a76-49c3-b6f4-fd514ddf5d9f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9665,8 +9930,13 @@ bit = 1  r = 3
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
-<li>$\gcd(0,x) = x$</li>
-<li>$\gcd(1,x) = 1$</li>
+<li>For all integers $x$ it holds that
+$$
+  \begin{align*}
+    \gcd(0,x) = x \\
+    \gcd(1,x) = 1
+  \end{align*}
+  $$</li>
 </ul>
 </div>
 </div>
@@ -9819,7 +10089,7 @@ bit = 1  r = 3
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Euclidean-algorithm">Euclidean algorithm<a class="anchor-link" href="#Euclidean-algorithm">¶</a></h3><p>The Euclidean algorithm is an efficient method for computing the <em>greatest common divisor</em> (GCD) of two numbers.</p>
+<h2 id="Euclidean-algorithm">Euclidean algorithm<a class="anchor-link" href="#Euclidean-algorithm">¶</a></h2><p>The Euclidean algorithm is an efficient method for computing the <em>greatest common divisor</em> (GCD) of two numbers.</p>
 <p>The basic principle is that replacing the larger of the two numbers by its difference with the smaller number does not change the greatest common divisor. This process is repeated until the remainder is $ 0 $. The last non-zero difference is the gcd.</p>
 <p>The following is a visual example of computing the gcd of $ 49 $ (black) and $ 21 $ (red), which is $ 7 $.</p>
 <p style="text-align:center">
