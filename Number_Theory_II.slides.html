@@ -7555,7 +7555,7 @@ main {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><a id="group"></a></p>
 <div style="background:azure">
-<p><strong>DEFINITION: Fermats little theorem</strong></p>
+<p><strong>DEFINITION: Fermat's little theorem</strong></p>
 <p><strong>i)</strong> If $ n $ is a <strong>prime number</strong>, then for any integer $ a $, the number $a^{n} − a$ is an integer multiple of $ n $:</p>
 <p>$$
 \begin{align*}
@@ -7718,7 +7718,7 @@ An example would be $ n = 341 $ and $ a=2 $. There are only $ 21853 $ pseudoprim
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Fermats-probabilistic-primality-test">Fermats probabilistic primality test<a class="anchor-link" href="#Fermats-probabilistic-primality-test">¶</a></h3>
+<h3 id="Fermat's-probabilistic-primality-test">Fermat's probabilistic primality test<a class="anchor-link" href="#Fermat's-probabilistic-primality-test">¶</a></h3>
 </div>
 </div>
 </div>
@@ -7730,14 +7730,14 @@ An example would be $ n = 341 $ and $ a=2 $. There are only $ 21853 $ pseudoprim
 <div class="jp-InputPrompt jp-InputArea-prompt">In [77]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">fermats_probabilistc_primality_test</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">fermats_probabilistic_primality_test</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">a</span><span class="p">:</span>
         <span class="n">a</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">secrets</span><span class="o">.</span><span class="n">randbelow</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="c1"># [2,n-2]</span>
     <span class="k">if</span> <span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">True</span> <span class="c1"># n is certainly not prime, and a is a factor of n</span>
     <span class="k">if</span> <span class="nb">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span> <span class="c1"># n is certainly not prime</span>
-    <span class="k">return</span> <span class="kc">True</span> <span class="c1"># n maybe prime</span>
+    <span class="k">return</span> <span class="kc">True</span> <span class="c1"># n may be prime</span>
 </pre></div>
 </div>
 </div>
@@ -7751,7 +7751,7 @@ An example would be $ n = 341 $ and $ a=2 $. There are only $ 21853 $ pseudoprim
 <div class="jp-InputPrompt jp-InputArea-prompt">In [78]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">fermats_probabilistc_primality_test</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="mi">11</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">11</span> <span class="ow">in</span> <span class="n">P</span><span class="p">)</span> <span class="c1"># is prime</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">fermats_probabilistic_primality_test</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="mi">11</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">11</span> <span class="ow">in</span> <span class="n">P</span><span class="p">)</span> <span class="c1"># is prime</span>
 </pre></div>
 </div>
 </div>
@@ -7777,7 +7777,7 @@ An example would be $ n = 341 $ and $ a=2 $. There are only $ 21853 $ pseudoprim
 <div class="jp-InputPrompt jp-InputArea-prompt">In [79]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">fermats_probabilistc_primality_test</span><span class="p">(</span><span class="mi">341</span><span class="p">,</span><span class="mi">341</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">341</span> <span class="ow">in</span> <span class="n">P</span><span class="p">)</span> <span class="c1"># is pseudoprime</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">fermats_probabilistic_primality_test</span><span class="p">(</span><span class="mi">341</span><span class="p">,</span><span class="mi">341</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">==</span> <span class="p">(</span><span class="mi">341</span> <span class="ow">in</span> <span class="n">P</span><span class="p">)</span> <span class="c1"># is pseudoprime</span>
 </pre></div>
 </div>
 </div>
@@ -7894,7 +7894,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>As an alternative to the extended Euclidean algorithm, Euler's theorem may be used to compute modular multiplicative inverses [<a href="https://en.wikipedia.org/wiki/Modular_multiplicative_inverse">cf.</a>]. Here $\varphi(n)$ denotes the Euler's totient function.</p>
+<p>As an alternative to the extended Euclidean algorithm, Euler's theorem may be used to compute modular multiplicative inverses [<a href="https://en.wikipedia.org/wiki/Modular_multiplicative_inverse">cf.</a>]. Here $\varphi(n)$ denotes Euler's totient function.</p>
 <p>Euler's theorem states that, if $x$ is <em>coprime</em> to $ n $, i.e., $\gcd(x,n)=1$ then:
 $$
 x^{\varphi(n)} \equiv 1 \pmod n 
@@ -7909,7 +7909,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>We can rewrite this exponent as $ 1 + (\varphi(n) - 1) $. If we use this in the formular we get:
+<p>We can rewrite this exponent as $ 1 + (\varphi(n) - 1) $. If we use this in the formula we get:
 $$
 \begin{align*}
 x^{1 + (\varphi(n) - 1)} &amp;\equiv 1 \pmod n \\
@@ -8088,7 +8088,7 @@ $$</p>
 <h2 id="Group">Group<a class="anchor-link" href="#Group">¶</a></h2><p><a id="group"></a></p>
 <div style="background:azure">
 <p><strong>DEFINITION: Group</strong> (according to [<a href="https://www.cs.umd.edu/~jkatz/imc.html">ITMC</a>]):</p>
-<p>A group is a set $ \mathbb{G} $ along with a binary operation $ \circ $ for the following conditions hold:</p>
+<p>A group is a set $ \mathbb{G} $ along with a binary operation $ \circ $ for which the following conditions hold:</p>
 <ul>
 <li><strong>Closure:</strong> For all $g,h \in \mathbb{G}, g \circ h \in \mathbb{G} $</li>
 <li><strong>Existence of an identity</strong>: There exists an identity $ e \in \mathbb{G} $ such that for all $ g \in \mathbb{G}, e \circ g = g = g \circ e $</li>
@@ -8142,7 +8142,7 @@ $$</p>
 <li>A group is called <em>finite</em>, if $|G|$ (its order) is finite.</li>
 </ul>
 </li>
-<li>The <em>order</em> of an element $a$ of the group is the smallest positive integer $r$ such that, $a^r=e$ where $e$ is defined as identity element of the group. If no such $r$ exists the element $a$ has an infinite order.</li>
+<li>The <em>order</em> of an element $a$ of the group is the smallest positive integer $r$ such that $a^r=e$ where $e$ is defined as identity element of the group. If no such $r$ exists the element $a$ has an infinite order.</li>
 </ul>
 </div>
 </div>
@@ -8634,7 +8634,7 @@ Z_n list  = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 <div class="jp-InputPrompt jp-InputArea-prompt">In [136]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># but not every element has a modulo multiplicative inverse mod n</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># but not every element has a modular multiplicative inverse mod n</span>
 <span class="n">Zn_unit</span> <span class="o">=</span> <span class="n">Zn</span><span class="o">.</span><span class="n">unit_group</span><span class="p">()</span> <span class="c1"># Zn_unit only has invertible elements (aka. units)</span>
 <span class="c1">#print(type(Zn_unit))</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">Zn_unit</span><span class="o">.</span><span class="n">list</span><span class="p">()</span><span class="si">}</span><span class="s2"> len = </span><span class="si">{</span><span class="n">Zn_unit</span><span class="o">.</span><span class="n">order</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="c1"># show list of elements as represented by generators</span>
@@ -8719,7 +8719,7 @@ Z_n list  = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 <li>The elements of $\mathbb{F}_p$ are residue classes, represented by the integers $0,…,p-1$</li>
 <li>$\mathbb{F}_p$ can also be called the <em>ring of integers modulo $ p $</em></li>
 <li>$\mathbb{F}_p^*$ means all elements of the field without the $0$.</li>
-<li>When $ p = 2 $ in $\mathbb{F}_p $, also noted as $ \texttt{GF}(2)$, addition and subtraction is XOR and multiplication is AND. Since the only invertible element is $ 1 $, division is the identity function.</li>
+<li>When $ p = 2 $ in $\mathbb{F}_p $, also denoted as $ \texttt{GF}(2)$, addition and subtraction are XOR and multiplication is AND. Since the only invertible element is $ 1 $, division is the identity function.</li>
 </ul>
 </li>
 </ul>
