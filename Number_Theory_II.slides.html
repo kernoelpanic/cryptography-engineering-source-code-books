@@ -7872,11 +7872,57 @@ $$</p>
 <p><a id="eulers_theorem"></a></p>
 <div style="background:azure">
 <p><strong>DEFINITION: Euler's theorem</strong></p>
+<p>If $ n $ is a positive integer and $ a $ is an integer <strong>coprime</strong> to $ n $, i.e., $\gcd(a,n)=1$, then $ a^{\varphi(n)} - 1 $ is an integer multiple of $ n $:</p>
+<p>$$
+\begin{align*}
+a^{\varphi(n)} - 1 \equiv 0 \pmod n \\
+a^{\varphi(n)} \equiv 1 \pmod n
+\end{align*}
+$$
+where $\varphi(n)$ denotes Euler's totient function.</p>
 </div>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8ddc14d5-8219-419e-a72d-09704b78ade7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>Euler's theorem generalizes <em>Fermat's little theorem</em> ii): if $ n $ is prime, then $\varphi(n) = n-1$.</p>
+<p>For example, if $ a = 2 $ and $ n = 9 $, then $\varphi(9) = 6$, $ 2^6 = 64 $, and $ 64 − 1 = 63 = 9 \cdot 7 $ is a multiple of $ 9 $.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=67ccc1b7-cd33-4633-8796-05b8c96262f0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [127]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">gcd</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">9</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="mi">2</span><span class="o">**</span><span class="n">euler_phi</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span> <span class="o">%</span> <span class="mi">9</span> <span class="o">==</span> <span class="mi">1</span> <span class="ow">and</span> <span class="p">(</span><span class="mi">2</span><span class="o">**</span><span class="n">euler_phi</span><span class="p">(</span><span class="mi">9</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">9</span> <span class="o">==</span> <span class="mi">0</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[127]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>True</pre>
+</div>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ac26920b-6921-4648-b084-57ffa771e0fe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7940,14 +7986,14 @@ Therefore a <em>modular multiplicative inverse</em> of $ x $ can be computed dir
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The disadvantages of this method are:</p>
+<p>The <em>disadvantages</em> of this method are:</p>
 <ul>
-<li>That the value $\varphi(n)$ must be known (which requires knowing the factors of $n$).</li>
+<li>That the value $\varphi(n)$ must be known (which requires knowing the factors of $n$, unless $n \in \texttt{Primes}$).</li>
 <li>The computational cost of exponentiation.</li>
 </ul>
-<p>The advantage of this method:</p>
+<p>The <em>advantage</em> of this method:</p>
 <blockquote>
-<p>One notable advantage of this technique is that there are no conditional branches which depend on the value of a, and thus the value of a, which may be an important secret in public-key cryptography, can be protected from side-channel attacks. For this reason, the standard implementation of Curve25519 uses this technique to compute an inverse.</p>
+<p>One notable advantage of this technique is that there are no conditional branches which depend on the value of $ a $. Thus the value of $ a $, which may be an important secret in public-key cryptography, can be protected from side-channel attacks. For this reason, the standard implementation of Curve25519 uses this technique to compute an inverse.</p>
 </blockquote>
 <p style="text-align:right;font-size:10px">
 <a href="https://en.wikipedia.org/wiki/Modular_multiplicative_inverse">(source)</a>
@@ -8085,41 +8131,87 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Group">Group<a class="anchor-link" href="#Group">¶</a></h2><p><a id="group"></a></p>
+<h2 id="Group">Group<a class="anchor-link" href="#Group">¶</a></h2>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d0ef8e44-6414-4970-bcd7-220bd4aebecf">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="group"></a></p>
 <div style="background:azure">
 <p><strong>DEFINITION: Group</strong> (according to [<a href="https://www.cs.umd.edu/~jkatz/imc.html">ITMC</a>]):</p>
 <p>A group is a set $ \mathbb{G} $ along with a binary operation $ \circ $ for which the following conditions hold:</p>
 <ul>
 <li><strong>Closure:</strong> For all $g,h \in \mathbb{G}, g \circ h \in \mathbb{G} $</li>
-<li><strong>Existence of an identity</strong>: There exists an identity $ e \in \mathbb{G} $ such that for all $ g \in \mathbb{G}, e \circ g = g = g \circ e $</li>
-<li><strong>Existence of inverse:</strong> For all $ g \in \mathbb{G} $ there exists an element $ h \in \mathbb{G} $ such that $ g \circ h = e = h \circ g $. Such an $ h $ is called an inverse of $ g $.</li>
+<li><strong>Existence of an <u>identity</u></strong>: There exists an identity $ e \in \mathbb{G} $ such that for all $ g \in \mathbb{G}, e \circ g = g \circ e = g $</li>
+<li><strong>Existence of <u>inverse:</u></strong> For all $ g \in \mathbb{G} $ there exists an element $ h \in \mathbb{G} $ such that $ g \circ h = h \circ g = e $. Such an $ h $ is called an inverse of $ g $.</li>
 <li><strong>Associativity:</strong> For all $ g_1,g_2,g_3 \in \mathbb{G}, (g_1 \circ g_2) \circ g_3 = g_1 \circ (g_2 \circ g_3)$</li>
 </ul>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1222f655-5295-416f-8d43-989c56c358dc">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="group2"></a></p>
+<div style="background:azure">
 <p>A group $ \mathbb{G} $ with operation $\circ$ is <em>abelian</em> if the following holds:</p>
 <ul>
-<li><strong>Commutativity:</strong> For all $ g,h \in \mathbb{G}$, $g \circ h = h \circ g $</li>
-</ul>
-<p>When $ \mathbb{G} $ has a finite number of elements, we say $ \mathbb{G} $ is <em>finite</em> and let $ | \mathbb{G} | $ denote the <em>order</em> of the group i.e., the number of elements in $ \mathbb{G} $.</p>
+<li><strong>Commutativity:</strong> For all $ g,h \in \mathbb{G}$, $g \circ h = h \circ g $</li></ul></div>
+
+
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6f4636fa-38f2-4a07-9e5b-5683da81d85e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="group2"></a></p>
+<div style="background:azure">
 <p>If $ \mathbb{G} $ is a group, a set $ \mathbb{H} \subseteq \mathbb{G}$ is a <em>subgroup</em> of $ \mathbb{G} $ if $ \mathbb{ H } $ itself forms a group under the same operation associated with $ \mathbb{G} $. Every group $ \mathbb{G} $ has the trivial subgroups $ \mathbb{G} $ and $ \{e\} $.</p>
 </div>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a20da84e-4903-4737-93f9-a41353a2e3a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Additive-and-multiplicative-notation-for-the-group-operation-$%5Ccirc$">Additive and multiplicative notation for the group operation $\circ$<a class="anchor-link" href="#Additive-and-multiplicative-notation-for-the-group-operation-$%5Ccirc$">¶</a></h3><p><strong>Additive notation</strong>:</p>
+<h3 id="Notation-for-the-group-operation-$%5Ccirc$">Notation for the group operation $\circ$<a class="anchor-link" href="#Notation-for-the-group-operation-$%5Ccirc$">¶</a></h3><p><strong><u>Additive</u> notation</strong>:</p>
 <ul>
 <li>group operation with two elements $ g + h $</li>
 <li>identity: $ 0 $</li>
 <li>inverse of element $g$ is given by $ -g $</li>
 <li>we write $ h - g $ instead of $ h + (-g) $</li>
 </ul>
-<p><strong>Multiplicative notation</strong>:</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce780b74-4e3a-4bba-8a52-1cb1dbd29927">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong><u>Multiplicative</u> notation</strong>:</p>
 <ul>
 <li>group operation with two elements $ g \cdot h $ or $ gh $</li>
 <li>identity: $ 1 $</li>
@@ -8129,49 +8221,82 @@ $$</p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8ac4f4a5-1a05-4e60-b2ec-4614038977fc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Properties-of-groups">Properties of groups<a class="anchor-link" href="#Properties-of-groups">¶</a></h3><ul>
-<li>A group is called <em>cyclic</em>, if there is a generator $g \in G$, such that for each $x \in G$, there is an integer $i$ where $x=g^i$</li>
-<li>The <em>order</em> of a finite group is the number of its elements i.e., $|G|$<ul>
-<li>A group is called <em>finite</em>, if $|G|$ (its order) is finite.</li>
-</ul>
-</li>
-<li>The <em>order</em> of an element $a$ of the group is the smallest positive integer $r$ such that $a^r=e$ where $e$ is defined as identity element of the group. If no such $r$ exists the element $a$ has an infinite order.</li>
-</ul>
+<h3 id="Properties-of-groups">Properties of groups<a class="anchor-link" href="#Properties-of-groups">¶</a></h3>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dca031d1-10eb-4232-9f66-9e2b8cb84970">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Examples-for-groups">Examples for groups<a class="anchor-link" href="#Examples-for-groups">¶</a></h3>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8ec4a56-7010-43c6-a516-7fb6a3056b41">
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9d6b8a9b-ba48-40c7-ad8d-d7e29d2c06d7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
-<li>The set of integers $\mathbb{Z}$ with the operation of addition ($+$), where the identity element would be $e=0$ and the inverse of an element would be the negative integer.</li>
+<li>A group is called <strong>cyclic</strong>, if there is a generator $g \in G$, such that for each $x \in G$, there is an integer $i$ where $x=g^i$</li>
 </ul>
 </div>
 </div>
 </div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f9050451-3347-4ef9-81b0-32595c8b25d3">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>The <strong>order</strong> <em>of a group</em> is the number of its elements i.e., $|G|$<ul>
+<li>A group is called <em>finite</em>, if $|G|$ (its order) is finite.</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a5c209de-9a06-47f4-914e-8ff5bdea73bb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>The <strong>order</strong> <em>of an element</em> ($a$) of some group is the smallest positive integer ($r$) such that $a^r=e$, where $e$ is defined as identity element of the group. If no such $r$ exists the element $a$ has an infinite order.</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dca031d1-10eb-4232-9f66-9e2b8cb84970">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Examples-for-groups">Examples for groups<a class="anchor-link" href="#Examples-for-groups">¶</a></h2>
+</div>
+</div>
+</div>
 </div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8ec4a56-7010-43c6-a516-7fb6a3056b41">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>The set of integers $\mathbb{Z}$ with the operation of addition ($+$), where the identity element would be $e=0$ and the inverse of an element would be the negative integer.</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0aa94193-2b0c-4fbb-9bd7-2d661df9611e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8240,7 +8365,18 @@ $$</p>
 </div>
 </div>
 </div>
-</div></div></section></section><section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=11b27046-3f86-4467-9218-8f18c7cfa0b0">
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=71ec9dd0-6e66-404e-ac95-f9a079226c1c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Examples-for-groups">Examples for groups<a class="anchor-link" href="#Examples-for-groups">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=11b27046-3f86-4467-9218-8f18c7cfa0b0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8268,7 +8404,7 @@ $$</p>
 </div>
 </div>
 </div>
-</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d2870788-ce6b-4447-a880-d2f1ec6ac7b7">
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d2870788-ce6b-4447-a880-d2f1ec6ac7b7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8659,35 +8795,442 @@ Z_n list  = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 </div>
 </div>
 </div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d838466e-9bc3-484b-9e17-05e9b7fd5df1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Ring">Ring<a class="anchor-link" href="#Ring">¶</a></h2><p><a id="ring"></a></p>
+<div style="background:azure">
+<p><strong>DEFINITION: Ring</strong> (according to [<a href="https://shoup.net/ntb/">CINTA</a>]):</p>
+<p>A <strong>ring</strong> is a set $\mathcal{R}$ along with two binary operations $\{+,\cdot\}$ for which the following hold:</p>
+<ul>
+<li>$\mathcal{R}$ is an <em>abelian group</em> with respect to the operation $+$ with identity element $0$.</li>
+<li>The operation $\cdot$ is<ul>
+<li><strong>closed:</strong> for all $a,b \in \mathcal{R}$, $a \cdot b \in \mathcal{R}$</li>
+<li><strong>associative:</strong> for all $a,b,c \in \mathcal{R}$, $(a \cdot b) \cdot c = a \cdot (b \cdot c)$</li>
+<li>has an <strong>identity element</strong> $1$: for all $a \in \mathcal{R}$, $1 \cdot a = a = a \cdot 1$</li>
+</ul>
+</li>
+<li><strong>Distributivity:</strong> For all $a,b,c \in \mathcal{R}$ we have $a \cdot (b+c) = a\cdot b + a\cdot c$ and $(b+c) \cdot a = b\cdot a + c\cdot a$</li>
+</ul>
+<!--
+A ring is *commutative* if for all $a,b \in \mathcal{R}$, $a \cdot b = b \cdot a$.
+
+Unlike in a field, elements of a ring do **not** need to have a multiplicative inverse. The invertible elements of $\mathcal{R}$ are called *units* and form a group $\mathcal{R}^*$ under $\cdot$.
+-->
+</div>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a2afd3a4-d1fa-4c81-9a9d-9aedd56e01b1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="ring2"></a></p>
+<div style="background:azure">
+<p>A ring is <em>commutative</em> if for all $a,b \in \mathcal{R}$, $a \cdot b = b \cdot a$</p>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d0b998e-8dfe-4f99-9f3d-2f59694050cb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="ring3"></a></p>
+<div style="background:azure">
+<p>Unlike in a field, elements of a ring do <strong>not</strong> need to have a multiplicative inverse. The invertible elements of $\mathcal{R}$ are called <em>units</em> and form a group $\mathcal{R}^*$ under $\cdot$</p>
+</div>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f93735d-fcf0-4721-8934-2741af41f674">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Examples-for-rings">Examples for rings<a class="anchor-link" href="#Examples-for-rings">¶</a></h2>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0804c18f-a3e7-4ff8-a49c-ef4b66206137">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>$\mathbb{Z}$ with the units $\mathbb{Z}^* = \{-1, 1\}$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0cd13c77-5bdd-427e-8c5e-f6ee8acd7c50">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>$\mathbb{Z}$ is a commutative ring</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e1b5b48c-331d-41da-a585-c42d3271e972">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [175]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">Z</span> <span class="o">=</span> <span class="n">Integers</span><span class="p">();</span> <span class="n">Z</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[175]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>Integer Ring</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53229ae7-093e-4576-80a6-81bb667cf807">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [176]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">type</span><span class="p">(</span><span class="n">Z</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[176]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>&lt;class 'sage.rings.integer_ring.IntegerRing_class'&gt;</pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=62a44c2c-b023-469e-bdb8-eca4effc7e66">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [177]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">Z</span><span class="o">.</span><span class="n">is_ring</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[177]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>True</pre>
+</div>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e7a8cd42-19de-45d5-9b8a-103a3849f765">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Examples-for-rings">Examples for rings<a class="anchor-link" href="#Examples-for-rings">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c923d454-73c1-4a4c-9f01-59b00103da2c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>$\mathbb{Z}_n$ (integers modulo $n$) is a commutative ring with units $\mathbb{Z}_n^* = \{ x \in \mathbb{Z}_n : \gcd(x,n)=1 \}$</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=983d5455-2689-4318-b9bf-2211eaa1205e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [170]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">Zn</span> <span class="o">=</span> <span class="n">IntegerModRing</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span> <span class="n">Zn</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[170]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>Ring of integers modulo 15</pre>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2ceeb181-2eff-47d6-8c15-b05c629e74c4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [171]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="nb">type</span><span class="p">(</span><span class="n">Zn</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[171]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>&lt;class 'sage.rings.finite_rings.integer_mod_ring.IntegerModRing_generic_with_category'&gt;</pre>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7e2ff257-ee80-440a-a6b5-a2bed3d5fec7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [172]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">Zn</span><span class="o">.</span><span class="n">unit_gens</span><span class="p">()</span> <span class="c1"># print units of ring</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[172]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>(11, 7)</pre>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cd184a09-5aed-4e58-9829-45d9bb1e8eb7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [173]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">gcd</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span><span class="mi">15</span><span class="p">)</span> <span class="c1"># verify unit property for unit 11</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[173]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>1</pre>
+</div>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dd4c215d-c509-4a6f-8918-23b8f8c7eaae">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Examples-for-rings">Examples for rings<a class="anchor-link" href="#Examples-for-rings">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6ed83f44-b3a2-4ee7-865f-cbec97eccedd">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>$\mathbb{Z}_n$ is a <strong>field</strong> if and only if $n$ is prime, i.e., when <em>all</em> non-zero elements are units</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c221e014-3998-4114-9a64-d74678fedfd4">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [130]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Z_15 is a ring, but not a field; Z_11 is a field</span>
+<span class="n">Zmod</span><span class="p">(</span><span class="mi">15</span><span class="p">)</span><span class="o">.</span><span class="n">is_field</span><span class="p">(),</span> <span class="n">Zmod</span><span class="p">(</span><span class="mi">11</span><span class="p">)</span><span class="o">.</span><span class="n">is_field</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[130]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>(False, True)</pre>
+</div>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=76cf3070-0422-4083-bb01-bda6dc07d1e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Finite-Field">Finite Field<a class="anchor-link" href="#Finite-Field">¶</a></h2><p><a id="gf"></a></p>
+<h2 id="Finite-Field">Finite Field<a class="anchor-link" href="#Finite-Field">¶</a></h2>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2f400b62-700d-4b32-8177-bdc58e63df71">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="gf"></a></p>
 <div style="background:azure">
 <p><strong>DEFINITION: Finite Field</strong> (according to [<a href="https://www.cs.umd.edu/~jkatz/imc.html">ITMC</a>]):</p>
 <p>A <strong>finite field</strong> (or <strong>Galois field</strong>), is a finite set $\mathbb{F}$ along with two binary operations $\{+,\cdot\} $ for which the following hold:</p>
 <ul>
-<li>$\mathbb{F}$ is an <em>abelian group</em> with respect to the operation $+$ and the identity element, denoted as $ 0 $, for this group.<ul>
-<li>The <em>additive inverse</em> of $ a \in \mathbb{F}$, denoted by $ -a $, is the unique element satisfying $ a + (-a) = 0 $.</li>
-<li>We can also write $b-a$ in place of $b+(-a)$.</li>
+<li>$\mathbb{F}$ is an <u><em>abelian group</em></u> with respect to the operation $+$ and the identity element, denoted as $ 0 $, for this group<ul>
+<li>The <em>additive inverse</em> of $ a \in \mathbb{F}$, denoted by $ -a $, is the unique element satisfying $ a + (-a) = 0 $</li>
+<li>We can also write $b-a$ in place of $b+(-a)$</li>
 </ul>
 </li>
-<li>$\mathbb{F} \setminus \{0\}$ is an <em>abelian group</em> with respect to the operation $\cdot$ and the identity element, denoted as $ 1 $, for this group.<ul>
-<li>The <em>multiplicative inverse</em> of $ a \in \mathbb{F} \setminus \{0\}$, denoted by $a^{-1}$, is the unique element satisfying $a\cdot a^{-1} = 1 $.</li>
-<li>We can also write $b/a$ in place of $b\cdot a^{-1}$.</li>
-<li>We can also write $ab$ in place of $a \cdot b$.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0009c905-e940-40f2-b2d8-e247ae78446a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="gf"></a></p>
+<div style="background:azure">
+<ul>
+<li>$\mathbb{F} \setminus \{0\}$ is an <u><em>abelian group</em></u> with respect to the operation $\cdot$ and the identity element, denoted as $ 1 $, for this group<ul>
+<li>The <em>multiplicative inverse</em> of $ a \in \mathbb{F} \setminus \{0\}$, denoted by $a^{-1}$, is the unique element satisfying $a\cdot a^{-1} = 1 $</li>
+<li>We can also write $b/a$ in place of $b\cdot a^{-1}$</li>
+<li>We can also write $ab$ in place of $a \cdot b$</li>
 </ul>
 </li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dbefd961-c723-4d46-92c6-fc0b99942a3c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><a id="gf2"></a></p>
+<div style="background:azure">
+<ul>
 <li><strong>Distributivity:</strong> For all $a,b,c \in \mathbb{F}$ we have $ a \cdot (b+c) = a\cdot b + a\cdot c$</li>
 </ul>
 </div>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=988b1448-158e-45c6-b74e-9649b4e0aef9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p style="text-align:right;font-size:10px">
+see also 
+<a href="https://en.wikipedia.org/wiki/Field_(mathematics)">Wikipedia Field</a>,
+<a href="https://en.wikipedia.org/wiki/Finite_field">Wikipedia Finite Field</a>,
+<a href="https://mathworld.wolfram.com/FiniteField.html">WolframAlpha Finite Field</a>
+</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b02a04ff-bcbb-4d71-8050-9063ef48bf6d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
