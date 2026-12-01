@@ -7553,7 +7553,7 @@ main {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="group"></a></p>
+<p><a id="fermats_little_theorem"></a></p>
 <div style="background:azure">
 <p><strong>DEFINITION: Fermat's little theorem</strong></p>
 <p><strong>i)</strong> If $ n $ is a <strong>prime number</strong>, then for any integer $ a $, the number $a^{n} − a$ is an integer multiple of $ n $:</p>
@@ -7614,7 +7614,7 @@ For example, if $ a = 2 $ and $ n = 7 $, then $ 2^7 = 128$ , and $ 128 − 2 = 1
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="group"></a></p>
+<p><a id="fermats_little_theorem_2"></a></p>
 <div style="background:azure">
 <p><strong>ii)</strong> If $ a $ is not divisible by $ n $, that is, if $ a $ <strong>is coprime</strong> to $ n $, then Fermat's little theorem is equivalent to the statement that $ a^{n − 1} − 1$ is an integer multiple of $ n $:</p>
 <p>$$ 
@@ -7727,14 +7727,14 @@ An example would be $ n = 341 $ and $ a=2 $. There are only $ 21853 $ pseudoprim
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [77]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [126]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">fermats_probabilistic_primality_test</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">a</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">a</span><span class="p">:</span>
         <span class="n">a</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">+</span> <span class="n">secrets</span><span class="o">.</span><span class="n">randbelow</span><span class="p">(</span><span class="n">n</span> <span class="o">-</span> <span class="mi">2</span><span class="p">)</span> <span class="c1"># [2,n-2]</span>
     <span class="k">if</span> <span class="n">gcd</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
-        <span class="k">return</span> <span class="kc">True</span> <span class="c1"># n is certainly not prime, and a is a factor of n</span>
+        <span class="k">return</span> <span class="kc">False</span> <span class="c1"># n is certainly not prime, and a is a factor of n</span>
     <span class="k">if</span> <span class="nb">pow</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">n</span><span class="p">)</span> <span class="o">!=</span> <span class="mi">1</span><span class="p">:</span>
         <span class="k">return</span> <span class="kc">False</span> <span class="c1"># n is certainly not prime</span>
     <span class="k">return</span> <span class="kc">True</span> <span class="c1"># n may be prime</span>
@@ -7869,7 +7869,7 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p><a id="group"></a></p>
+<p><a id="eulers_theorem"></a></p>
 <div style="background:azure">
 <p><strong>DEFINITION: Euler's theorem</strong></p>
 </div>
@@ -8697,7 +8697,7 @@ Z_n list  = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]
 <h3 id="Properties-of-finite-fields">Properties of finite fields<a class="anchor-link" href="#Properties-of-finite-fields">¶</a></h3><ul>
 <li>The number of elements of a finite field is called its <em>order</em>.</li>
 <li>If $\mathbb{F}$ is a finite field, then the <em>order</em> of $\mathbb{F}$ is a prime power, i.e., $p^n$ where $p \in \textrm{Primes}$ and $ n \geq 1 $.<ul>
-<li>Therefore, the order of a finite field is either prime ($p^1$), or the power of a prime ($p^n$ for all $n &gt; 1$).</li>
+<li>Therefore, the order of a finite field is either prime ($p^1$), or the power of a prime ($p^n$ for some $n &gt; 1$).</li>
 <li>Conversely, for every prime power $ q=p^n $ there is a finite field of that order $ q $, which is unique (up to relabeling of the elements).</li>
 <li>For $ q = p^n $ with $p \in \textrm{Primes}$, we let $\mathbb{F}_q$ or $\mathtt{GF}(q)$ denote the (unique) field of order $ q $. We call $ p $ the <em>characteristic</em> of $\mathbb{F}_q$.</li>
 </ul>
