@@ -7988,15 +7988,19 @@ Therefore a <em>modular multiplicative inverse</em> of $ x $ can be computed dir
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>The <em>disadvantages</em> of this method are:</p>
 <ul>
-<li>That the value $\varphi(n)$ must be known (which requires knowing the factors of $n$, unless $n \in \texttt{Primes}$).</li>
+<li>That the value $\varphi(n)$ must be known (which requires knowing the factors of $n$) unless $n \in \texttt{Primes}$ (Fermat case).</li>
 <li>The computational cost of exponentiation.</li>
 </ul>
-<p>The <em>advantage</em> of this method:</p>
+<p>The <em>advantage</em> of Euler's and Fermat's method to compute inverses:</p>
 <blockquote>
 <p>One notable advantage of this technique is that there are no conditional branches which depend on the value of $ a $. Thus the value of $ a $, which may be an important secret in public-key cryptography, can be protected from side-channel attacks. For this reason, the standard implementation of Curve25519 uses this technique to compute an inverse.</p>
 </blockquote>
 <p style="text-align:right;font-size:10px">
-<a href="https://en.wikipedia.org/wiki/Modular_multiplicative_inverse">(source)</a>
+</p>
+<p style="text-align:right;font-size:10px">
+<a href="https://en.wikipedia.org/wiki/Modular_multiplicative_inverse">wikipedia</a>, 
+<a href="https://www.rfc-editor.org/rfc/rfc7748#section-5">RFC 7748 §5: <code>x_2 * (z_2^(p - 2))</code></a>, 
+<a href="https://github.com/agl/curve25519-donna/blob/master/curve25519-donna.c#L777">curve25519-donna <code>crecip</code>: z^(2^255 - 21))</a>
 </p>
 </div>
 </div>
