@@ -9034,7 +9034,7 @@ $$ \texttt{if  } a \equiv b \pmod N \texttt{  and  } b \equiv c \pmod N \texttt{
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Reduce-then-compute">Reduce then compute<a class="anchor-link" href="#Reduce-then-compute">¶</a></h3><p>Congruence modulo $ N $ respects addition, subtraction and multiplication: if $ a \equiv a' \pmod N $ and $ b \equiv b' \pmod N $ then
+<h3 id="Reduce-then-compute">Reduce then compute<a class="anchor-link" href="#Reduce-then-compute">¶</a></h3><p>Congruence modulo $ N $ respects addition, subtraction and multiplication: If $ a \equiv a' \pmod N $ and $ b \equiv b' \pmod N $ then
 $$
 a + b \equiv a' + b' \pmod N \qquad a - b \equiv a' - b' \pmod N \qquad a \cdot b \equiv a' \cdot b' \pmod N
 $$</p>
@@ -9346,7 +9346,7 @@ Wall time: 2.66 ms
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c71ba784-2897-4212-8fe5-2c147f473002">
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c71ba784-2897-4212-8fe5-2c147f473002">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9374,7 +9374,7 @@ Wall time: 1 s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a8b060e8-8ee2-4d5d-b632-8dcb0077355c">
+</div></div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a8b060e8-8ee2-4d5d-b632-8dcb0077355c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9660,7 +9660,7 @@ Wall time: 4.47 s
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <div style="background:LightYellow">
 <p><strong>ALGORITHM: Square-and-multiply</strong> (cf. [<a href="https://www.cs.umd.edu/~jkatz/imc.html">ITMC</a>] Appendix B.2.3)</p>
-<p><strong>Input:</strong> $ a \in \mathbb{Z}_N $, exponent $ e = (e_{n-1} \dots e_0)_2 \geq 0 $ in binary, modulus $ N &gt; 1 $</p>
+<p><strong>Input:</strong> Base $ a \in \mathbb{Z}_N $, exponent $ e = (e_{n-1} \dots e_0)_2 \geq 0 $ in binary, modulus $ N &gt; 1 $</p>
 <p><strong>Output:</strong> $ [a^e \bmod N] $</p>
 <ul>
 <li>$ r := 1 $</li>
