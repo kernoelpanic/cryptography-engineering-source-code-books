@@ -7523,18 +7523,29 @@ main {
 <li>since 1969 the British signals intelligence GCHQ knew about public-key cryptography (first RSA then DH like)</li>
 </ul>
 </li>
-<li>Key (modulus) length of $ 2048$ bits still considered secure [<a href="https://www.keylength.com/">ref</a>]<p style="text-align:center">
-<img alt="number systems" src="./img/RSA.jpg" width="600"/>
+<li>Key (modulus) length of $ 3072$ bits still considered secure [<a href="https://www.keylength.com/">keylength.com</a>][<a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF">NSA announcement</a>]</li>
+<li>1982 formal security analysis by S. Goldwasser, S. Micali [<a href="https://www.cs.purdue.edu/homes/ninghui/readings/Qual2/Goldwasser-Micali82.pdf">ref</a>]</li>
+</ul>
+<!--
+<p style="text-align:center">
+<img src="./img/RSA.jpg" alt="number systems" width="400">
 </p>
 <p style="text-align:center;font-size:10px">
 <a href="https://en.wikipedia.org/wiki/Prime_number#/media/File:Primes-vs-composites.svg">(image source)</a>
 </p>
-</li>
-</ul>
+-->
+<div class="row" style="">
+<div class="column" style="text-align:center">
+<img alt="RSA" src="./img/RSA.jpg" style="vertical-align:middle;width:50%" width="300"/>
+<img alt="Goldwasser and Micali" src="./img/goldwasser_micali.jpg" style="vertical-align:middle;width:40%" width="150"/>
+</div>
+<div align="center">
+<a href="https://en.wikipedia.org/wiki/Prime_number#/media/File:Primes-vs-composites.svg">(image source)</a><a href="https://news.mit.edu/sites/default/files/images/201303/20130312170549-0.jpg">(image source)</a>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7b2e2a2e-9f8b-4ab9-abae-0552a7619690">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7551,7 +7562,7 @@ main {
 $$
 \forall x \in X: F^{-1}(sk, F(pk,x)) = x 
 $$
-<em>Note:</em> If both sets are equal ($X = Y$) then then it is a <em>trapdoor permutation</em>. A secure trapdoor function/permutation is hard to revert without the trapdoor $sk$</p>
+<em>Note:</em> If both sets are equal ($X = Y$) then it is a <em>trapdoor permutation</em>. A secure trapdoor function/permutation is hard to revert without the trapdoor $sk$</p>
 </div>
 </div>
 </div>
@@ -7588,10 +7599,10 @@ $$
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="RSA---Trapdoor-permutation">RSA - Trapdoor permutation<a class="anchor-link" href="#RSA---Trapdoor-permutation">¶</a></h2><p>The RSA <em>trapdoor permutation</em> is a triple of efficient algorithms $\langle G,F,F^{-1} \rangle$</p>
+<h2 id="RSA-as-a-Trapdoor-permutation">RSA as a Trapdoor permutation<a class="anchor-link" href="#RSA-as-a-Trapdoor-permutation">¶</a></h2><p>The RSA <em>trapdoor permutation</em> is a triple of efficient algorithms $\langle G,F,F^{-1} \rangle$</p>
 <ul>
 <li>$G()$ key generation function:<ul>
-<li>Choose two random primes $p,q$ of at least $ 1024 $ bit each and compute the $ 2048 $ bit <em>modulus</em> $n =pq $</li>
+<li>Choose two random primes $p,q$ of at least $ 2048 $ bit each and compute the $ 4096 $ bit <em>modulus</em> $n =pq $</li>
 <li>Choose integers $e,d$ such that $e\cdot d = 1 \pmod{\varphi(n)}$<ul>
 <li>There are some commonly used values for $ e $ such as $ e = 3 $ or $ e = 2^{16} + 1 = 65537$</li>
 </ul>
@@ -7614,14 +7625,14 @@ $$
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8ad2e3c-c699-4c86-a100-a3cdb0c4b073">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="RSA---Security">RSA - Security<a class="anchor-link" href="#RSA---Security">¶</a></h2><ul>
+<h2 id="RSA---Hardness">RSA - Hardness<a class="anchor-link" href="#RSA---Hardness">¶</a></h2><ul>
 <li>Computing $\varphi(n)$ without knowing the factorization of $ n $ is the difficulty of computing $ d $</li>
 <li>This is refered to as the <em>RSA problem</em>, which can be solved by factoring $ n $ and computing $\varphi(n) = (p-1)(q-1)$</li>
 <li>Knowing $\varphi(n)$, the multiplicative inverse of $ e $ can be calculated efficiently e.g., with using the extended euclidean algorithm
@@ -7636,12 +7647,12 @@ $$</li>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f69f771e-84d0-44de-a5ef-5692ea08535c">
+</div><div class="fragment"><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=f69f771e-84d0-44de-a5ef-5692ea08535c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [50]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># computing multiplicative inverse in python if phi(n) known</span>
@@ -7652,6 +7663,101 @@ $$</li>
 </div>
 </div>
 </div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2ef135d1-bc54-40c0-b188-1296e1c1eff0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Public-Key-Encryption-&amp;-%22Textbook%22/Raw-RSA">Public-Key Encryption &amp; "Textbook"/Raw RSA<a class="anchor-link" href="#Public-Key-Encryption-&amp;-%22Textbook%22/Raw-RSA">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4c8f1dec-45db-4239-af30-6a83a3efe9db">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Public-Kex-Encryption">Public-Kex Encryption<a class="anchor-link" href="#Public-Kex-Encryption">¶</a></h3><ul>
+<li>Formally: a <strong>public-key encryption (PKE) scheme</strong> consists of 3 algorithms:</li>
+</ul>
+<div style="background:#fde9d9; border:1px solid #e46c0a; padding:0.3em 1em; margin:0.3em 0">
+<ul>
+<li>$\mathsf{KGen}$ outputs a keypair $(pk,sk) \in \mathcal{P} \times \mathcal{S}$</li>
+<li>$\mathsf{Enc}(pk,m)$ outputs a ciphertext $c \in \mathcal{C}$</li>
+<li>$\mathsf{Dec}(sk,c)$ outputs a plaintext $m \in \mathcal{M}$ (or an error $\bot$)</li>
+<li>All algorithms polynomial-time, $\mathsf{KGen}$ and $\mathsf{Enc}$ may/must be <strong>probabilistic</strong> (!)</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b8df3582-6cdd-49f8-87ef-5cbcb901f308">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Correctness:</strong> for all $(pk,sk) \leftarrow \mathsf{KGen}$ and all $m \in \mathcal{M}$: $\;\mathsf{Dec}(sk,\mathsf{Enc}(pk,m)) = m$</p>
+<ul>
+<li>Similar to symmetric encryption, but keys for $\mathsf{Enc}$ and $\mathsf{Dec}$ are different</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f6ee605a-5be4-4aa3-a229-9ac0c108697e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>Correctness of RSA follows from:</li>
+</ul>
+<p>$$c^d = (m^e)^d = m^{ed} = m^{k \cdot \varphi(N)+1} = \left(m^{\varphi(N)}\right)^k \cdot m = \left( 1 \right)^k \cdot m = m \bmod N$$</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9a5b7056-ad7a-4de5-a462-80add39ff6c5">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Security:</strong> How should we define security in this context?</p>
+<ul>
+<li>Integrity will be discussed when we cover signatures</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f137e89c-9db8-4ea9-9c86-7fe89561185d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="%22Textbook%22/raw-RSA-Encryption-(insecure)">"Textbook"/raw RSA Encryption (insecure)<a class="anchor-link" href="#%22Textbook%22/raw-RSA-Encryption-(insecure)">¶</a></h2><p>RSA encryption scheme (in its original, "textbook" form):</p>
+<ul>
+<li>$\mathsf{KGen}$ proceeds as follows:<ul>
+<li>Choose two large (distinct) primes $p,q$, set $N = pq$, and compute $|\mathbb{Z}_N^*| = \varphi(N) = (p-1)(q-1)$</li>
+<li>Choose random $e$ with $\gcd(e,\varphi(N)) = 1$, set $d = e^{-1} \bmod \varphi(N)$</li>
+<li>Output $(pk,sk) = ((N,e),(N,d))$, message and ciphertext space is the ring $\mathcal{M} = \mathcal{C} = \mathbb{Z}_N^*$</li>
+</ul>
+</li>
+<li>$\mathsf{Enc}(pk,m)$ outputs $c = m^e \bmod N$</li>
+<li>$\mathsf{Dec}(sk,c)$ outputs $m = c^d \bmod N$</li>
+</ul>
+</div>
+</div>
+</div>
 </div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be50a72c-144c-4550-989c-5d6048cee3a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7659,7 +7765,7 @@ $$</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Textbook/raw-RSA-implementation-(insecure)">Textbook/raw RSA implementation (insecure)<a class="anchor-link" href="#Textbook/raw-RSA-implementation-(insecure)">¶</a></h2><p><a id="raw"></a>
+<h2 id="%22Textbook%22/raw-RSA-Encryption-Implementation-(insecure)">"Textbook"/raw RSA Encryption Implementation (insecure)<a class="anchor-link" href="#%22Textbook%22/raw-RSA-Encryption-Implementation-(insecure)">¶</a></h2><p><a id="raw"></a>
 This <em>textbook</em> implementation of RSA is insecure, but we will use it to demonstrate a couple of security issues
 which have to be addressed when RSA should be used in a secure way.</p>
 </div>
@@ -7696,12 +7802,23 @@ which have to be addressed when RSA should be used in a secure way.</p>
 </div>
 </div>
 </div>
-</div></div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e3d3919a-6709-4c2e-9ab4-f778b555332d">
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18aa77fc-2cbe-4ce5-a528-978199458b72">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="%22Textbook%22/raw-RSA-Encryption-Implementation-(insecure)">"Textbook"/raw RSA Encryption Implementation (insecure)<a class="anchor-link" href="#%22Textbook%22/raw-RSA-Encryption-Implementation-(insecure)">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=e3d3919a-6709-4c2e-9ab4-f778b555332d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">rsa_enc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">m</span><span class="p">):</span>
@@ -7714,7 +7831,18 @@ which have to be addressed when RSA should be used in a secure way.</p>
 </div>
 </div>
 </div>
-</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b9f2179d-c822-4815-a39f-29bf4aa43052">
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=038f36e8-4267-43fe-9e00-8be8cee11fde">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="%22Textbook%22/raw-RSA-Encryption-Implementation-(insecure)">"Textbook"/raw RSA Encryption Implementation (insecure)<a class="anchor-link" href="#%22Textbook%22/raw-RSA-Encryption-Implementation-(insecure)">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=b9f2179d-c822-4815-a39f-29bf4aa43052">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7876,6 +8004,17 @@ which have to be addressed when RSA should be used in a secure way.</p>
 </div>
 </div>
 </div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=814791ef-5e6c-49ed-87cd-18a571e40195">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Crypto-wars-1.0">Crypto wars 1.0<a class="anchor-link" href="#Crypto-wars-1.0">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ea3ee2d6-ca91-4d98-9fbb-1e1a102af257">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8397,7 +8536,7 @@ Wall time: 3min 4s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h4 id="Factorization-examples">Factorization examples<a class="anchor-link" href="#Factorization-examples">¶</a></h4><p style="text-align:center">
+<h4 id="Factorization-Progress-(Historic-Chart)">Factorization Progress (Historic Chart)<a class="anchor-link" href="#Factorization-Progress-(Historic-Chart)">¶</a></h4><p style="text-align:center">
 <img alt="number systems" src="./figures/factoring.png" width="600"/>
 </p>
 <p style="text-align:center;font-size:10px">
@@ -8413,17 +8552,55 @@ Wall time: 3min 4s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="RSA-factoring-challenge">RSA factoring challenge<a class="anchor-link" href="#RSA-factoring-challenge">¶</a></h3><p>In 1991 the <a href="https://en.wikipedia.org/wiki/RSA_Factoring_Challenge">RSA Factoring Challenge (wikipedia)</a> was put forward by RSA Labs, which published a list of semiprimes (numbers which are a product of two primes) and promised rewards for factoring them. Still open challenges left.</p>
+<h3 id="RSA-factoring-challenge">RSA factoring challenge<a class="anchor-link" href="#RSA-factoring-challenge">¶</a></h3><p>In 1991 the <a href="https://en.wikipedia.org/wiki/RSA_Factoring_Challenge">RSA Factoring Challenge (wikipedia)</a> was put forward by RSA Labs, which published a list of semiprimes (numbers which are a product of two primes) and promised rewards for factoring them. They stopped paying rewards in 2007, but there are still open challenges left.</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f6988544-5507-4683-9191-52ad8620f103">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
-<li><strong>2019:</strong> 795-bit was factored</li>
-<li><strong>2020:</strong> 829-bit was factored</li>
-<li>...</li>
+<li>(Public!) records for factoring RSA challenge numbers (all with the number field sieve):</li>
 </ul>
-<p><a href="https://en.wikipedia.org/wiki/Integer_factorization_records">Factorization records (wikipedia)</a></p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">Number</th>
+<th style="text-align:left">Size</th>
+<th style="text-align:left">Date</th>
+<th style="text-align:left">Effort</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">RSA-250</td>
+<td style="text-align:left">829 bit</td>
+<td style="text-align:left">Feb 2020</td>
+<td style="text-align:left">$\approx 2700$ CPU core-years (CADO-NFS)</td>
+</tr>
+<tr>
+<td style="text-align:left">RSA-260</td>
+<td style="text-align:left">862 bit</td>
+<td style="text-align:left">Sep 2026</td>
+<td style="text-align:left">$\approx 13.5$ GPU-years (GPU port of CADO-NFS)</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>RSA-896</strong></td>
+<td style="text-align:left"><strong>896 bit</strong></td>
+<td style="text-align:left"><strong>Sep 2026</strong></td>
+<td style="text-align:left">$\approx 30$ GPU-years in $\approx 10$ days (GPU port of CADO-NFS) [<a href="https://saweis.net/posts/rsa-896.html">Anthropic idle GPUs</a>]</td>
+</tr>
+</tbody>
+</table>
+<p><small>No new algorithm – progress from engineering (GPU ports written with the help of AI coding agents). Source: <a href="https://en.wikipedia.org/wiki/RSA_numbers">Wikipedia: RSA numbers</a>, <a href="https://en.wikipedia.org/wiki/Integer_factorization_records">WikiFactorization records (wikipedia)</a></small></p>
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5f3466ac-c6dc-4326-89b0-e1a60da3c3c8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9097,13 +9274,695 @@ q = 1752793479067766251104415757133000142208020025666968179498241835032181963482
 </div>
 </div>
 </div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d97b8db4-4851-4597-9b4f-d35d75b0f953">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Security-Properties-of-%22Textbook%22-RSA">Security Properties of "Textbook" RSA<a class="anchor-link" href="#Security-Properties-of-%22Textbook%22-RSA">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f215b45d-ac13-4e95-85f1-a6a2acd49543">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Properties-of-%22Textbook%22-RSA">Properties of "Textbook" RSA<a class="anchor-link" href="#Properties-of-%22Textbook%22-RSA">¶</a></h2><ul>
+<li>$\mathsf{KGen}$ chooses $N = PQ$, outputs $pk = (N,e)$ and $sk = (N,d)$ with $d = e^{-1} \bmod \varphi(N)$</li>
+<li>$\mathsf{Enc}(pk,m)$ outputs $c = m^e \bmod N$</li>
+<li>$\mathsf{Dec}(sk,c)$ outputs $m = c^d \bmod N$</li>
+</ul>
+<br/>
+<ul>
+<li><strong>Correctness:</strong> ✓</li>
+<li><strong>Security:</strong> What kind of security "should" we want?<ul>
+<li>Reasonable: adapt notion from symmetric to public-key encryption</li>
+<li>Eve should not learn anything "additional" about $m$ from $c$ (except length)</li>
+<li>Is there an equivalent notion of IND-CPA (<em>indistinguishability under chosen plaintext attack</em>) security?</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69fda7c7-3b06-4f5b-a8bd-8acfc7e72773">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="IND-CPA-security-of-SE-schemes-(recap)">IND-CPA security of SE schemes (recap)<a class="anchor-link" href="#IND-CPA-security-of-SE-schemes-(recap)">¶</a></h2><div style="display:grid; width:90%; margin:0 auto">
+<img alt="IND-CPA game for SE (step 0)" src="./img/PKE_1/steps/ind_cpa_se_step0.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for SE (step 1)" class="fragment" src="./img/PKE_1/steps/ind_cpa_se_step1.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for SE (step 2)" class="fragment" src="./img/PKE_1/steps/ind_cpa_se_step2.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for SE (step 3)" class="fragment" src="./img/PKE_1/steps/ind_cpa_se_step3.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for SE (step 4)" class="fragment" src="./img/PKE_1/steps/ind_cpa_se_step4.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for SE (step 5)" class="fragment" src="./img/PKE_1/steps/ind_cpa_se_step5.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for SE (step 6)" class="fragment" src="./img/PKE_1/steps/ind_cpa_se_step6.svg" style="grid-area:1/1; width:100%"/>
+</div>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d460431-632b-448b-bb7b-45531ffe3e9d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="IND-CPA-security-of-PKE-schemes">IND-CPA security of PKE schemes<a class="anchor-link" href="#IND-CPA-security-of-PKE-schemes">¶</a></h2><div style="display:grid; width:90%; margin:0 auto">
+<img alt="IND-CPA game for PKE (step 0)" src="./img/PKE_1/steps/ind_cpa_pke_step0.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for PKE (step 1)" class="fragment" src="./img/PKE_1/steps/ind_cpa_pke_step1.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for PKE (step 2)" class="fragment" src="./img/PKE_1/steps/ind_cpa_pke_step2.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for PKE (step 3)" class="fragment" src="./img/PKE_1/steps/ind_cpa_pke_step3.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for PKE (step 4)" class="fragment" src="./img/PKE_1/steps/ind_cpa_pke_step4.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for PKE (step 5)" class="fragment" src="./img/PKE_1/steps/ind_cpa_pke_step5.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for PKE (step 6)" class="fragment" src="./img/PKE_1/steps/ind_cpa_pke_step6.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for PKE (step 7)" class="fragment" src="./img/PKE_1/steps/ind_cpa_pke_step7.svg" style="grid-area:1/1; width:100%"/>
+</div>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=208e5708-50bb-4977-9350-f9669445880e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="IND-CPA-for-PKE-schemes:-definition">IND-CPA for PKE schemes: definition<a class="anchor-link" href="#IND-CPA-for-PKE-schemes:-definition">¶</a></h3><div style="background:#fde9d9; border:1px solid #e46c0a; padding:0.3em 1em; margin:0.3em 0">
+<p><strong>Definition:</strong> A public-key encryption scheme $\mathsf{PKE}$ is $(t,\varepsilon)$-IND-CPA-secure if,
+for all adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\text{IND-CPA}}_{\mathsf{PKE}}(A)$ is $\le \varepsilon$.</p>
+</div>
+<ul>
+<li><strong>Note:</strong> can also define "$q$-time" security ($(t,q,\varepsilon)$-IND-CPA-security with up to $q$ LoR queries), but this is uncommon<ul>
+<li>Reason: $(t,1,\varepsilon)$-security ($=(t,\varepsilon)$-security) $\Rightarrow (t',q,q\varepsilon)$-security for $t' \approx t$, and $(t,\varepsilon)$-security is easier to handle</li>
+</ul>
+</li>
+<li>IND-CPA security is standard, equivalent to "semantic security" (complex definition, directly captures "$c$ does not give additional info about $m$")<ul>
+<li><strong>But:</strong> IND-CPA security does not capture <em>active attacks</em> $\rightarrow$ signatures and PKI</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b23c3190-969b-4956-9760-c4ac87220acd">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="IND-CPA-for-PKE-schemes:-message-length">IND-CPA for PKE schemes: message length<a class="anchor-link" href="#IND-CPA-for-PKE-schemes:-message-length">¶</a></h3><div style="background:#fde9d9; border:1px solid #e46c0a; padding:0.3em 1em; margin:0.3em 0">
+<p><strong>Definition:</strong> A public-key encryption scheme $\mathsf{PKE}$ is $(t,\varepsilon)$-IND-CPA-secure if,
+for all adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\text{IND-CPA}}_{\mathsf{PKE}}(A)$ is $\le \varepsilon$.</p>
+</div>
+<ul>
+<li><strong>Subtlety:</strong> encryption usually does not hide the <strong>length</strong> of the encrypted message<ul>
+<li>Roughly speaking: larger messages require larger ciphertexts (counting argument)</li>
+<li>Hence, we typically require $|m_0| = |m_1|$ (e.g., by quantifying only over such $A$)<ul>
+<li>$\Rightarrow$ security only holds for equal-length messages</li>
+<li>$\Rightarrow$ security only up to message length</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=97658ea4-0647-460a-8502-ceac934cfbee">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="IND-CPA-for-PKE-schemes:-Textbook-RSA">IND-CPA for PKE schemes: Textbook RSA<a class="anchor-link" href="#IND-CPA-for-PKE-schemes:-Textbook-RSA">¶</a></h2><ul>
+<li>Is RSA IND-CPA-secure (for reasonable $t,\varepsilon$)?</li>
+</ul>
+<div style="display:grid; width:85%; margin:0 auto">
+<img alt="IND-CPA game for textbook RSA (step 0)" src="./img/PKE_1/steps/ind_cpa_rsa_step0.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for textbook RSA (step 1)" class="fragment" src="./img/PKE_1/steps/ind_cpa_rsa_step1.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for textbook RSA (step 2)" class="fragment" src="./img/PKE_1/steps/ind_cpa_rsa_step2.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for textbook RSA (step 3)" class="fragment" src="./img/PKE_1/steps/ind_cpa_rsa_step3.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for textbook RSA (step 4)" class="fragment" src="./img/PKE_1/steps/ind_cpa_rsa_step4.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CPA game for textbook RSA (step 5)" class="fragment" src="./img/PKE_1/steps/ind_cpa_rsa_step5.svg" style="grid-area:1/1; width:100%"/>
+</div>
+<ul>
+<li>$\mathsf{KGen}$ chooses $N = pq$, outputs $pk = (N,e)$ and $sk = (N,d)$ with $d = e^{-1} \bmod \varphi(N)$</li>
+<li>$\mathsf{Enc}(pk,m)$ outputs $c = m^e \bmod N$</li>
+<li>$\mathsf{Dec}(sk,c)$ outputs $m = c^d \bmod N$</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=493a7dc6-138d-43c7-ac63-10b9894d8ca2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>No!</strong> RSA $\mathsf{Enc}$ is deterministic, so $A$ can encrypt $m_0$ and compare!</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=255e00c2-c90c-4502-b454-f3d060457db0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="IND-CPA-for-PKE-schemes:-Textbook-RSA">IND-CPA for PKE schemes: Textbook RSA<a class="anchor-link" href="#IND-CPA-for-PKE-schemes:-Textbook-RSA">¶</a></h3><div style="display:flex; align-items:center; gap:1em">
+<div style="flex:8">
+<ul>
+<li><strong>No!</strong> Textbook RSA $\mathsf{Enc}$ is deterministic, so $A$ can encrypt $m_0$ and compare!</li>
+<li>Is this a real problem?<ul>
+<li><strong>Yes!</strong> Imagine an application in which either "yes" or "no" is encrypted</li>
+</ul>
+</li>
+<li>Does this exclude all PKE schemes with deterministic $\mathsf{Enc}$?<ul>
+<li>Unfortunately, yes – this "comparison attack" only assumes deterministic $\mathsf{Enc}$</li>
+</ul>
+</li>
+<li>… ok, so now what?<ul>
+<li>Rule of thumb: <strong>Don't use textbook RSA</strong> – but we will see how this can be fixed</li>
+</ul>
+</li>
+</ul>
+</div>
+<div style="flex:2">
+<img alt="No description has been provided for this image" src="./img/PKE_1/angry.png" style="width:100%"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c298225-842c-4a68-bbc4-6ff8ce53a93a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="OW-CPA-security">OW-CPA security<a class="anchor-link" href="#OW-CPA-security">¶</a></h3><ul>
+<li><strong>(Much) weaker variant of IND-CPA:</strong> one-way security under chosen-plaintext attacks (OW-CPA)</li>
+</ul>
+<div style="display:grid; width:85%; margin:0 auto">
+<img alt="OW-CPA game (step 0)" src="./img/PKE_1/steps/ow_step0.svg" style="grid-area:1/1; width:100%"/>
+<img alt="OW-CPA game (step 1)" class="fragment" src="./img/PKE_1/steps/ow_step1.svg" style="grid-area:1/1; width:100%"/>
+<img alt="OW-CPA game (step 2)" class="fragment" src="./img/PKE_1/steps/ow_step2.svg" style="grid-area:1/1; width:100%"/>
+<img alt="OW-CPA game (step 3)" class="fragment" src="./img/PKE_1/steps/ow_step3.svg" style="grid-area:1/1; width:100%"/>
+<img alt="OW-CPA game (step 4)" class="fragment" src="./img/PKE_1/steps/ow_step4.svg" style="grid-area:1/1; width:100%"/>
+</div>
+<ul>
+<li>Definition of $(t,\varepsilon)$-OW-CPA security as with IND-CPA</li>
+<li><strong>Can show:</strong> $(t,\varepsilon)$-IND-CPA security implies $(\approx t,\varepsilon/2)$-OW-CPA security</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54aefaa8-7e7a-45f6-9472-129afc8552bf">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="More-on-OW-CPA-security">More on OW-CPA security<a class="anchor-link" href="#More-on-OW-CPA-security">¶</a></h3><div style="text-align:center">
+<img alt="ow_nobar" src="./img/PKE_1/ow_nobar.svg" style="vertical-align:middle;width:85%"/>
+</div>
+<ul>
+<li>What is it good for?<ul>
+<li>Use cases in which IND-CPA is not necessary (mostly technical)</li>
+<li>To capture what, e.g., textbook RSA encryption gives us</li>
+</ul>
+</li>
+<li>Does <strong>not</strong> guarantee that, e.g., the first half of $m$ is hidden</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ed257e65-bb78-478c-ae1f-893fa75319dd">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="OW-CPA-security-of-textbook-RSA">OW-CPA security of textbook RSA<a class="anchor-link" href="#OW-CPA-security-of-textbook-RSA">¶</a></h3><p>Textbook RSA is OW-CPA secure, assuming that the RSA problem is hard:</p>
+<ul>
+<li><strong>RSA problem:</strong> given $N,e,y$ for $N,e$ as in RSA, $y \stackrel{\$}{\leftarrow} \mathbb{Z}_N^*$, find $x$ s.t. $x^e = y \bmod N$</li>
+</ul>
+<div style="display:grid; width:85%; margin:0 auto">
+<img alt="RSA problem (step 0)" src="./img/PKE_1/steps/rsa_problem_step0.svg" style="grid-area:1/1; width:100%"/>
+<img alt="RSA problem (step 1)" class="fragment" src="./img/PKE_1/steps/rsa_problem_step1.svg" style="grid-area:1/1; width:100%"/>
+<img alt="RSA problem (step 2)" class="fragment" src="./img/PKE_1/steps/rsa_problem_step2.svg" style="grid-area:1/1; width:100%"/>
+<img alt="RSA problem (step 3)" class="fragment" src="./img/PKE_1/steps/rsa_problem_step3.svg" style="grid-area:1/1; width:100%"/>
+<img alt="RSA problem (step 4)" class="fragment" src="./img/PKE_1/steps/rsa_problem_step4.svg" style="grid-area:1/1; width:100%"/>
+</div>
+<ul>
+<li><strong>Definition:</strong> the RSA problem is $(t,\varepsilon)$-hard iff $\forall A$ w. runtime $\le t$: $\;\mathsf{Adv}^{\text{RSA}}(A) \le \varepsilon$</li>
+<li><strong>Lemma:</strong> RSA problem is $(t,\varepsilon)$-hard $\Rightarrow$ textbook RSA is $(t,\varepsilon - 1/N)$-OW-CPA</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14680766-6609-46e8-ba1b-04b5d98b7ca0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="OW-CPA-security-of-textbook-RSA">OW-CPA security of textbook RSA<a class="anchor-link" href="#OW-CPA-security-of-textbook-RSA">¶</a></h3><div style="text-align:center">
+<img alt="rsa_problem_nobar" src="./img/PKE_1/rsa_problem_nobar.svg" style="vertical-align:middle;width:85%"/>
+</div>
+<ul>
+<li><strong>Lemma:</strong> RSA problem is $(t,\varepsilon)$-hard $\Rightarrow$ textbook RSA is $(t,\varepsilon - 1/N)$-OW-CPA</li>
+<li><strong>Proof idea:</strong><ul>
+<li>Show $\forall A_{\text{OW-CPA}}\ \exists A_{\text{RSA}}$ with same runtime and $\mathsf{Adv}^{\text{RSA}}(A_{\text{RSA}}) - 1/N \ge \mathsf{Adv}^{\text{OW-CPA}}(A_{\text{OW-CPA}})$</li>
+<li>We can set $A_{\text{RSA}} = A_{\text{OW-CPA}}$ (same interface: $y$ is an RSA encryption of a random $x$!)</li>
+</ul>
+</li>
+<li>Similarly: RSA problem is $(t,\varepsilon)$-hard $\Leftarrow$ textbook RSA is $(t,\varepsilon - 1/N)$-OW-CPA</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11ac304a-b4af-4bd8-9e2d-e975de5c53cb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="RSA-security-vs.-hardness-of-factoring">RSA security vs. hardness of factoring<a class="anchor-link" href="#RSA-security-vs.-hardness-of-factoring">¶</a></h3><ul>
+<li>Sometimes claimed: RSA is "based upon hardness of factoring"<ul>
+<li><strong>Factoring problem:</strong> given $N$, output $(P,Q)$</li>
+</ul>
+</li>
+<li>What we know:<ul>
+<li>If you can factor $N$, then you can break RSA (with that $N$): $\;P,Q \rightarrow \varphi(N) = (P-1)(Q-1) \rightarrow d$</li>
+<li>Hence, hardness of the factoring problem is <strong>necessary</strong> for security of RSA</li>
+<li>We have seen that hardness of the RSA problem is <strong>equivalent</strong> to OW-CPA security of textbook RSA encryption</li>
+</ul>
+</li>
+</ul>
+<br/>
+<ul>
+<li><strong>Major open question:</strong> does hardness of factoring imply hardness of RSA?<ul>
+<li>… or: is hardness of the factoring problem also <strong>sufficient</strong> for RSA security?</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=630fb06c-e884-4031-9473-81968d3bc913">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Best-current-attacks-on-RSA">Best current attacks on RSA<a class="anchor-link" href="#Best-current-attacks-on-RSA">¶</a></h3><ul>
+<li>Currently best way to solve the RSA problem ($(N,e,y = x^e) \rightarrow x$): <strong>factor $N$</strong></li>
+<li>Many algorithms for factoring $N$ (none of them truly efficient), e.g.:<ul>
+<li>Trial division/brute force search for $P,Q$</li>
+<li>Using elliptic curves to factor $N$<ul>
+<li>Idea: pretend that $\mathbb{Z}_N$ is a field (which it is not!), define elliptic curve $G$ over $\mathbb{Z}_N$, compute in $G$ until things break ($\rightarrow$ shows that $\mathbb{Z}_N$ is not a field and "why" $\rightarrow$ factorization)</li>
+</ul>
+</li>
+<li>Currently most efficient (but runtime not well-understood): <strong>number field sieve</strong><ul>
+<li>Goal: find nontrivial solutions $(x,y)$ (with $x \neq \pm y$) to $x^2 = y^2 \bmod N$</li>
+<li>Then: $x^2 - y^2 = (x+y)(x-y) = 0 \bmod N$, so $\gcd(x+y,N)$ is a nontrivial factor of $N$</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=042115a2-9bff-4d4f-b1af-1667cff0f178">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Textbook-RSA:-summary">Textbook RSA: summary<a class="anchor-link" href="#Textbook-RSA:-summary">¶</a></h3><ul>
+<li>Summary: where are we now with textbook RSA encryption?<ul>
+<li>Early example of a PKE scheme, technically interesting building block</li>
+<li><strong>But:</strong> not IND-CPA secure ($\rightarrow$ <strong>avoid textbook RSA</strong> in a real-world application!)</li>
+<li>Whatever security there is can be captured with OW-CPA / RSA assumption</li>
+<li>In practice, one often uses $e = 3$</li>
+</ul>
+</li>
+<li>Textbook RSA is an interesting building block:<ul>
+<li>Example: given $\mathsf{Enc}(pk,m)$ for random $m$, hard to recover $m$<ul>
+<li>Important: "random $m$" means $m \stackrel{\$}{\leftarrow} \mathbb{Z}_N^*$, not, e.g., $m \stackrel{\$}{\leftarrow} \{0,1\}$</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>But there is more to say about RSA and other schemes…</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46e76d0a-89e5-426b-9c92-a54b8d5002c1">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="IND-CCA-Security">IND-CCA Security<a class="anchor-link" href="#IND-CCA-Security">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a28d4304-5acf-4ccf-b1b8-8bbf43066bfc">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="More-properties-of-textbook-RSA">More properties of textbook RSA<a class="anchor-link" href="#More-properties-of-textbook-RSA">¶</a></h3><ul>
+<li>Textbook RSA is (multiplicatively) <strong>homomorphic</strong>:</li>
+</ul>
+<p>$$\text{given } c_1 = m_1^e \bmod N \text{ and } c_2 = m_2^e \bmod N \text{, it is } c_1 c_2 = m_1^e m_2^e = (m_1 m_2)^e \bmod N$$</p>
+<ul>
+<li>Now is this property good or bad (in general)?<ul>
+<li>Trick question: it depends on the application</li>
+<li>In some use cases, this may be a useful way, e.g., to <strong>aggregate</strong> encrypted data</li>
+<li>But it also opens the door to "worse" attacks</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=49cfbc54-d285-4737-8857-f4a3d673555f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Motivational-example">Motivational example<a class="anchor-link" href="#Motivational-example">¶</a></h3><ul>
+<li>Imagine a digital auction with host/auctioneer $\mathbf{H}$ and bidders $\mathbf{B}_1, \mathbf{B}_2$:<ul>
+<li>$\mathbf{H}$ wants to sell an item, bidders want to spend as little money as possible</li>
+<li>Bids are integers (amounts) $x_i$ encrypted under $\mathbf{H}$'s public key $pk_{\mathbf{H}}$</li>
+<li>Channel to/from $\mathbf{H}$ itself authenticated but not secret</li>
+</ul>
+</li>
+</ul>
+<div style="text-align:center">
+<img alt="auction" src="./img/PKE_1/auction.svg" style="vertical-align:middle;width:90%"/>
+</div>
+<ul>
+<li>$\mathbf{H}$ sells to bidder $\mathbf{B}_i$ with $x_i &gt; x_{3-i}$</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3b902d2-dd41-42d6-9dd1-f7079cca5f86">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Motivational-example">Motivational example<a class="anchor-link" href="#Motivational-example">¶</a></h3><ul>
+<li>… now imagine $\mathbf{B}_2$ is <strong>malicious</strong>…<ul>
+<li>Assume we use textbook RSA encryption (with $c_i = x_i^e \bmod N$)</li>
+<li>Then $\mathbf{B}_2$ could wait for $\mathbf{B}_1$'s bid and choose $c_2$ adaptively:</li>
+</ul>
+</li>
+</ul>
+<div style="text-align:center">
+<img alt="auction_attack" src="./img/PKE_1/auction_attack.svg" style="vertical-align:middle;width:90%"/>
+</div>
+<ul>
+<li>Then $c_2 = x_1^e \cdot 2^e = (2x_1)^e \bmod N$ (which decrypts to $x_2 := 2x_1$) and $\mathbf{B}_2$ wins<ul>
+<li>(with "acceptable overpaying damage" and only unless an overflow happens)</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=051275f4-b884-42ec-932f-e06101921110">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Motivational-example">Motivational example<a class="anchor-link" href="#Motivational-example">¶</a></h3><div style="text-align:center">
+<img alt="auction_attack" src="./img/PKE_1/auction_attack.svg" style="vertical-align:middle;width:80%"/>
+</div>
+<ul>
+<li>This works with <strong>every</strong> multiplicatively homomorphic scheme!<ul>
+<li>Question: can we get a better "overpaying factor" (i.e., lower than 2)?</li>
+</ul>
+</li>
+<li>At the end of the attack, $\mathbf{B}_2$ does not learn anything about $x_1$!<ul>
+<li>In fact, we will see a scheme which is IND-CPA secure and also susceptible to this kind of attack (since it is multiplicatively homomorphic)</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2f1c21b5-5f1a-4df1-a700-6a620efa8c2d">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="This-is-confusing%E2%80%A6-so-what-do-we-want?">This is confusing… so what <em>do</em> we want?<a class="anchor-link" href="#This-is-confusing%E2%80%A6-so-what-do-we-want?">¶</a></h3><ul>
+<li>Sometimes, we want security against an <strong>active</strong> adversary<ul>
+<li>How to model this? Ideas?</li>
+</ul>
+</li>
+<li>Intuition: give adversary $A$ in the security experiment more power<ul>
+<li>What exactly should an adversary be able to do additionally?</li>
+<li>Motivational example $\rightarrow$ see <strong>reactions</strong> (e.g., of a larger system) to ciphertexts<ul>
+<li>Technically: $A$ may generate ciphertexts (e.g., from honestly generated ones) and…</li>
+<li>… gets to see how such adversarially generated ciphertexts <strong>decrypt</strong>!</li>
+</ul>
+</li>
+<li>Which ciphertexts should $A$ be able to decrypt?<ul>
+<li><strong>Any</strong> ciphertexts! (But of course those then lose their security guarantees)</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Same concept of IND-CCA exists for symmetric encryption* <small>(* = with one LoR query)</small></li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=afecabda-4152-4386-9637-5e883bb45cb9">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="IND-CCA-for-PKE-schemes">IND-CCA for PKE schemes<a class="anchor-link" href="#IND-CCA-for-PKE-schemes">¶</a></h3><p>Indistinguishability under chosen-ciphertext attacks (IND-CCA security):</p>
+<div style="display:grid; width:100%; margin:0 auto">
+<img alt="IND-CCA game for PKE (step 0)" src="./img/PKE_1/steps/ind_cca_pke_step0.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CCA game for PKE (step 1)" class="fragment" src="./img/PKE_1/steps/ind_cca_pke_step1.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CCA game for PKE (step 2)" class="fragment" src="./img/PKE_1/steps/ind_cca_pke_step2.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CCA game for PKE (step 3)" class="fragment" src="./img/PKE_1/steps/ind_cca_pke_step3.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CCA game for PKE (step 4)" class="fragment" src="./img/PKE_1/steps/ind_cca_pke_step4.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CCA game for PKE (step 5)" class="fragment" src="./img/PKE_1/steps/ind_cca_pke_step5.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CCA game for PKE (step 6)" class="fragment" src="./img/PKE_1/steps/ind_cca_pke_step6.svg" style="grid-area:1/1; width:100%"/>
+<img alt="IND-CCA game for PKE (step 7)" class="fragment" src="./img/PKE_1/steps/ind_cca_pke_step7.svg" style="grid-area:1/1; width:100%"/>
+</div>
+<ul>
+<li>$\mathsf{Dec}(sk,\cdot)$ decrypts arbitrary ciphertexts $c'$ (except $c' = c \rightarrow$ output $\bot$)</li>
+<li>Also: same implicit requirement $|m_0| = |m_1|$ as with IND-CPA</li>
+</ul>
+<div style="background:#fde9d9; border:1px solid #e46c0a; padding:0.3em 1em; margin:0.3em 0">
+<p><strong>Definition:</strong> A public-key encryption scheme $\mathsf{PKE}$ is $(t,\varepsilon)$-IND-CCA-secure if, for all
+adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\text{IND-CCA}}_{\mathsf{PKE}}(A)$ is $\le \varepsilon$.</p>
+</div>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5f239d71-e8de-4863-9592-262e18fd87ae">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="IND-CCA-for-PKE-schemes:-discussion">IND-CCA for PKE schemes: discussion<a class="anchor-link" href="#IND-CCA-for-PKE-schemes:-discussion">¶</a></h3><ul>
+<li>Giving $A$ access to $\mathsf{Dec}(sk,\cdot)$: doesn't this go too far?<ul>
+<li>Yields strong and universal, application-independent definition<ul>
+<li>Not every use case justifies full $\mathsf{Dec}$ access, but full $\mathsf{Dec}$ access covers most use cases</li>
+</ul>
+</li>
+<li>We can achieve this definition (under reasonable assumptions)</li>
+</ul>
+</li>
+<li><strong>Lemma:</strong> $\mathsf{PKE}$ $(t,\varepsilon)$-IND-CCA-secure $\Rightarrow$ $\mathsf{PKE}$ $(t,\varepsilon)$-IND-CPA-secure<ul>
+<li>Follows directly from the definition</li>
+<li>Consequence: textbook RSA is not IND-CCA secure</li>
+</ul>
+</li>
+<li><strong>Theorem</strong> (informal, without proof): encrypting with an IND-CCA-secure PKE scheme implies secure channels against active adversaries<ul>
+<li>Somewhat complex to formalize, also need to talk about key management</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b2927eb1-84b2-4a38-9a7c-aaf0567bd873">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Variant-of-RSA:-PKCS%231-v1.5-(1993)">Variant of RSA: PKCS#1 v1.5 (1993)<a class="anchor-link" href="#Variant-of-RSA:-PKCS%231-v1.5-(1993)">¶</a></h2>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0c0f9f6e-131f-4b9f-a8fe-60fadd8bed46">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Let's-travel-back-in-time-for-a-moment%E2%80%A6">Let's travel back in time for a moment…<a class="anchor-link" href="#Let's-travel-back-in-time-for-a-moment%E2%80%A6">¶</a></h3><ul>
+<li>1993: the internet starts to become popular</li>
+<li>Sudden requirement: secure internet communication/encryption<ul>
+<li>RSA-PKCS#1 v1.5 (RSA Labs 1993), SSL 1.0 (Netscape 1994) use RSA variants</li>
+<li><strong>Problem:</strong> IND-CPA not even sufficient, IND-CCA (then) not well-understood</li>
+<li>… so they rolled their own RSA variant (<strong>don't do this!</strong>)</li>
+<li>Next slides: upgrading RSA to IND-CCA security</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cc823ac4-b70f-4c37-a9ba-6452e353a3f2">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="How-to-%22repair%22-textbook-RSA">How to "repair" textbook RSA<a class="anchor-link" href="#How-to-%22repair%22-textbook-RSA">¶</a></h3><ul>
+<li>Textbook RSA: $c = m^e \bmod N$ <small>(deterministic, homomorphic!)</small></li>
+<li>Discussion: how could you possibly fix this (w/o even changing $\mathsf{KGen}$)?</li>
+<li><strong>Idea:</strong> randomized padding<ul>
+<li>$c = (\mathsf{pad}(m,r))^e \bmod N$ <small>($r$ random bitstring, fresh for each encryption, examples of pads follow)</small></li>
+<li>$\mathsf{Dec}(sk,c)$ computes $\rho = c^d \bmod N$, "unpads/checks" $\rho$, extracts $m$</li>
+<li>Textbook RSA: $\mathsf{pad}(m,r) = m$</li>
+<li>Looks better: $\mathsf{pad}(m,r) = r \,\|\, m$ <small>("$\|$" is bitstring concatenation, leftmost bit is msb, say for $|r| = 200$)</small><ul>
+<li>How would $\mathsf{Dec}$ look like?</li>
+<li>"Solves" (heuristically) the determinism problem, but what about homomorphism?</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e049543b-3086-4594-9d3c-40c161901ec7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="How-to-%22repair%22-textbook-RSA">How to "repair" textbook RSA<a class="anchor-link" href="#How-to-%22repair%22-textbook-RSA">¶</a></h3><ul>
+<li>Padded RSA: $c = (\mathsf{pad}(m,r))^e \bmod N$</li>
+<li>Problem with $\mathsf{pad}(m,r) = r \,\|\, m$: <strong>homomorphism</strong><ul>
+<li>$c \cdot 2^e \bmod N$ encrypts $2m$ (up to msb) for $r' = 2r + \mathrm{msb}(m)$ <small>(unless there is an overflow mod $N$)</small></li>
+</ul>
+</li>
+<li>Second approach: $\mathsf{pad}(m,r) = \mathit{const} \,\|\, r \,\|\, m$ <small>(for some fixed constant $\mathit{const}$)</small><ul>
+<li>$\mathsf{Dec}$ checks that $\mathit{const}$ is in the right place <small>(intuition: homomorphic operations "break" $\mathit{const}$)</small></li>
+<li>This is in fact almost PKCS v1.5 (1993) (still slightly simplified):</li>
+</ul>
+</li>
+</ul>
+<p>$$\mathsf{pad}_{\text{PKCS1.5}}(m,r) = \texttt{0x00} \,\|\, \texttt{0x02} \,\|\, r \,\|\, \texttt{0x00} \,\|\, m$$</p>
+<ul>
+<li>Ok, looks good, we're done here, right?<ul>
+<li>Actually, no, because it's 1993</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d84f45c-f3f4-422f-9da3-784cc3da6a70">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="The-problem-with-PKCS-v1.5-padding">The problem with PKCS v1.5 padding<a class="anchor-link" href="#The-problem-with-PKCS-v1.5-padding">¶</a></h3><ul>
+<li>PKCS v1.5:</li>
+</ul>
+<p>$$c = (\mathsf{pad}(m,r))^e \bmod N \quad \text{for} \quad \mathsf{pad}(m,r) = \texttt{0x00} \,\|\, \texttt{0x02} \,\|\, r \,\|\, \texttt{0x00} \,\|\, m$$</p>
+<div style="display:flex; align-items:flex-start; gap:1em">
+<div style="flex:8">
+<ul>
+<li>1998: Daniel <strong>Bleichenbacher</strong> breaks IND-CCA security of RSA-PKCS v1.5<ul>
+<li>Observation: $c \cdot s^e \bmod N$ is "valid" (i.e., decrypts to something) "by chance" with probability $\approx 2^{-24}$ (for the slightly simplified padding above)</li>
+<li>Decryption of such a $c \cdot s^e \bmod N$ yields $m \cdot s$ (and thus $m$)</li>
+<li>In fact, Bleichenbacher's attack only needs to know <em>whether or not</em> $c \cdot s^e \bmod N$ would decrypt correctly, requires $\approx 2^{20}$ queries (or less)</li>
+<li>Affects web services that use SSL/TLS <small>("ROBOT" [2018!] affects 27/100 top domains)</small></li>
+</ul>
+</li>
+</ul>
+</div>
+<div style="flex:2; text-align:center">
+<img alt="No description has been provided for this image" src="./img/PKE_1/bleichenbacher.png" style="width:100%"/>
+<small>Image source: Wikipedia</small>
+</div>
+</div>
+<ul>
+<li>… now what?    <strong>Next week:</strong> Secure RSA variant, DH-based PKE</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7032ef32-d872-44d6-a3ff-1f318779fad1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="RSA-but-how?">RSA but how?<a class="anchor-link" href="#RSA-but-how?">¶</a></h2><p>In general: If alternatives are available better use them.
+<h2 id="RSA-In-practice?">RSA In practice?<a class="anchor-link" href="#RSA-In-practice?">¶</a></h2><p>In general: If alternatives are available better use them.
 RSA is just a trapdoor permutation and should never be used directly as encryption system (textbook RSA).
 It has to be embedded/transformed before usage, e.g., OAEP, PKCS1v2.0, or ISO 18033-2</p>
 <p>ISO 18033-2 standard roughly:</p>
