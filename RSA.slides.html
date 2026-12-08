@@ -7517,8 +7517,8 @@ main {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="RSA---Rivest-Shamir-Adelman">RSA - Rivest Shamir Adelman<a class="anchor-link" href="#RSA---Rivest-Shamir-Adelman">¶</a></h2><ul>
-<li><strong>R</strong>ivest <strong>S</strong>hamir <strong>A</strong>delman (RSA) - Adi Shamir, Ron Rivest, Leonard Adelman (all MIT at that time)</li>
+<h2 id="RSA---Rivest-Shamir-Adleman">RSA - Rivest Shamir Adleman<a class="anchor-link" href="#RSA---Rivest-Shamir-Adleman">¶</a></h2><ul>
+<li><strong>R</strong>ivest <strong>S</strong>hamir <strong>A</strong>delman (RSA) - Adi Shamir, Ron Rivest, Leonard Adleman (all MIT at that time)</li>
 <li>Algorithm first published 1977 <a href="https://dspace.mit.edu/bitstream/handle/1721.1/148910/MIT-LCS-TM-082.pdf?sequence=1">"A Method for Obtaining Digital Signatures and Public-key Cryptosystems"</a> ($\approx$28 K citations)<ul>
 <li>since 1969 the British signals intelligence GCHQ knew about public-key cryptography (first RSA then DH like)</li>
 </ul>
@@ -7540,7 +7540,7 @@ main {
 <img alt="Goldwasser and Micali" src="./img/goldwasser_micali.jpg" style="vertical-align:middle;width:40%" width="150"/>
 </div>
 <div align="center">
-<a href="https://en.wikipedia.org/wiki/Prime_number#/media/File:Primes-vs-composites.svg">(image source)</a><a href="https://news.mit.edu/sites/default/files/images/201303/20130312170549-0.jpg">(image source)</a>
+<a href="https://assets.esecurityplanet.com/uploads/2022/05/ESP.RSAFounders.jpeg">(image source)</a><a href="https://news.mit.edu/sites/default/files/images/201303/20130312170549-0.jpg">(image source)</a>
 </div>
 </div>
 </div>
@@ -7558,15 +7558,35 @@ main {
 <li>$F(pk,\cdot)$ the $pk$ defines a mapping function $X \to Y$</li>
 <li>$F^{-1}(sk,\cdot)$ defines a function $Y \to X$ that <em>inverts</em> $F(pk,\cdot)$</li>
 </ul>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a11e05f0-4ed0-4a6a-acb0-e87a24ea3e67">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>It holds that $\forall(pk,sk)$ that are the output of $G()$:
 $$
 \forall x \in X: F^{-1}(sk, F(pk,x)) = x 
-$$
-<em>Note:</em> If both sets are equal ($X = Y$) then it is a <em>trapdoor permutation</em>. A secure trapdoor function/permutation is hard to revert without the trapdoor $sk$</p>
+$$</p>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4e8aeea-683d-4b56-a9fd-cb7f6998a1d6">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><em>Note:</em> If both sets are equal ($X = Y$) then it is a <em>trapdoor permutation</em>. A secure trapdoor function/permutation is hard to revert without the trapdoor $sk$</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=199be5dc-4b9d-45a9-8e38-12a7d228e728">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7575,7 +7595,7 @@ $$
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="Trapdoor-permutation">Trapdoor permutation<a class="anchor-link" href="#Trapdoor-permutation">¶</a></h2><p>Note that there are few (widely believed) <em>trapdoor permutations</em></p>
 <ul>
-<li><strong>RSA familiy</strong> of trapdoor permutations (this slide deck)</li>
+<li><strong>RSA family</strong> of trapdoor permutations (this slide deck)</li>
 <li><strong>Rabin/Williams</strong> squaring permutation on quadratic residues modulo a Blum integer</li>
 </ul>
 </div>
@@ -7599,22 +7619,22 @@ $$
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="RSA-as-a-Trapdoor-permutation">RSA as a Trapdoor permutation<a class="anchor-link" href="#RSA-as-a-Trapdoor-permutation">¶</a></h2><p>The RSA <em>trapdoor permutation</em> is a triple of efficient algorithms $\langle G,F,F^{-1} \rangle$</p>
+<h2 id="RSA-as-a-Trapdoor-Permutation">RSA as a Trapdoor Permutation<a class="anchor-link" href="#RSA-as-a-Trapdoor-Permutation">¶</a></h2><p>The RSA <em>trapdoor permutation</em> is a triple of efficient algorithms $\langle G,F,F^{-1} \rangle$</p>
 <ul>
 <li>$G()$ key generation function:<ul>
 <li>Choose two random primes $p,q$ of at least $ 2048 $ bit each and compute the $ 4096 $ bit <em>modulus</em> $n =pq $</li>
 <li>Choose integers $e,d$ such that $e\cdot d = 1 \pmod{\varphi(n)}$<ul>
-<li>There are some commonly used values for $ e $ such as $ e = 3 $ or $ e = 2^{16} + 1 = 65537$</li>
+<li>There is a commonly used value for $ e $ which is $2^{16} + 1 = 65537$ (historically $e=3$)</li>
 </ul>
 </li>
 <li>Output $pk = (n,e)$ and $sk=(n,d)$<ul>
-<li>The variabel $ e $ is called the <em>encryption exponent</em> and $ d $ is called the <em>decryption exponent</em>.</li>
+<li>The variable $ e $ is called the <em>encryption exponent</em> and $ d $ is called the <em>decryption exponent</em>.</li>
 </ul>
 </li>
 </ul>
 </li>
 <li>$F(pk,x) = x^e \pmod{\mathbb{Z}_n}$<ul>
-<li>This trapdoor permutation defines a mapping between all invertable elements $\mathbb{Z}_n^* \to \mathbb{Z}_n^*$</li>
+<li>This trapdoor permutation defines a mapping between all invertible elements $\mathbb{Z}_n^* \to \mathbb{Z}_n^*$</li>
 </ul>
 </li>
 <li>$F^{-1}(sk,y) = y^d \pmod{\mathbb{Z}_n}$<ul>
@@ -7626,16 +7646,42 @@ $$
 </div>
 </div>
 </div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=32d6f458-92d2-4583-ab8e-146992eedc04">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="RSA-as-a-Trapdoor-Permutation">RSA as a Trapdoor Permutation<a class="anchor-link" href="#RSA-as-a-Trapdoor-Permutation">¶</a></h3>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b597b73b-4865-4672-8e1b-a1020935e1ef">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>To show that $F^{-1}(sk, F(pk,x)) = x $ we use the fact that there exists some $ k $ such that $ ed = k \cdot \varphi(n) + 1 $ since $ e \cdot d = 1 \pmod{\varphi(n)} $.</p>
+<p>If $x$ is <em>relatively prime</em> to $n$, i.e., $\gcd(x,n) = 1$, then $x^{\varphi(n)} \equiv 1 \pmod n$ by <em>Euler's theorem</em>.</p>
+<p>$$
+y^d = (x^e)^d = x^{ed} = x^{k\cdot \varphi(n)+1} = \left( x^{\varphi(n)}\right)^k \cdot x = (1)^k \cdot x = x \pmod n
+$$</p>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a8ad2e3c-c699-4c86-a100-a3cdb0c4b073">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="RSA---Hardness">RSA - Hardness<a class="anchor-link" href="#RSA---Hardness">¶</a></h2><ul>
+<h3 id="RSA-Hardness">RSA Hardness<a class="anchor-link" href="#RSA-Hardness">¶</a></h3><ul>
 <li>Computing $\varphi(n)$ without knowing the factorization of $ n $ is the difficulty of computing $ d $</li>
-<li>This is refered to as the <em>RSA problem</em>, which can be solved by factoring $ n $ and computing $\varphi(n) = (p-1)(q-1)$</li>
-<li>Knowing $\varphi(n)$, the multiplicative inverse of $ e $ can be calculated efficiently e.g., with using the extended euclidean algorithm
+<li>Thus, computing $d$ is <em>as hard as factoring</em> $n$, the <em>RSA problem</em> (inverting $x^e \to x$) is at most as hard. This can be solved by factoring $ n $ and computing $\varphi(n) = (p-1)(q-1)$</li>
+<li>Knowing $\varphi(n)$, the multiplicative inverse ($d$) of $ e $ can be calculated efficiently e.g., with using the extended euclidean algorithm
 $$
 \begin{align*}
 \varphi(n) &amp;= (p-1)(q-1)\\
@@ -7681,7 +7727,7 @@ $$</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Public-Kex-Encryption">Public-Kex Encryption<a class="anchor-link" href="#Public-Kex-Encryption">¶</a></h3><ul>
+<h3 id="Public-Key-Encryption">Public-Key Encryption<a class="anchor-link" href="#Public-Key-Encryption">¶</a></h3><ul>
 <li>Formally: a <strong>public-key encryption (PKE) scheme</strong> consists of 3 algorithms:</li>
 </ul>
 <div style="background:#fde9d9; border:1px solid #e46c0a; padding:0.3em 1em; margin:0.3em 0">
@@ -7717,7 +7763,7 @@ $$</li>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
-<li>Correctness of RSA follows from:</li>
+<li>Correctness of RSA follows from the trapdoor permuation:</li>
 </ul>
 <p>$$c^d = (m^e)^d = m^{ed} = m^{k \cdot \varphi(N)+1} = \left(m^{\varphi(N)}\right)^k \cdot m = \left( 1 \right)^k \cdot m = m \bmod N$$</p>
 </div>
@@ -7744,12 +7790,12 @@ $$</li>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="%22Textbook%22/raw-RSA-Encryption-(insecure)">"Textbook"/raw RSA Encryption (insecure)<a class="anchor-link" href="#%22Textbook%22/raw-RSA-Encryption-(insecure)">¶</a></h2><p>RSA encryption scheme (in its original, "textbook" form):</p>
+<h2 id="%22Textbook%22/raw-RSA-Encryption-(insecure)">"Textbook"/raw RSA Encryption (insecure)<a class="anchor-link" href="#%22Textbook%22/raw-RSA-Encryption-(insecure)">¶</a></h2><p>RSA encryption scheme (in its original, "textbook" form) is basically the trapdoor permuation described above:</p>
 <ul>
 <li>$\mathsf{KGen}$ proceeds as follows:<ul>
 <li>Choose two large (distinct) primes $p,q$, set $N = pq$, and compute $|\mathbb{Z}_N^*| = \varphi(N) = (p-1)(q-1)$</li>
 <li>Choose random $e$ with $\gcd(e,\varphi(N)) = 1$, set $d = e^{-1} \bmod \varphi(N)$</li>
-<li>Output $(pk,sk) = ((N,e),(N,d))$, message and ciphertext space is the ring $\mathcal{M} = \mathcal{C} = \mathbb{Z}_N^*$</li>
+<li>Output $(pk,sk) = ((N,e),(N,d))$, message and ciphertext space is the <em>group</em> $\mathcal{M} = \mathcal{C} = \mathbb{Z}_N^*$</li>
 </ul>
 </li>
 <li>$\mathsf{Enc}(pk,m)$ outputs $c = m^e \bmod N$</li>
@@ -7776,7 +7822,7 @@ which have to be addressed when RSA should be used in a secure way.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">rsa_gen</span><span class="p">(</span><span class="n">bits</span><span class="o">=</span><span class="mi">2</span><span class="o">^</span><span class="mi">1024</span><span class="p">,</span><span class="n">_p</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">_q</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">e</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
@@ -7818,7 +7864,7 @@ which have to be addressed when RSA should be used in a secure way.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">rsa_enc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">m</span><span class="p">):</span>
@@ -7847,7 +7893,7 @@ which have to be addressed when RSA should be used in a secure way.</p>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">str_to_num</span><span class="p">(</span><span class="n">s</span><span class="p">,</span><span class="n">n</span><span class="p">):</span>
@@ -8031,26 +8077,26 @@ which have to be addressed when RSA should be used in a secure way.</p>
 </div>
 </div>
 </div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=74a7f145-0fb3-4152-8209-567dc746c495">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c142da0b-cb6f-442a-8b42-de35883ba041">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Raw-RSA---Exampel-(insecure)">Raw RSA - Exampel (insecure)<a class="anchor-link" href="#Raw-RSA---Exampel-(insecure)">¶</a></h3><ul>
-<li>Lets pick some primes $p=2$ and $q=11$ and compute $n = pq = 22$</li>
-<li>Compute $\varphi(n) = (p-1)(q-1) = 10$</li>
+<h3 id="Raw-RSA---Example-(insecure)">Raw RSA - Example (insecure)<a class="anchor-link" href="#Raw-RSA---Example-(insecure)">¶</a></h3><ul>
+<li>Let's pick some primes $p=3$ and $q=11$ and compute $n = pq = 33$</li>
+<li>Compute $\varphi(n) = (p-1)(q-1) = 20$</li>
 <li>Find some $e$ such that:<ul>
 <li>It is <em>relatively prime</em> to $\varphi(n)$, i.e., $\gcd(e,\varphi(n))=1$</li>
 <li>There is a $d$ such that $e\cdot d = 1 \pmod{\varphi(n)}$</li>
 </ul>
 </li>
 <li>For our example set $ e = 3 $ and $ d = 7 $, i.e., $ 3 \cdot 7 = 1 \pmod{\varphi(n)}$</li>
-<li>Publish $ pk = (n,e) = (22,3) $ and store $ sk = (n,d) = (22,7) $</li>
+<li>Publish $ pk = (n,e) = (33,3) $ and store $ sk = (n,d) = (33,7) $</li>
 <li><strong>Encryption:</strong> of message $ m = 8 $
-$$ c = m^e \pmod n = 8^3 \pmod{22} = 512 \pmod{22} = 6 $$</li>
+$$ c = m^e \pmod n = 8^3 \pmod{33} = 512 \pmod{33} = 17 $$</li>
 <li><strong>Decryption:</strong> of ciphertext $ c = 6 $
-$$ m = c^d \pmod n = 6^7 \pmod{22} = 279936 \pmod{22} = 8 $$</li>
+$$ m = c^d \pmod n = 17^7 \pmod{33} = 410338673 \pmod{33} = 8 $$</li>
 </ul>
 </div>
 </div>
@@ -8060,10 +8106,10 @@ $$ m = c^d \pmod n = 6^7 \pmod{22} = 279936 \pmod{22} = 8 $$</li>
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">n</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">_</span> <span class="o">=</span> <span class="n">rsa_gen</span><span class="p">(</span><span class="n">bits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">_p</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">_q</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span><span class="n">e</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">n</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">q</span> <span class="o">=</span> <span class="n">rsa_gen</span><span class="p">(</span><span class="n">bits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">_p</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">_q</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span><span class="n">e</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8076,12 +8122,38 @@ $$ m = c^d \pmod n = 6^7 \pmod{22} = 279936 \pmod{22} = 8 $$</li>
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>n = 22
+<pre>n = 33
 e = 3
 d = 7
-p = 2
+p = 3
 q = 11
 </pre>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a2e759e3-fcfc-44bc-97c6-8358724d7597">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">phi_n</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="n">q</span><span class="o">-</span><span class="mi">1</span><span class="p">);</span> <span class="n">phi_n</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child jp-OutputArea-executeResult">
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[24]:</div>
+<div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
+<pre>20</pre>
 </div>
 </div>
 </div>
@@ -8091,10 +8163,10 @@ q = 11
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">rsa_enc</span><span class="p">(</span><span class="mi">22</span><span class="p">,</span><span class="mi">3</span><span class="p">,</span><span class="mi">8</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">c</span> <span class="o">=</span> <span class="n">rsa_enc</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">m</span><span class="o">=</span><span class="mi">8</span><span class="p">);</span> <span class="n">c</span>
 </pre></div>
 </div>
 </div>
@@ -8105,9 +8177,9 @@ q = 11
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[16]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[18]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>6</pre>
+<pre>17</pre>
 </div>
 </div>
 </div>
@@ -8117,10 +8189,10 @@ q = 11
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">rsa_dec</span><span class="p">(</span><span class="mi">22</span><span class="p">,</span><span class="mi">7</span><span class="p">,</span><span class="mi">6</span><span class="p">)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">rsa_dec</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">c</span><span class="o">=</span><span class="n">c</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -8131,7 +8203,7 @@ q = 11
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[17]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[19]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>8</pre>
 </div>
@@ -8145,7 +8217,7 @@ q = 11
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Raw-RSA---Parameters-(p,q)-too-small">Raw RSA - Parameters (p,q) too small<a class="anchor-link" href="#Raw-RSA---Parameters-(p,q)-too-small">¶</a></h3><p>If $p$ and $q$ are to small $n$ can be factorized:</p>
+<h3 id="Raw-RSA---Parameters-(p,q)-too-small">Raw RSA - Parameters (p,q) too small<a class="anchor-link" href="#Raw-RSA---Parameters-(p,q)-too-small">¶</a></h3><p>If $p$ and $q$ are too small $n$ can be factorized:</p>
 </div>
 </div>
 </div>
@@ -8154,10 +8226,10 @@ q = 11
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">n</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">_</span><span class="p">,</span><span class="n">_</span> <span class="o">=</span> <span class="n">rsa_gen</span><span class="p">(</span><span class="n">bits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">_p</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span><span class="n">_q</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span><span class="n">e</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="c1"># Alice </span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">n</span><span class="p">,</span><span class="n">e</span><span class="p">,</span><span class="n">d</span><span class="p">,</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="o">=</span> <span class="n">rsa_gen</span><span class="p">(</span><span class="n">bits</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span><span class="n">_p</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">_q</span><span class="o">=</span><span class="mi">11</span><span class="p">,</span><span class="n">e</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span><span class="n">verbose</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="c1"># Alice </span>
 </pre></div>
 </div>
 </div>
@@ -8170,10 +8242,10 @@ q = 11
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>n = 22
+<pre>n = 33
 e = 3
 d = 7
-p = 2
+p = 3
 q = 11
 </pre>
 </div>
@@ -8185,10 +8257,10 @@ q = 11
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">n</span><span class="o">=</span><span class="mi">22</span><span class="p">;</span> <span class="n">e</span><span class="o">=</span><span class="mi">3</span> <span class="c1"># Attacker uses pk of Alice</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">n</span><span class="o">=</span><span class="mi">33</span><span class="p">;</span> <span class="n">e</span><span class="o">=</span><span class="mi">3</span> <span class="c1"># Attacker uses pk of Alice</span>
 </pre></div>
 </div>
 </div>
@@ -8199,7 +8271,7 @@ q = 11
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [29]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">factor</span><span class="p">(</span><span class="n">n</span><span class="p">)</span> <span class="c1"># factors n into its prime factors</span>
@@ -8213,9 +8285,9 @@ q = 11
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[20]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[29]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>2 * 11</pre>
+<pre>3 * 11</pre>
 </div>
 </div>
 </div>
@@ -8225,10 +8297,10 @@ q = 11
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">phi_n</span><span class="o">=</span><span class="p">(</span><span class="mi">2</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="mi">11</span><span class="o">-</span><span class="mi">1</span><span class="p">);</span> <span class="n">phi_n</span> <span class="c1"># computes phi with known factors </span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="n">phi_n</span><span class="o">=</span><span class="p">(</span><span class="mi">3</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">*</span><span class="p">(</span><span class="mi">11</span><span class="o">-</span><span class="mi">1</span><span class="p">);</span> <span class="n">phi_n</span> <span class="c1"># computes phi with known factors </span>
 </pre></div>
 </div>
 </div>
@@ -8239,9 +8311,9 @@ q = 11
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[21]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[31]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
-<pre>10</pre>
+<pre>20</pre>
 </div>
 </div>
 </div>
@@ -8251,7 +8323,7 @@ q = 11
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [32]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">d</span><span class="o">=</span><span class="n">inverse_mod</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="n">phi_n</span><span class="p">);</span><span class="n">d</span> <span class="c1"># compute secret key by inverting e </span>
@@ -8265,7 +8337,7 @@ q = 11
 </div>
 <div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child jp-OutputArea-executeResult">
-<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[22]:</div>
+<div class="jp-OutputPrompt jp-OutputArea-prompt">Out[32]:</div>
 <div class="jp-RenderedText jp-OutputArea-output jp-OutputArea-executeResult" data-mime-type="text/plain" tabindex="0">
 <pre>7</pre>
 </div>
@@ -8596,7 +8668,7 @@ Wall time: 3min 4s
 </tr>
 </tbody>
 </table>
-<p><small>No new algorithm – progress from engineering (GPU ports written with the help of AI coding agents). Source: <a href="https://en.wikipedia.org/wiki/RSA_numbers">Wikipedia: RSA numbers</a>, <a href="https://en.wikipedia.org/wiki/Integer_factorization_records">WikiFactorization records (wikipedia)</a></small></p>
+<p><small>No new algorithm – progress from engineering (GPU ports written with the help of AI coding agents). Source: <a href="https://en.wikipedia.org/wiki/RSA_numbers">Wikipedia: RSA numbers</a>, <a href="https://en.wikipedia.org/wiki/Integer_factorization_records">Factorization records (wikipedia)</a></small></p>
 </div>
 </div>
 </div>
@@ -8607,7 +8679,7 @@ Wall time: 3min 4s
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="$p$-and-$q$-must-be-approximately-the-same-size">$p$ and $q$ must be approximately the same size<a class="anchor-link" href="#$p$-and-$q$-must-be-approximately-the-same-size">¶</a></h3><p>If one prime factor is small then factoring is easier <a href="https://en.wikipedia.org/wiki/Lenstra_elliptic_curve_factorization">cf.</a></p>
+<h3 id="$p$-and-$q$-must-be-approximately-the-same-size">$p$ and $q$ must be approximately the same size<a class="anchor-link" href="#$p$-and-$q$-must-be-approximately-the-same-size">¶</a></h3><p>Each prime factor must be large, if one is small then factoring is easier <a href="https://en.wikipedia.org/wiki/Lenstra_elliptic_curve_factorization">cf.</a></p>
 </div>
 </div>
 </div>
@@ -8762,7 +8834,7 @@ Wall time: 100 ms
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p><strong>Raw RSA:</strong> (now assume large $p$ and $q$, other problems?)</p>
 <ul>
-<li>Lets pick some primes $p$ and $q$ and compute $n = pq $</li>
+<li>Let's pick some primes $p$ and $q$ and compute $n = pq $</li>
 <li>Compute $\varphi(n) = (p-1)(q-1) $</li>
 <li>Find some $e$ such that:<ul>
 <li>It is <em>relatively prime</em> to $\varphi(n)$, i.e., $\gcd(e,\varphi(n))=1$</li>
@@ -8789,7 +8861,7 @@ Wall time: 100 ms
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Raw-RSA---Data-patterns-visible">Raw RSA - Data patterns visible<a class="anchor-link" href="#Raw-RSA---Data-patterns-visible">¶</a></h3><p>Raw RSA is deterministic encryption, the same plain text leads to the same ciphertext.
+<h3 id="Raw-RSA---Data-patterns-visible">Raw RSA - Data patterns visible<a class="anchor-link" href="#Raw-RSA---Data-patterns-visible">¶</a></h3><p>Raw RSA is deterministic encryption, the same plaintext leads to the same ciphertext.
 Moreover, since the public key $pk$ of Alice is public, an attacker can create a dictionary of common values.</p>
 <div class="highlight"><pre><span></span>Alice<span class="w">  </span>&lt;-----<span class="w"> </span>E<span class="o">(</span>n,e,<span class="s2">"all good"</span><span class="o">)</span><span class="w"> </span>-----<span class="w"> </span>Bob
 Alice<span class="w">  </span>&lt;-----<span class="w"> </span>E<span class="o">(</span>n,e,<span class="s2">"error"</span><span class="o">)</span><span class="w"> </span>--------<span class="w"> </span>Bob
@@ -8884,7 +8956,8 @@ Alice<span class="w">  </span>&lt;-----<span class="w"> </span>E<span class="o">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Raw-RSA---Integrity-not-ensured">Raw RSA - Integrity not ensured<a class="anchor-link" href="#Raw-RSA---Integrity-not-ensured">¶</a></h3><p>The integrity of the ciphertext is not ensured. Therefore, the ciphertext is malleable.</p>
+<h3 id="Raw-RSA---Integrity-not-ensured">Raw RSA - Integrity not ensured<a class="anchor-link" href="#Raw-RSA---Integrity-not-ensured">¶</a></h3><p>The integrity of the ciphertext is not ensured. Thus, the ciphertext is malleable and due to the (multiplicatively) <em>homomorphic</em>
+properties also targeted manipulation is possible.</p>
 </div>
 </div>
 </div>
@@ -9240,7 +9313,7 @@ q = 1752793479067766251104415757133000142208020025666968179498241835032181963482
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Other-RSA-gotchas">Other RSA gotchas<a class="anchor-link" href="#Other-RSA-gotchas">¶</a></h2><p>Over the years a lot of attacks against RSA have been <a href="https://crypto.stanford.edu/~dabo/papers/RSA-survey.pdf">studied</a>. This shows that getting it right in practise is non-trivial</p>
+<h2 id="Other-RSA-gotchas">Other RSA gotchas<a class="anchor-link" href="#Other-RSA-gotchas">¶</a></h2><p>Over the years a lot of attacks against RSA have been <a href="https://crypto.stanford.edu/~dabo/papers/RSA-survey.pdf">studied</a>. This shows that getting certain schemes right in practice is non-trivial:</p>
 <ul>
 <li><em>Coppersmith attack</em><ul>
 <li>Low encryption exponent $ e $ and small message $ m $</li>
@@ -9251,7 +9324,7 @@ q = 1752793479067766251104415757133000142208020025666968179498241835032181963482
 <li>Low decryption exponent $ d $</li>
 </ul>
 </li>
-<li><em>Hastad's broadcast attack</em><ul>
+<li><em>Håstad's broadcast attack</em><ul>
 <li>Same message to different public key (moduli) with same (small) $ e $</li>
 </ul>
 </li>
@@ -9280,7 +9353,7 @@ q = 1752793479067766251104415757133000142208020025666968179498241835032181963482
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Security-Properties-of-%22Textbook%22-RSA">Security Properties of "Textbook" RSA<a class="anchor-link" href="#Security-Properties-of-%22Textbook%22-RSA">¶</a></h2>
+<h2 id="Formal-Security-Properties-of-%22Textbook%22-RSA">Formal Security Properties of "Textbook" RSA<a class="anchor-link" href="#Formal-Security-Properties-of-%22Textbook%22-RSA">¶</a></h2><p><a id="ind-cpa"></a></p>
 </div>
 </div>
 </div>
@@ -9296,9 +9369,9 @@ q = 1752793479067766251104415757133000142208020025666968179498241835032181963482
 <li>$\mathsf{Enc}(pk,m)$ outputs $c = m^e \bmod N$</li>
 <li>$\mathsf{Dec}(sk,c)$ outputs $m = c^d \bmod N$</li>
 </ul>
-<br/>
+<p><br/></p>
 <ul>
-<li><strong>Correctness:</strong> ✓</li>
+<li><strong>Correctness:</strong> ✓ follows from the trapdoor permuation</li>
 <li><strong>Security:</strong> What kind of security "should" we want?<ul>
 <li>Reasonable: adapt notion from symmetric to public-key encryption</li>
 <li>Eve should not learn anything "additional" about $m$ from $c$ (except length)</li>
@@ -9365,7 +9438,7 @@ for all adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\t
 </ul>
 </li>
 <li>IND-CPA security is standard, equivalent to "semantic security" (complex definition, directly captures "$c$ does not give additional info about $m$")<ul>
-<li><strong>But:</strong> IND-CPA security does not capture <em>active attacks</em> $\rightarrow$ signatures and PKI</li>
+<li><strong>But:</strong> IND-CPA security does not capture <em>active attacks</em> $\rightarrow$ IND-CCA</li>
 </ul>
 </li>
 </ul>
@@ -9569,11 +9642,11 @@ for all adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\t
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="RSA-security-vs.-hardness-of-factoring">RSA security vs. hardness of factoring<a class="anchor-link" href="#RSA-security-vs.-hardness-of-factoring">¶</a></h3><ul>
 <li>Sometimes claimed: RSA is "based upon hardness of factoring"<ul>
-<li><strong>Factoring problem:</strong> given $N$, output $(P,Q)$</li>
+<li><strong>Factoring problem:</strong> given $N$, output $(p,q)$</li>
 </ul>
 </li>
 <li>What we know:<ul>
-<li>If you can factor $N$, then you can break RSA (with that $N$): $\;P,Q \rightarrow \varphi(N) = (P-1)(Q-1) \rightarrow d$</li>
+<li>If you can factor $N$, then you can break RSA (with that $N$): $\;p,q \rightarrow \varphi(N) = (p-1)(q-1) \rightarrow d$</li>
 <li>Hence, hardness of the factoring problem is <strong>necessary</strong> for security of RSA</li>
 <li>We have seen that hardness of the RSA problem is <strong>equivalent</strong> to OW-CPA security of textbook RSA encryption</li>
 </ul>
@@ -9599,7 +9672,7 @@ for all adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\t
 <h3 id="Best-current-attacks-on-RSA">Best current attacks on RSA<a class="anchor-link" href="#Best-current-attacks-on-RSA">¶</a></h3><ul>
 <li>Currently best way to solve the RSA problem ($(N,e,y = x^e) \rightarrow x$): <strong>factor $N$</strong></li>
 <li>Many algorithms for factoring $N$ (none of them truly efficient), e.g.:<ul>
-<li>Trial division/brute force search for $P,Q$</li>
+<li>Trial division/brute force search for $p,q$</li>
 <li>Using elliptic curves to factor $N$<ul>
 <li>Idea: pretend that $\mathbb{Z}_N$ is a field (which it is not!), define elliptic curve $G$ over $\mathbb{Z}_N$, compute in $G$ until things break ($\rightarrow$ shows that $\mathbb{Z}_N$ is not a field and "why" $\rightarrow$ factorization)</li>
 </ul>
@@ -9627,7 +9700,6 @@ for all adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\t
 <li>Early example of a PKE scheme, technically interesting building block</li>
 <li><strong>But:</strong> not IND-CPA secure ($\rightarrow$ <strong>avoid textbook RSA</strong> in a real-world application!)</li>
 <li>Whatever security there is can be captured with OW-CPA / RSA assumption</li>
-<li>In practice, one often uses $e = 3$</li>
 </ul>
 </li>
 <li>Textbook RSA is an interesting building block:<ul>
@@ -9654,7 +9726,7 @@ for all adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\t
 </div>
 </div>
 </div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a28d4304-5acf-4ccf-b1b8-8bbf43066bfc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=03eb6a5a-0165-4e0b-98c7-308670f9bcb5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9668,7 +9740,7 @@ for all adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\t
 <li>Now is this property good or bad (in general)?<ul>
 <li>Trick question: it depends on the application</li>
 <li>In some use cases, this may be a useful way, e.g., to <strong>aggregate</strong> encrypted data</li>
-<li>But it also opens the door to "worse" attacks</li>
+<li>But it also opens the door to certain attacks</li>
 </ul>
 </li>
 </ul>
@@ -9962,7 +10034,7 @@ adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\text{IND-
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="RSA-In-practice?">RSA In practice?<a class="anchor-link" href="#RSA-In-practice?">¶</a></h2><p>In general: If alternatives are available better use them.
+<h2 id="RSA-in-practice?">RSA in practice?<a class="anchor-link" href="#RSA-in-practice?">¶</a></h2><p>In general: If alternatives are available better use them.
 RSA is just a trapdoor permutation and should never be used directly as encryption system (textbook RSA).
 It has to be embedded/transformed before usage, e.g., OAEP, PKCS1v2.0, or ISO 18033-2</p>
 <p>ISO 18033-2 standard roughly:</p>
