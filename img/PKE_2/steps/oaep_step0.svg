@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 449" width="800" height="449" font-family="'Source Sans Pro','Source Sans 3',Carlito,Calibri,'Liberation Sans',Arial,sans-serif">
+<defs><marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#000000"/></marker><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#c9211e"/></marker><marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#1b8ccc"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#f39c12"/></marker><marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#777777"/></marker></defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="30" y="20" width="200" height="44" fill="#e8e8e8" stroke="#000000" stroke-width="1.6"/>
+<rect x="230" y="20" width="260" height="44" fill="#e8e8e8" stroke="#000000" stroke-width="1.6"/>
+<text x="130" y="50" font-size="22" text-anchor="middle" fill="#000000" xml:space="preserve" ><tspan font-style="italic">m</tspan><tspan > ‖ 0</tspan><tspan dy="-8.8" font-size="13.6" font-style="italic">k</tspan></text>
+<text x="410" y="50" font-size="22" text-anchor="middle" fill="#000000" xml:space="preserve" ><tspan font-style="italic">r</tspan></text>
+<text x="500" y="50" font-size="18" text-anchor="start" fill="#777777" xml:space="preserve" ><tspan >(</tspan><tspan font-style="italic">r</tspan><tspan > random)</tspan></text>
+</svg>

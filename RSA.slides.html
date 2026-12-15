@@ -9699,16 +9699,23 @@ Definition has <b>practical security issues</b>, e.g., OW-CPA does <b>not</b> gu
 </li>
 </ul>
 <br/>
-<ul>
-<li><strong>Major open question:</strong> does hardness of factoring imply hardness of RSA?<ul>
-<li>In other words: Is hardness of the factoring problem also <strong>sufficient</strong> for RSA security?</li>
-</ul>
-</li>
-</ul>
 </div>
 </div>
 </div>
-</div></section><section>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad06347b-52ad-4dfa-9c35-4f02fd017d0a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<div style="background-color:#e7f1ff; color:#052c65; padding:10px 14px; border-left:5px solid #0d6efd; border-radius:4px">
+<b>Major open question:</b> Does hardness of factoring <it>imply</it> hardness of RSA? In other words: Is hardness of the factoring problem also <b>sufficient</b> for RSA security?
+</div>
+</div>
+</div>
+</div>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=042115a2-9bff-4d4f-b1af-1667cff0f178">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9718,14 +9725,14 @@ Definition has <b>practical security issues</b>, e.g., OW-CPA does <b>not</b> gu
 <h3 id="Textbook-RSA:-Summary">Textbook RSA: Summary<a class="anchor-link" href="#Textbook-RSA:-Summary">¶</a></h3><p>Where are we now with textbook RSA encryption?</p>
 <ul>
 <li>Early example of a PKE scheme, technically interesting building block<ul>
-<li>Example: given $\mathsf{Enc}(pk,m)$ for random $m$, hard to recover $m$</li>
+<li>Given $\mathsf{Enc}(pk,m)$ for a random $m$, hard to recover $m$</li>
 <li>Important: "random $m$" means $m \stackrel{\$}{\leftarrow} \mathbb{Z}_N^*$, not, e.g., $m \stackrel{\$}{\leftarrow} \{0,1\}$</li>
 </ul>
 </li>
 <li>Whatever security there is can be captured with OW-CPA / RSA assumption</li>
 <li><strong>But:</strong> Not IND-CPA secure<ul>
-<li>$\rightarrow$ <strong>avoid plain textbook RSA</strong></li>
-<li>Real-world applications require adapdation of RSA</li>
+<li>Therefore, <strong>don't use plain textbook RSA directly</strong></li>
+<li>Real-world applications require adapdation of textbook RSA (to be IND-CCA secure)</li>
 </ul>
 </li>
 </ul>
@@ -9739,18 +9746,18 @@ Definition has <b>practical security issues</b>, e.g., OW-CPA does <b>not</b> gu
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="IND-CCA-Security">IND-CCA Security<a class="anchor-link" href="#IND-CCA-Security">¶</a></h2>
+<h1 id="IND-CCA-Security">IND-CCA Security<a class="anchor-link" href="#IND-CCA-Security">¶</a></h1>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=03eb6a5a-0165-4e0b-98c7-308670f9bcb5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Homomorphic-properties-of-RSA">Homomorphic properties of RSA<a class="anchor-link" href="#Homomorphic-properties-of-RSA">¶</a></h3><ul>
+<h2 id="Homomorphic-Properties-and-Malleability">Homomorphic Properties and Malleability<a class="anchor-link" href="#Homomorphic-Properties-and-Malleability">¶</a></h2><ul>
 <li>Textbook RSA is (multiplicatively) <strong>homomorphic</strong>:</li>
 </ul>
 <p>$$
@@ -9760,49 +9767,67 @@ c_2 &amp;= m_2^e \bmod N \\
 c_1 \cdot c_2 = m_1^e m_2^e &amp;= (m_1 m_2)^e \bmod N
 \end{align}
 $$</p>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8d60db78-592b-4ac4-a454-705c73df764f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
-<li>Now is this property good or bad? Answer, depends on the application:<ul>
-<li>In some use cases, this may be a useful way, e.g., to <strong>aggregate</strong> encrypted data</li>
-<li>But it also opens the door to certain attacks</li>
+<li>Now is this property good or bad? Answer, it depends on the application:<ul>
+<li>In some use cases, homomorphic properties may be useful, e.g., to <em>aggregate</em> encrypted data</li>
+<li>But it also opens the door to certain attacks abusing this <strong>malleability</strong> ...</li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e60aba9-ff98-4208-8bde-f464016688a0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Homomorphic-Properties-and-Malleability">Homomorphic Properties and Malleability<a class="anchor-link" href="#Homomorphic-Properties-and-Malleability">¶</a></h3><div style="text-align:center">
+<img alt="auction" src="./img/PKE_1/auction.svg" style="vertical-align:middle;width:90%"/>
+</div>
+</div>
+</div>
+</div>
+</div><div class="fragment">
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=49cfbc54-d285-4737-8857-f4a3d673555f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Motivational-example">Motivational example<a class="anchor-link" href="#Motivational-example">¶</a></h3><ul>
-<li>Imagine a digital auction with host/auctioneer $\mathbf{H}$ and bidders $\mathbf{B}_1, \mathbf{B}_2$:<ul>
+<ul>
+<li>Imagine a digital auction with host/auctioneer $\mathbf{H}$ and two bidders $\mathbf{B}_1, \mathbf{B}_2$:<ul>
 <li>$\mathbf{H}$ wants to sell an item, bidders want to spend as little money as possible</li>
+<li>$\mathbf{H}$ sells to bidder $\mathbf{B}_i$ with $x_i &gt; x_{3-i}$</li>
 <li>Bids are integers (amounts) $x_i$ encrypted under $\mathbf{H}$'s public key $pk_{\mathbf{H}}$</li>
-<li>Channel to/from $\mathbf{H}$ itself authenticated but not secret</li>
+<li>Channel to/from $\mathbf{H}$ is under the control of adversary, but $pk_{\mathbf{H}}$ has been exchanged already</li>
 </ul>
 </li>
 </ul>
-<div style="text-align:center">
-<img alt="auction" src="./img/PKE_1/auction.svg" style="vertical-align:middle;width:90%"/>
-</div>
-<ul>
-<li>$\mathbf{H}$ sells to bidder $\mathbf{B}_i$ with $x_i &gt; x_{3-i}$</li>
-</ul>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3b902d2-dd41-42d6-9dd1-f7079cca5f86">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Motivational-example">Motivational example<a class="anchor-link" href="#Motivational-example">¶</a></h3><ul>
-<li>… now imagine $\mathbf{B}_2$ is <strong>malicious</strong>…<ul>
+<h3 id="Homomorphic-Properties-and-Malleability">Homomorphic Properties and Malleability<a class="anchor-link" href="#Homomorphic-Properties-and-Malleability">¶</a></h3><ul>
+<li>Now let $\mathbf{B}_2$ be <strong>malicious</strong>…<ul>
 <li>Assume we use textbook RSA encryption (with $c_i = x_i^e \bmod N$)</li>
 <li>Then $\mathbf{B}_2$ could wait for $\mathbf{B}_1$'s bid and choose $c_2$ adaptively:</li>
 </ul>
@@ -9827,19 +9852,114 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Motivational-example">Motivational example<a class="anchor-link" href="#Motivational-example">¶</a></h3><div style="text-align:center">
+<h3 id="Homomorphic-Properties-and-Malleability">Homomorphic Properties and Malleability<a class="anchor-link" href="#Homomorphic-Properties-and-Malleability">¶</a></h3><div style="text-align:center">
 <img alt="auction_attack" src="./img/PKE_1/auction_attack.svg" style="vertical-align:middle;width:80%"/>
 </div>
 <ul>
+<li>At the end of the attack, $\mathbf{B}_2$ does not learn anything about $x_1$</li>
 <li>This works with <strong>every</strong> multiplicatively homomorphic scheme!<ul>
-<li>Question: can we get a better "overpaying factor" (i.e., lower than 2)?</li>
-</ul>
-</li>
-<li>At the end of the attack, $\mathbf{B}_2$ does not learn anything about $x_1$!<ul>
-<li>In fact, we will see a scheme which is IND-CPA secure and also susceptible to this kind of attack (since it is multiplicatively homomorphic)</li>
+<li>We will see a scheme (El Gamal) which is IND-CPA secure and also susceptible to this kind of attack (since it is multiplicatively homomorphic)</li>
 </ul>
 </li>
 </ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aa3e1b5c-def8-463b-bc37-bf839b4736f7">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Homomorphic-Properties-and-Malleability">Homomorphic Properties and Malleability<a class="anchor-link" href="#Homomorphic-Properties-and-Malleability">¶</a></h3><div style="text-align:center">
+<img alt="auction_attack" src="./img/PKE_1/auction_attack.svg" style="vertical-align:middle;width:80%"/>
+</div>
+<ul>
+<li>Question: can we get a better "overpaying factor" lower than 2?</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d90f8d17-2438-45a3-b3de-c255e5cdd013">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Homomorphic-Properties-and-Malleability">Homomorphic Properties and Malleability<a class="anchor-link" href="#Homomorphic-Properties-and-Malleability">¶</a></h3><div style="text-align:center">
+<img alt="auction_attack2" src="./img/PKE_1/auction_attack2.svg" style="vertical-align:middle;width:80%"/>
+</div>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ef9d3b2-5a20-45b4-90f2-ef0d90c7c66f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>Multiply by $\left((k+1)/k\right)^e$ which actually stands for $\left((k+1)\cdot k^{-1}\right)^e$</li>
+<li>This might result in a better overpay factor than $2$ (or not). Depending on $k\mid x_1$ and overflows</li>
+<li>This requires the attacker $\text{B}_2$ to compute $k^{-1}$, which is doable since we are not in the exponend and thus do not need $\varphi(N)$. Hence, we can use the extended euclidean algorithm to compute the inverse $\pmod N$</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div></section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ced01c9f-5372-4624-9953-e8a709245f6a">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="Homomorphic-Properties-and-Malleability">Homomorphic Properties and Malleability<a class="anchor-link" href="#Homomorphic-Properties-and-Malleability">¶</a></h3><div style="text-align:center">
+<img alt="auction_attack2" src="./img/PKE_1/auction_attack2.svg" style="vertical-align:middle;width:80%"/>
+</div>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=32fe9d3c-09bb-4777-a8b7-053610648b4c">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [117]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Toy example attack on encrypted bids with a small RSA key</span>
+<span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">,</span> <span class="n">e</span> <span class="o">=</span> <span class="mi">61</span><span class="p">,</span> <span class="mi">53</span><span class="p">,</span> <span class="mi">17</span><span class="p">;</span> <span class="n">N</span> <span class="o">=</span> <span class="n">p</span> <span class="o">*</span> <span class="n">q</span>
+<span class="n">d</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">e</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="p">(</span><span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">q</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="c1"># only the owner of the key knows this</span>
+<span class="n">k</span> <span class="o">=</span> <span class="mi">200</span><span class="p">;</span> <span class="n">k1</span><span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>       <span class="c1"># B2 picks some k and computes k^-1 (doable since we are not in the exponend and thus do not need phi(n), but an inverse in N directly. This can be computed with the extended euclidean algorithm efficiently)</span>
+<span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">k</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">k1</span> <span class="o">%</span> <span class="n">N</span>             <span class="c1"># B2 computes this from public values</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">" N = </span><span class="si">{</span><span class="n">N</span><span class="si">}</span><span class="s2">; k = </span><span class="si">{</span><span class="n">k</span><span class="si">}</span><span class="s2">; k^-1 = </span><span class="si">{</span><span class="n">k1</span><span class="si">}</span><span class="s2">; s = </span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">x1</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">200</span><span class="p">,</span> <span class="mi">1200</span><span class="p">,</span> <span class="mi">1234</span><span class="p">,</span> <span class="mi">1211</span><span class="p">):</span>   <span class="c1"># Some x1 values </span>
+    <span class="n">c1</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>               <span class="c1"># B1's encrypted bid</span>
+    <span class="n">c2</span> <span class="o">=</span> <span class="n">c1</span> <span class="o">*</span> <span class="nb">pow</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">e</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span> <span class="o">%</span> <span class="n">N</span>       <span class="c1"># B2's manipulated bid</span>
+    <span class="n">x2</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">c2</span><span class="p">,</span> <span class="n">d</span><span class="p">,</span> <span class="n">N</span><span class="p">)</span>               <span class="c1"># what the auctioneer H decrypts</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"x1 = </span><span class="si">{</span><span class="n">x1</span><span class="si">}</span><span class="s2">: </span><span class="se">\t</span><span class="s2">x2 = </span><span class="si">{</span><span class="n">x2</span><span class="si">}</span><span class="s2"> </span><span class="se">\t</span><span class="s2">k </span><span class="si">{</span><span class="sa">f</span><span class="s1">'divides x1 </span><span class="si">{</span><span class="n">x1</span><span class="w"> </span><span class="o">//</span><span class="w"> </span><span class="n">k</span><span class="si">}</span><span class="s1"> times'</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">x1</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">'does not divide x1'</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre> N = 3233; k = 200; k^-1 = 1665; s = 1666
+x1 = 200: 	x2 = 201 	k divides x1 1 times
+x1 = 1200: 	x2 = 1206 	k divides x1 6 times
+x1 = 1234: 	x2 = 2889 	k does not divide x1
+x1 = 1211: 	x2 = 134 	k does not divide x1
+</pre>
+</div>
 </div>
 </div>
 </div>
@@ -9850,37 +9970,95 @@ $$</p>
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="This-is-confusing%E2%80%A6-so-what-do-we-want?">This is confusing… so what <em>do</em> we want?<a class="anchor-link" href="#This-is-confusing%E2%80%A6-so-what-do-we-want?">¶</a></h3><ul>
-<li>Sometimes, we want security against an <strong>active</strong> adversary<ul>
-<li>How to model this? Ideas?</li>
+<h3 id="Homomorphic-Properties-and-Malleability">Homomorphic Properties and Malleability<a class="anchor-link" href="#Homomorphic-Properties-and-Malleability">¶</a></h3><ul>
+<li>When we want to compute with ciphertexts we call it <strong>homomorphic encryption</strong></li>
+<li>When we want security against ciphertext modifications we call it <strong>malleability</strong><ul>
+<li>(So called <em>active</em> attacks in this context do not include MITM attacks)</li>
 </ul>
 </li>
-<li>Intuition: give adversary $A$ in the security experiment more power<ul>
-<li>What exactly should an adversary be able to do additionally?</li>
-<li>Motivational example $\rightarrow$ see <strong>reactions</strong> (e.g., of a larger system) to ciphertexts<ul>
-<li>Technically: $A$ may generate ciphertexts (e.g., from honestly generated ones) and…</li>
-<li>… gets to see how such adversarially generated ciphertexts <strong>decrypt</strong>!</li>
+<li>How to model security against <em>malleability</em> attacks?</li>
 </ul>
-</li>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ad1d318-6ab8-493a-95d4-b75cc20a04d8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li>Intuition: Give adversary $A$ in the security experiment <em>more power</em> !<ul>
+<li>$A$ may generate ciphertexts and see how such adversarially generated ciphertexts <strong>decrypt</strong>!</li>
 <li>Which ciphertexts should $A$ be able to decrypt?<ul>
-<li><strong>Any</strong> ciphertexts! (But of course those then lose their security guarantees)</li>
+<li><strong>Any</strong> ciphertexts! (gives attacker the most power)</li>
+<li>But of course those then lose their security guarantees and thus <em>must not include the challenge ciphertext</em></li>
 </ul>
 </li>
 </ul>
 </li>
-<li>Same concept of IND-CCA exists for symmetric encryption* <small>(* = with one LoR query)</small></li>
+<li>Concept is called <strong>IND-CCA</strong> (indistinguishability against chosen ciphertext attack)</li>
 </ul>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba448345-05d5-4847-b744-21906a03b103">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="IND-CCA-for-PKE-schemes">IND-CCA for PKE schemes<a class="anchor-link" href="#IND-CCA-for-PKE-schemes">¶</a></h2><ul>
+<li>Indistinguishability under chosen-ciphertext attacks (IND-CCA security)</li>
+<li>Two varients:<ul>
+<li><strong>IND-CCA1</strong> (<em>non-adaptive</em>, "lunchtime attack"):<ul>
+<li>The adversary gets the public key, so it can encrypt whatever it likes, i.e., it can query a decryption oracle, but only before it sees the challenge ciphertext $c$</li>
+</ul>
+</li>
+<li><strong>IND-CCA2</strong> (<em>adaptive</em>):<ul>
+<li>Everything in CCA1, plus the adversary can keep querying the decryption oracle after it gets $c$</li>
+<li>Must not query the decryption oracle with challenge ciphertext $c$</li>
+<li>If not made explicit IND-CCA almost always means IND-CCA2</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=431e4a74-93d4-4ebf-a382-07d1095d351e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>IND-CCA2 $\implies$ IND-CCA1 $\implies$ IND-CPA</strong></p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b62cb2fb-e4f9-43c7-aea6-3d538d041177">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In reality, no encryption oracle is needed. In PKE the public key is public, so the adversary can already encrypt anything (and thus know the plaintext).</p>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=afecabda-4152-4386-9637-5e883bb45cb9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="IND-CCA-for-PKE-schemes">IND-CCA for PKE schemes<a class="anchor-link" href="#IND-CCA-for-PKE-schemes">¶</a></h3><p>Indistinguishability under chosen-ciphertext attacks (IND-CCA security):</p>
+<h3 id="IND-CCA-for-PKE-schemes">IND-CCA for PKE schemes<a class="anchor-link" href="#IND-CCA-for-PKE-schemes">¶</a></h3><p>IND-CCA(2) security experiment:</p>
 <div style="display:grid; width:100%; margin:0 auto">
 <img alt="IND-CCA game for PKE (step 0)" src="./img/PKE_1/steps/ind_cca_pke_step0.svg" style="grid-area:1/1; width:100%"/>
 <img alt="IND-CCA game for PKE (step 1)" class="fragment" src="./img/PKE_1/steps/ind_cca_pke_step1.svg" style="grid-area:1/1; width:100%"/>
@@ -9891,6 +10069,16 @@ $$</p>
 <img alt="IND-CCA game for PKE (step 6)" class="fragment" src="./img/PKE_1/steps/ind_cca_pke_step6.svg" style="grid-area:1/1; width:100%"/>
 <img alt="IND-CCA game for PKE (step 7)" class="fragment" src="./img/PKE_1/steps/ind_cca_pke_step7.svg" style="grid-area:1/1; width:100%"/>
 </div>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7594d0c4-e2e2-49a3-98f5-cbe0a2547969">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
 <li>$\mathsf{Dec}(sk,\cdot)$ decrypts arbitrary ciphertexts $c'$ (except $c' = c \rightarrow$ output $\bot$)</li>
 <li>Also: same implicit requirement $|m_0| = |m_1|$ as with IND-CPA</li>
@@ -9902,29 +10090,21 @@ adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\text{IND-
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5f239d71-e8de-4863-9592-262e18fd87ae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="IND-CCA-for-PKE-schemes:-discussion">IND-CCA for PKE schemes: discussion<a class="anchor-link" href="#IND-CCA-for-PKE-schemes:-discussion">¶</a></h3><ul>
-<li>Giving $A$ access to $\mathsf{Dec}(sk,\cdot)$: doesn't this go too far?<ul>
-<li>Yields strong and universal, application-independent definition<ul>
-<li>Not every use case justifies full $\mathsf{Dec}$ access, but full $\mathsf{Dec}$ access covers most use cases</li>
-</ul>
-</li>
-<li>We can achieve this definition (under reasonable assumptions)</li>
-</ul>
-</li>
+<h3 id="IND-CCA-for-PKE-schemes">IND-CCA for PKE schemes<a class="anchor-link" href="#IND-CCA-for-PKE-schemes">¶</a></h3><ul>
 <li><strong>Lemma:</strong> $\mathsf{PKE}$ $(t,\varepsilon)$-IND-CCA-secure $\Rightarrow$ $\mathsf{PKE}$ $(t,\varepsilon)$-IND-CPA-secure<ul>
 <li>Follows directly from the definition</li>
 <li>Consequence: textbook RSA is not IND-CCA secure</li>
 </ul>
 </li>
-<li><strong>Theorem</strong> (informal, without proof): encrypting with an IND-CCA-secure PKE scheme implies secure channels against active adversaries<ul>
-<li>Somewhat complex to formalize, also need to talk about key management</li>
+<li><strong>Theorem</strong> (informal, without proof): encrypting with an IND-CCA-secure PKE scheme implies secure against active adversaries / malleability<ul>
+<li>Idea, show that malleability would break IND-CCA2 game</li>
 </ul>
 </li>
 </ul>
@@ -9938,7 +10118,7 @@ adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\text{IND-
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Variant-of-RSA:-PKCS%231-v1.5-(1993)">Variant of RSA: PKCS#1 v1.5 (1993)<a class="anchor-link" href="#Variant-of-RSA:-PKCS%231-v1.5-(1993)">¶</a></h2>
+<h2 id="Upgrade-Textbook-RSA-to-IND-CCA2">Upgrade Textbook RSA to IND-CCA2<a class="anchor-link" href="#Upgrade-Textbook-RSA-to-IND-CCA2">¶</a></h2>
 </div>
 </div>
 </div>
@@ -9949,16 +10129,23 @@ adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\text{IND-
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Let's-travel-back-in-time-for-a-moment%E2%80%A6">Let's travel back in time for a moment…<a class="anchor-link" href="#Let's-travel-back-in-time-for-a-moment%E2%80%A6">¶</a></h3><ul>
-<li>1993: the internet starts to become popular</li>
+<h2 id="Variant-of-RSA:-PKCS%231-v1.5-(1993)">Variant of RSA: PKCS#1 v1.5 (1993)<a class="anchor-link" href="#Variant-of-RSA:-PKCS%231-v1.5-(1993)">¶</a></h2><div style="display:flex; align-items:flex-start; gap:1em">
+<div style="flex:7">
+<ul>
+<li>Let's travel back in time to 1993 for a moment…</li>
+<li>The internet starts to become popular</li>
 <li>Sudden requirement: secure internet communication/encryption<ul>
 <li>RSA-PKCS#1 v1.5 (RSA Labs 1993), SSL 1.0 (Netscape 1994) use RSA variants</li>
-<li><strong>Problem:</strong> IND-CPA not even sufficient, IND-CCA (then) not well-understood</li>
-<li>… so they rolled their own RSA variant (<strong>don't do this!</strong>)</li>
-<li>Next slides: upgrading RSA to IND-CCA security</li>
-</ul>
-</li>
-</ul>
+<li><strong>Problem:</strong> IND-CPA not sufficient, IND-CCA (then) not well-understood</li>
+<li>… so they rolled their own RSA variant</li></ul></li></ul></div>
+<div style="flex:3; text-align:center">
+<img alt="No description has been provided for this image" src="./img/PKE_2/1993.png" style="width:100%"/>
+</div>
+</div>
+
+
+
+
 </div>
 </div>
 </div>
@@ -9970,24 +10157,37 @@ adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\text{IND-
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="How-to-%22repair%22-textbook-RSA">How to "repair" textbook RSA<a class="anchor-link" href="#How-to-%22repair%22-textbook-RSA">¶</a></h3><ul>
-<li>Textbook RSA: $c = m^e \bmod N$ <small>(deterministic, homomorphic!)</small></li>
-<li>Discussion: how could you possibly fix this (w/o even changing $\mathsf{KGen}$)?</li>
-<li><strong>Idea:</strong> randomized padding<ul>
-<li>$c = (\mathsf{pad}(m,r))^e \bmod N$ <small>($r$ random bitstring, fresh for each encryption, examples of pads follow)</small></li>
-<li>$\mathsf{Dec}(sk,c)$ computes $\rho = c^d \bmod N$, "unpads/checks" $\rho$, extracts $m$</li>
+<li>Textbook RSA (deterministic, homomorphic): $c = m^e \bmod N$</li>
+<li>How could you possibly fix this (w/o even changing $\mathsf{KGen}$)?</li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c46303e5-1574-4fcb-9feb-ea398c49923b">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Idea:</strong> randomized padding</p>
+<ul>
+<li>$c = (\mathsf{pad}(m,r))^e \bmod N$<ul>
+<li>$r$ random bitstring, fresh for each encryption (not sent in the clear)</li>
+</ul>
+</li>
+<li>$\mathsf{Dec}(sk,c)$ computes $\rho = c^d \bmod N$, "unpads" $\rho$, extracts $m$</li>
 <li>Textbook RSA: $\mathsf{pad}(m,r) = m$</li>
-<li>Looks better: $\mathsf{pad}(m,r) = r \,\|\, m$ <small>("$\|$" is bitstring concatenation, leftmost bit is msb, say for $|r| = 200$)</small><ul>
-<li>How would $\mathsf{Dec}$ look like?</li>
+<li>Padded RSA: $\mathsf{pad}(m,r) = r \,\|\, m$<ul>
+<li>"$\|$" is bitstring concatenation, leftmost bit is msb, say for $|r| = 200$</li>
 <li>"Solves" (heuristically) the determinism problem, but what about homomorphism?</li>
 </ul>
 </li>
 </ul>
-</li>
-</ul>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e049543b-3086-4594-9d3c-40c161901ec7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -9996,34 +10196,57 @@ adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\text{IND-
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="How-to-%22repair%22-textbook-RSA">How to "repair" textbook RSA<a class="anchor-link" href="#How-to-%22repair%22-textbook-RSA">¶</a></h3><ul>
 <li>Padded RSA: $c = (\mathsf{pad}(m,r))^e \bmod N$</li>
-<li>Problem with $\mathsf{pad}(m,r) = r \,\|\, m$: <strong>homomorphism</strong><ul>
-<li>$c \cdot 2^e \bmod N$ encrypts $2m$ (up to msb) for $r' = 2r + \mathrm{msb}(m)$ <small>(unless there is an overflow mod $N$)</small></li>
+<li>Homomorphism <em>still a problem</em> with $\mathsf{pad}(m,r) = r \,\|\, m$<ul>
+<li>$c \cdot 2^e \bmod N$ decrypts to $r' \,\|\, 2m$ (up to msb) for $r' = 2r + \mathrm{msb}(m)$</li>
+<li>(unless there is an overflow mod $N$)</li>
 </ul>
 </li>
-<li>Second approach: $\mathsf{pad}(m,r) = \mathit{const} \,\|\, r \,\|\, m$ <small>(for some fixed constant $\mathit{const}$)</small><ul>
-<li>$\mathsf{Dec}$ checks that $\mathit{const}$ is in the right place <small>(intuition: homomorphic operations "break" $\mathit{const}$)</small></li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=453a495b-014e-4e05-8a8a-62cfb37b7448">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p><strong>Idea:</strong> $\mathsf{pad}(m,r) = \mathit{const} \,\|\, r \,\|\, m$</p>
+<ul>
+<li>(for some fixed constant $\mathit{const}$)</li>
+<li>$\mathsf{Dec}$ checks that $\mathit{const}$ is in the right place and value<ul>
+<li>Intuition: homomorphic operations "break" $\mathit{const}$</li>
+</ul>
+</li>
 <li>This is in fact almost PKCS v1.5 (1993) (still slightly simplified):</li>
 </ul>
-</li>
-</ul>
 <p>$$\mathsf{pad}_{\text{PKCS1.5}}(m,r) = \texttt{0x00} \,\|\, \texttt{0x02} \,\|\, r \,\|\, \texttt{0x00} \,\|\, m$$</p>
+<p>Ok, looks good, we're done here, right?</p>
+</div>
+</div>
+</div>
+</div></div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cc5c7327-be15-4973-91fc-3f1b279ce938">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
-<li>Ok, looks good, we're done here, right?<ul>
-<li>Actually, no, because it's 1993</li>
-</ul>
-</li>
+<li>Actually, no, because of Bleichenbacher's attack and follow-up [<a href="https://www.robotattack.org">"ROBOT"</a>, 2018]</li>
 </ul>
 </div>
 </div>
 </div>
-</div></section><section>
+</div></div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5d84f45c-f3f4-422f-9da3-784cc3da6a70">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="The-problem-with-PKCS-v1.5-padding">The problem with PKCS v1.5 padding<a class="anchor-link" href="#The-problem-with-PKCS-v1.5-padding">¶</a></h3><ul>
+<h2 id="Bleichenbacher-attack-on-PKCS-v1.5-padding">Bleichenbacher attack on PKCS v1.5 padding<a class="anchor-link" href="#Bleichenbacher-attack-on-PKCS-v1.5-padding">¶</a></h2><ul>
 <li>PKCS v1.5:</li>
 </ul>
 <p>$$c = (\mathsf{pad}(m,r))^e \bmod N \quad \text{for} \quad \mathsf{pad}(m,r) = \texttt{0x00} \,\|\, \texttt{0x02} \,\|\, r \,\|\, \texttt{0x00} \,\|\, m$$</p>
@@ -10032,9 +10255,11 @@ adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\text{IND-
 <ul>
 <li>1998: Daniel <strong>Bleichenbacher</strong> breaks IND-CCA security of RSA-PKCS v1.5<ul>
 <li>Observation: $c \cdot s^e \bmod N$ is "valid" (i.e., decrypts to something) "by chance" with probability $\approx 2^{-24}$ (for the slightly simplified padding above)</li>
-<li>Decryption of such a $c \cdot s^e \bmod N$ yields $m \cdot s$ (and thus $m$)</li>
-<li>In fact, Bleichenbacher's attack only needs to know <em>whether or not</em> $c \cdot s^e \bmod N$ would decrypt correctly, requires $\approx 2^{20}$ queries (or less)</li>
-<li>Affects web services that use SSL/TLS <small>("ROBOT" [2018!] affects 27/100 top domains)</small></li>
+<li>Oracle tells you if $c \cdot s^e \bmod N$ (that yields $m \cdot s$) is correctly padded</li>
+<li>Bleichenbacher's attack only needs to know <em>whether or not</em> $c \cdot s^e \bmod N$ would decrypt correctly</li>
+<li>Requires $\approx 2^{20}$ queries (or less)</li>
+<li>Affects web services that use SSL/TLS</li>
+<li>Variant of this attack called <a href="https://www.robotattack.org">"ROBOT"</a> in 2018 affected 27/100 top domains</li>
 </ul>
 </li>
 </ul>
@@ -10044,112 +10269,6 @@ adversaries $A$ running in time $\le t$, the advantage $\mathsf{Adv}^{\text{IND-
 <small>Image source: Wikipedia</small>
 </div>
 </div>
-<ul>
-<li>… now what?    <strong>Next week:</strong> Secure RSA variant, DH-based PKE</li>
-</ul>
-</div>
-</div>
-</div>
-</div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7032ef32-d872-44d6-a3ff-1f318779fad1">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="RSA-in-practice?">RSA in practice?<a class="anchor-link" href="#RSA-in-practice?">¶</a></h2><p>In general: If alternatives are available better use them.
-RSA is just a trapdoor permutation and should never be used directly as encryption system (textbook RSA).
-It has to be embedded/transformed before usage, e.g., OAEP, PKCS1v2.0, or ISO 18033-2</p>
-<p>ISO 18033-2 standard roughly:</p>
-<ul>
-<li>$(E_s,D_s)$: Symmetric encryption/ decryption system which provides authenticated encryption</li>
-<li>$H(): \mathbb{N}_n \to K $: Secure hash function that maps elements of $\mathbb{Z}_n $ to secret keys from a symmetric encryption/decryption system</li>
-<li>$G():$ Generate RSA parameter $pk = (n,e)$, $sk = (n,d)$</li>
-<li>$E(pk,m)$: choose random $x$ in $\mathbb{Z}_n$<ul>
-<li>$y \gets x^e \pmod{\mathbb{Z}_n}$, and $ k \gets H(x)$, also <em>padding</em> is applied</li>
-<li>output and send $(y,E_s(k,m))$</li>
-</ul>
-</li>
-<li>$D(sk,(y,c))$: $m = D_s(H(y^d \pmod{\mathbb{Z}_n}),c)$</li>
-</ul>
-</div>
-</div>
-</div>
-</div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d07be8e2-feaa-45a8-b2fb-631583cc109e">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Recap:-Textbook-RSA">Recap: Textbook RSA<a class="anchor-link" href="#Recap:-Textbook-RSA">¶</a></h2><ul>
-<li><p>RSA encryption scheme (in its original, "textbook" form):</p>
-<ul>
-<li>$\mathsf{KGen}$ proceeds as follows:<ul>
-<li>Choose two large (distinct) primes $P,Q$, set $N=PQ$, and compute $|\mathbb{Z}_N^*| = \varphi(N) = (P-1)(Q-1)$</li>
-<li>Choose random $e$ with $\gcd(e,\varphi(N))=1$, set $d = e^{-1} \bmod \varphi(N)$</li>
-<li>Output $(pk,sk) = ((N,e),(N,d))$, message and ciphertext space is the ring $M = C = \mathbb{Z}_N^* := (\mathbb{Z}/N\mathbb{Z})^*$</li>
-</ul>
-</li>
-<li>$\mathsf{Enc}(pk,m)$ outputs $c = m^e \bmod N$</li>
-<li>$\mathsf{Dec}(sk,c)$ outputs $m = c^d \bmod N$</li>
-</ul>
-</li>
-<li><p><strong>Correctness:</strong> $\;c^d = (m^e)^d = m^{ed} = m^{k\varphi(N)+1} = \left(m^{\varphi(N)}\right)^k m = m \bmod N$</p>
-</li>
-<li><p><strong>Security?</strong> Only one-way (OW) security</p>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8960a443-0dff-4513-9b41-6a1c74e3ceb8">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Recap:-OW-security-of-textbook-RSA">Recap: OW security of textbook RSA<a class="anchor-link" href="#Recap:-OW-security-of-textbook-RSA">¶</a></h3><p>Textbook RSA is OW secure, assuming that the RSA problem is hard:</p>
-<ul>
-<li><strong>RSA problem:</strong> given $N,e,y$ for $N,e$ as in RSA, $y \stackrel{\$}{\leftarrow} \mathbb{Z}_N^*$, find $x$ s.t. $x^e = y \bmod N$</li>
-</ul>
-<div style="display:grid; width:75%; margin:0 auto">
-<img alt="RSA problem (step 0)" src="./img/PKE_1/steps/rsa_problem_step0.svg" style="grid-area:1/1; width:100%"/>
-<img alt="RSA problem (step 1)" class="fragment" src="./img/PKE_1/steps/rsa_problem_step1.svg" style="grid-area:1/1; width:100%"/>
-<img alt="RSA problem (step 2)" class="fragment" src="./img/PKE_1/steps/rsa_problem_step2.svg" style="grid-area:1/1; width:100%"/>
-<img alt="RSA problem (step 3)" class="fragment" src="./img/PKE_1/steps/rsa_problem_step3.svg" style="grid-area:1/1; width:100%"/>
-<img alt="RSA problem (step 4)" class="fragment" src="./img/PKE_1/steps/rsa_problem_step4.svg" style="grid-area:1/1; width:100%"/>
-</div>
-<ul>
-<li><strong>Definition:</strong> the RSA problem is $(t,\varepsilon)$-hard iff $\forall A$ w. runtime $\le t$: $\;\mathsf{Adv}^{\text{RSA}}(A) \le \varepsilon$</li>
-<li><strong>Lemma:</strong> RSA problem is $(t,\varepsilon)$-hard $\Rightarrow$ textbook RSA is $(t,\varepsilon - 1/N)$-OW</li>
-</ul>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9e856c88-d658-43bb-b8f6-1c484ddef9e0">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Recap:-How-to-%22repair%22-textbook-RSA">Recap: How to "repair" textbook RSA<a class="anchor-link" href="#Recap:-How-to-%22repair%22-textbook-RSA">¶</a></h3><ul>
-<li>Textbook RSA: $c = m^e \bmod N$ <small>(deterministic, homomorphic!)</small></li>
-<li><strong>Discussion:</strong> how could you possibly fix this (w/o even changing $\mathsf{KGen}$)?</li>
-<li><strong>Idea:</strong> randomized padding<ul>
-<li>$c = (\mathsf{pad}(m,r))^e \bmod N$ <small>($r$ random bitstring, fresh for each encryption, examples of $\mathsf{pad}$s follow)</small></li>
-<li>$\mathsf{Dec}(sk,c)$ computes $\rho = c^d \bmod N$, "unpads/checks" $\rho$, extracts $m$</li>
-<li>Textbook RSA: $\mathsf{pad}(m,r) = m$</li>
-<li>PKCS#1 v1.5 (1993) (slightly simplified):</li>
-</ul>
-</li>
-</ul>
-<p>$$\mathsf{pad}_{\text{PKCS1.5}}(m,r) = \texttt{0x00} \,\|\, \texttt{0x02} \,\|\, r \,\|\, \texttt{0x00} \,\|\, m$$</p>
-<ul>
-<li>Succumbs to Bleichenbacher's attack and follow-up [<a href="https://www.robotattack.org">"ROBOT"</a>, 2018]</li>
-</ul>
 </div>
 </div>
 </div>
@@ -10160,7 +10279,8 @@ It has to be embedded/transformed before usage, e.g., OAEP, PKCS1v2.0, or ISO 18
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Better-encryption-padding:-RSA-OAEP">Better encryption padding: RSA-OAEP<a class="anchor-link" href="#Better-encryption-padding:-RSA-OAEP">¶</a></h2><ul>
+<h2 id="Variant-of-RSA:-RSA-OAEP">Variant of RSA: RSA-OAEP<a class="anchor-link" href="#Variant-of-RSA:-RSA-OAEP">¶</a></h2><ul>
+<li>Better encryption padding</li>
 <li>PKCS#1 v2 (1998): $c = (\mathsf{pad}_{\text{OAEP}}(m,r))^e \bmod N$ for more complex $\mathsf{pad}_{\text{OAEP}}(m,r)$</li>
 </ul>
 <div style="display:flex; align-items:center; gap:1em">
@@ -10170,7 +10290,6 @@ It has to be embedded/transformed before usage, e.g., OAEP, PKCS1v2.0, or ISO 18
 <li>$t = m \| 0^k \oplus G(r)$</li>
 <li>$s = r \oplus H(t)$</li>
 <li>This is a two-round <strong>Feistel network</strong>!</li>
-<li><strong>Question:</strong> how does $\mathsf{Dec}$ work? <small>(→ next slide)</small></li>
 </ul>
 </div>
 <div style="flex:6">
@@ -10183,7 +10302,7 @@ It has to be embedded/transformed before usage, e.g., OAEP, PKCS1v2.0, or ISO 18
 </div>
 </div>
 <ul>
-<li><strong>Intuition:</strong> to construct new $c$, must know $m$ (so $\mathsf{Dec}$ oracle useless)</li>
+<li><strong>Intuition:</strong> to construct new $c$ one must know $m$ (so $\mathsf{Dec}$ oracle useless)</li>
 </ul>
 <div style="background:#fff2cc; border:1px solid #bf9000; padding:0.3em 1em; margin:0.3em 0">
 <p><strong>Theorem:</strong> RSA problem $(t,\varepsilon)$-hard $\Rightarrow$ RSA-OAEP $(t',\varepsilon')$-IND-CCA-secure</p>
@@ -10199,7 +10318,7 @@ It has to be embedded/transformed before usage, e.g., OAEP, PKCS1v2.0, or ISO 18
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Answer:-how-does-$%5Cmathsf%7BDec%7D$-work?">Answer: how does $\mathsf{Dec}$ work?<a class="anchor-link" href="#Answer:-how-does-$%5Cmathsf%7BDec%7D$-work?">¶</a></h3><div style="display:grid; width:62%; margin:0 auto">
+<h3 id="Answer:-How-does-$%5Cmathsf%7BDec%7D$-work?">Answer: How does $\mathsf{Dec}$ work?<a class="anchor-link" href="#Answer:-How-does-$%5Cmathsf%7BDec%7D$-work?">¶</a></h3><div style="display:grid; width:62%; margin:0 auto">
 <img alt="OAEP decoding (step 0)" src="./img/PKE_2/steps/oaep_dec_step0.svg" style="grid-area:1/1; width:100%"/>
 <img alt="OAEP decoding (step 1)" class="fragment" src="./img/PKE_2/steps/oaep_dec_step1.svg" style="grid-area:1/1; width:100%"/>
 <img alt="OAEP decoding (step 2)" class="fragment" src="./img/PKE_2/steps/oaep_dec_step2.svg" style="grid-area:1/1; width:100%"/>
@@ -10218,174 +10337,28 @@ It has to be embedded/transformed before usage, e.g., OAEP, PKCS1v2.0, or ISO 18
 </div>
 </div>
 </div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5ea9b9bd-cf5b-4276-b6be-426686bd97c0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=94dd7f93-799c-4684-83b8-2d52fb2fedf6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="OAEP-padding-in-code-(padding-only,-no-RSA)">OAEP padding in code (padding only, no RSA)<a class="anchor-link" href="#OAEP-padding-in-code-(padding-only,-no-RSA)">¶</a></h3><p>$G$, $H$: extendable-output hash function SHAKE-256 (domain-separated by a prefix byte)</p>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell jp-mod-noOutputs" id="cell-id=9f43e029-973f-44fc-b269-71cbca72103d">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [1]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">hashlib</span><span class="o">,</span> <span class="nn">secrets</span>
-
-<span class="n">k0</span><span class="p">,</span> <span class="n">k1</span> <span class="o">=</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span>            <span class="c1"># |r|, |0^k| in bytes</span>
-
-<span class="k">def</span> <span class="nf">G</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span> <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">shake_256</span><span class="p">(</span><span class="sa">b</span><span class="s2">"G"</span> <span class="o">+</span> <span class="n">r</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-<span class="k">def</span> <span class="nf">H</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span> <span class="k">return</span> <span class="n">hashlib</span><span class="o">.</span><span class="n">shake_256</span><span class="p">(</span><span class="sa">b</span><span class="s2">"H"</span> <span class="o">+</span> <span class="n">t</span><span class="p">)</span><span class="o">.</span><span class="n">digest</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
-<span class="k">def</span> <span class="nf">xor</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span> <span class="k">return</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">u</span> <span class="o">^</span> <span class="n">v</span> <span class="k">for</span> <span class="n">u</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">))</span>
-
-<span class="k">def</span> <span class="nf">pad_oaep</span><span class="p">(</span><span class="n">m</span><span class="p">):</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="n">secrets</span><span class="o">.</span><span class="n">token_bytes</span><span class="p">(</span><span class="n">k0</span><span class="p">)</span>                  <span class="c1"># fresh r every time</span>
-    <span class="n">t</span> <span class="o">=</span> <span class="n">xor</span><span class="p">(</span><span class="n">m</span> <span class="o">+</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">k1</span><span class="p">),</span> <span class="n">G</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">+</span> <span class="n">k1</span><span class="p">))</span>    <span class="c1"># t = m||0^k xor G(r)</span>
-    <span class="n">s</span> <span class="o">=</span> <span class="n">xor</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="n">H</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k0</span><span class="p">))</span>                         <span class="c1"># s = r xor H(t)</span>
-    <span class="k">return</span> <span class="n">s</span> <span class="o">+</span> <span class="n">t</span>                                 <span class="c1"># s || t</span>
-
-<span class="k">def</span> <span class="nf">unpad_oaep</span><span class="p">(</span><span class="n">rho</span><span class="p">):</span>
-    <span class="n">s</span><span class="p">,</span> <span class="n">t</span> <span class="o">=</span> <span class="n">rho</span><span class="p">[:</span><span class="n">k0</span><span class="p">],</span> <span class="n">rho</span><span class="p">[</span><span class="n">k0</span><span class="p">:]</span>
-    <span class="n">r</span> <span class="o">=</span> <span class="n">xor</span><span class="p">(</span><span class="n">s</span><span class="p">,</span> <span class="n">H</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">k0</span><span class="p">))</span>                         <span class="c1"># undo round 2</span>
-    <span class="n">mz</span> <span class="o">=</span> <span class="n">xor</span><span class="p">(</span><span class="n">t</span><span class="p">,</span> <span class="n">G</span><span class="p">(</span><span class="n">r</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">t</span><span class="p">)))</span>                    <span class="c1"># undo round 1</span>
-    <span class="n">m</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">mz</span><span class="p">[:</span><span class="o">-</span><span class="n">k1</span><span class="p">],</span> <span class="n">mz</span><span class="p">[</span><span class="o">-</span><span class="n">k1</span><span class="p">:]</span>
-    <span class="k">return</span> <span class="n">m</span> <span class="k">if</span> <span class="n">z</span> <span class="o">==</span> <span class="nb">bytes</span><span class="p">(</span><span class="n">k1</span><span class="p">)</span> <span class="k">else</span> <span class="kc">None</span>         <span class="c1"># None = ⊥</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dae9bf5d-499c-4cec-9681-833976bc7378">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="OAEP-padding-in-code:-randomized,-invertible,-checked">OAEP padding in code: randomized, invertible, checked<a class="anchor-link" href="#OAEP-padding-in-code:-randomized,-invertible,-checked">¶</a></h3>
-</div>
-</div>
-</div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=336d3f60-d90d-464f-a29d-882f8cfda32f">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
-<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
-<div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="n">rho1</span> <span class="o">=</span> <span class="n">pad_oaep</span><span class="p">(</span><span class="sa">b</span><span class="s2">"attack at dawn"</span><span class="p">)</span>
-<span class="n">rho2</span> <span class="o">=</span> <span class="n">pad_oaep</span><span class="p">(</span><span class="sa">b</span><span class="s2">"attack at dawn"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"pad #1 :"</span><span class="p">,</span> <span class="n">rho1</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"pad #2 :"</span><span class="p">,</span> <span class="n">rho2</span><span class="o">.</span><span class="n">hex</span><span class="p">())</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"unpad  :"</span><span class="p">,</span> <span class="n">unpad_oaep</span><span class="p">(</span><span class="n">rho1</span><span class="p">))</span>
-
-<span class="n">tampered</span> <span class="o">=</span> <span class="n">rho1</span><span class="p">[:</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">+</span> <span class="nb">bytes</span><span class="p">([</span><span class="n">rho1</span><span class="p">[</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">^</span> <span class="mi">1</span><span class="p">])</span>     <span class="c1"># flip one bit</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"tamper :"</span><span class="p">,</span> <span class="n">unpad_oaep</span><span class="p">(</span><span class="n">tampered</span><span class="p">))</span>
-</pre></div>
-</div>
-</div>
-</div>
-</div>
-<div class="jp-Cell-outputWrapper">
-<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
-</div>
-<div class="jp-OutputArea jp-Cell-outputArea">
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>pad #1 : 1068bd6636eacf86a736b78d454afe48fd66df2c166fab6fcfe51a73fe2113e911caba35080a5a78ece7030c1b9a
-pad #2 : 3f3b049192d4972273a72031636d69205efc4f955d81f7c8ea05f5d26914ef0cacaf4cb0739daddfde4a9edbb17c
-unpad  : b'attack at dawn'
-tamper : None
-</pre>
-</div>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=927fcec5-9602-4fdc-990a-2a719f1e5cee">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Meaning-of-non-tight-reductions">Meaning of non-tight reductions<a class="anchor-link" href="#Meaning-of-non-tight-reductions">¶</a></h3><div style="background:#fff2cc; border:1px solid #bf9000; padding:0.3em 1em; margin:0.3em 0">
-<p><strong>Theorem:</strong> RSA problem $(t,\varepsilon)$-hard $\Rightarrow$ RSA-OAEP $(t',\varepsilon')$-IND-CCA-secure</p>
-</div>
+<h3 id="RSA-in-practice?">RSA in practice?<a class="anchor-link" href="#RSA-in-practice?">¶</a></h3><ul>
+<li>In general: If alternatives are available better use them.
+Raw RSA is just a trapdoor permutation and should never be used directly as encryption system (no textbook RSA)</li>
+<li>If used it has to be <strong>padded</strong> used as one element of <strong>hybrid</strong> consturciton, e.g., <strong>OAEP, PKCS1v2.0,</strong> or <strong>ISO 18033-2</strong></li>
+</ul>
+<p>ISO 18033-2 standard roughly:</p>
 <ul>
-<li><strong>Problem 1:</strong> $\varepsilon \approx (\varepsilon'/2)^2$, $\;t \approx 2t' + O((\log N)^3)$   ($\rightarrow$ strong assumption $\Rightarrow$ weak guarantee)</li>
-<li><strong>Problem 2:</strong> theorem only has heuristic proof (in the "random oracle model")</li>
-<li>What does Problem 1 imply? <small>(Sounds like it may be a problem, but how exactly?)</small></li>
-</ul>
-<p>Taking a step back, conceptually two ways to guarantee security:</p>
-<ol>
-<li>"The <strong>only</strong> way to break RSA-OAEP is to solve the RSA problem <small>(and this seems to cost $X$)</small>"<ul>
-<li><strong>This is what we do!</strong> $\rightarrow$ Leads to parameter choices derived from state-of-the-art attacks on the RSA problem (reduction is translation between RSA-OAEP and RSA parameters, so might need to use, e.g., $\ge 8192$-bit $N$ in RSA-OAEP if the RSA problem is hard for $\ge 4096$-bit $N$)</li>
+<li>$(E_s,D_s)$: Symmetric encryption/ decryption system which provides authenticated encryption</li>
+<li>$H(): \mathbb{N}_n \to K $: Secure hash function that maps elements of $\mathbb{Z}_n $ to secret keys from a symmetric encryption/decryption system</li>
+<li>$G():$ Generate RSA parameter $pk = (n,e)$, $sk = (n,d)$</li>
+<li>$E(pk,m)$: choose random $x$ in $\mathbb{Z}_n$<ul>
+<li>$y \gets x^e \pmod{\mathbb{Z}_n}$, and $ k \gets H(x)$, also <strong>padding</strong> is applied</li>
+<li>output and send $(y,E_s(k,m))$</li>
 </ul>
 </li>
-<li>"The <strong>best known</strong> way to break RSA-OAEP is to factor $N$ <small>(and this seems to cost $X'$)</small>"<ul>
-<li><strong>This is what standard recommendations do!</strong> $\rightarrow$ Can choose shorter $N$ (of, e.g., 4096 bits), but runs the risk that there might be better ways to break RSA-OAEP without factoring $N$</li>
-</ul>
-</li>
-</ol>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5f87d08d-7839-4746-ab76-3904b62298e5">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="More-on-RSA-variants">More on RSA variants<a class="anchor-link" href="#More-on-RSA-variants">¶</a></h3><p>Current situation with RSA-based encryption variants:</p>
-<ul>
-<li>Textbook RSA useful ingredient in larger protocols/schemes <strong>(not on its own)</strong><ul>
-<li>Can be formalized as "trapdoor one-way permutation", useful object in theory</li>
-</ul>
-</li>
-<li>RSA-OAEP standardized as PKCS#1 v2 <small>(but being superseded by elliptic curve cryptography)</small></li>
-<li>Variants of RSA-OAEP with better reduction (but heuristic proof) exist</li>
-<li>IND-CCA-secure PKE schemes from factoring exist <small>(with proper proof, but lossy reduction)</small><ul>
-<li><strong>Factoring assumption:</strong> given $N=PQ$, hard to come up with $P,Q$</li>
-<li>RSA problem hard $\Rightarrow$ factoring problem hard (converse is long-standing open question)</li>
-<li>$\Rightarrow$ IND-CCA from factoring better than IND-CCA from RSA problem <small>(but: reduction loss matters!)</small></li>
-</ul>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1082d7fc-a37b-4877-b33c-dfc81a707df6">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="While-we-are-looking-at-RSA%E2%80%A6-(side-remarks)">While we are looking at RSA… (side remarks)<a class="anchor-link" href="#While-we-are-looking-at-RSA%E2%80%A6-(side-remarks)">¶</a></h3><p>Neglected so far: how to choose "good" primes $P,Q$ (and thus $N=PQ$)?</p>
-<ul>
-<li>In practice, different strategies/standards, many degrees of freedom:<ul>
-<li>Choose $e$ first or $P,Q$ first? (Choose particular $e$, e.g., $e=3$ or $e=2^{16}+1$ for efficiency?)</li>
-<li>Choose $P$ and $Q$ uniformly among the set of $k$-bit primes (for some bitlength $k$), …<br/>
-… or like this: choose random (odd) $P$, if $P$ is not prime, set $P := P+2$? <small>(gives funny distribution, e.g., prefers the smaller of two prime twins, but saves on randomness)</small></li>
-<li>Require large factors in $P-1$, $Q-1$? (Require <em>safe</em> primes, i.e., $P = 2p+1$ for prime $p$?)</li>
-<li>Which primality test do you use? Rabin-Miller? (How many repetitions?) Deterministic?</li>
-</ul>
-</li>
-<li>Key generation has been source of concrete attacks<ul>
-<li>… in Debian's OpenSSL package ($\rightarrow$ bad $\mathsf{KGen}$ used only the PID as randomness $\rightarrow 2^{15}$ keypairs)</li>
-<li>… bad random number generators yield low-entropy $P,Q$ ($\rightarrow \gcd(N_1,N_2)$ can break things)</li>
-<li>… if $P$ and $Q$ are "too close" ($|P-Q|$ too small), Fermat factorization works</li>
-</ul>
-</li>
+<li>$D(sk,(y,c))$: $m = D_s(H(y^d \pmod{\mathbb{Z}_n}),c)$</li>
 </ul>
 </div>
 </div>
