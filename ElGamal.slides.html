@@ -7456,7 +7456,6 @@ main {
 <li>[<a href="https://toc.cryptobook.us/">GCAC</a>] A Graduate Course in Applied Cryptography, Dan Boneh and Victor Shoup</li>
 <li>[<a href="https://www.cs.umd.edu/~jkatz/imc.html">ITMC</a>] Introduction to Modern Cryptography, Jonathan Katz and Yehuda Lindell (3rd Edition)</li>
 <li>[<a href="https://cacr.uwaterloo.ca/hac/">HAC</a>] Handbook of Applied Cryptography, Alfred J. Menezes, Paul C. van Oorschot and Scott A. Vanstone</li>
-<li><a href="https://www.robotattack.org">ROBOT attack</a> – Return Of Bleichenbacher's Oracle Threat (2018)</li>
 </ul>
 </div>
 </div>
@@ -7470,16 +7469,14 @@ main {
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h2 id="ElGamal-PKE-Scheme">ElGamal PKE Scheme<a class="anchor-link" href="#ElGamal-PKE-Scheme">¶</a></h2><div style="display:flex; align-items:flex-start; gap:1em">
 <div style="flex:8">
+<p>Another popular and simple PKE scheme: <strong>ElGamal</strong> (1985)
+We need some preparations: <em>Cryptographically interesting</em> <strong>groups</strong>:</p>
 <ul>
-<li>Another popular and simple PKE scheme: <strong>ElGamal</strong> (1985)</li>
-<li>We need some preparations: <em>Cryptographically interesting</em> <strong>groups</strong><ul>
 <li>Mathematical object $\mathbb{G}$ with one operation ("$\cdot$", multiplicatively written)</li>
-<li>Example: $|\mathbb{G}| = p$ prime, $\mathbb{G} = \langle g \rangle$, both $p$ and $g$ public/known</li>
+<li>Example: $|\mathbb{G}| = p$ prime, $\mathbb{G} = \langle g \rangle$ generator, both $p$ and $g$ public/known</li>
 <li><em>"Cryptographically interesting"</em>: Some computational problems hard in $\mathbb{G}$<ul>
 <li>Example: <strong>discrete logarithm (DLog) problem:</strong> given $g^x$, find $x$</li>
 <li>Hardness of such a problem can be assumption to bootstrap PKE from</li>
-</ul>
-</li>
 </ul>
 </li>
 </ul>
@@ -7523,35 +7520,6 @@ main {
 </div>
 </div>
 </div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=pke2-018">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Cryptographically-interesting-groups">Cryptographically interesting groups<a class="anchor-link" href="#Cryptographically-interesting-groups">¶</a></h3><ul>
-<li><p><strong>Important:</strong> the representation of groups matters</p>
-<ul>
-<li>We will focus on cyclic groups $\mathbb{G}$ of some prime order $p$</li>
-<li>This means $\mathbb{G}$ is isomorphic to $(\mathbb{Z}_p,+)$ (i.e., addition modulo $p$)<br/>
-$\Rightarrow$ In a mathematical sense, $\mathbb{G}$ and $\mathbb{Z}_p$ are the same</li>
-<li>So why not use $\mathbb{Z}_p$ instead? And isn't, say, DLog easy in $\mathbb{Z}_p$? (It's division mod $p$!)</li>
-</ul>
-</li>
-<li><p>Computational difficulty of DLog (&amp; friends) depends on representation</p>
-<ul>
-<li>Problem solver algorithms get group elements not in $\mathbb{Z}_p$, but in $\mathbb{G}$</li>
-<li>So we are really looking for "cryptographically interesting" representations<br/>
-$\Rightarrow$ From a mathematical point of view, the isomorphism $\mathbb{G} \rightarrow \mathbb{Z}_p$ is hard to compute</li>
-</ul>
-</li>
-<li><p>Let's look at group-based <strong>key exchange</strong> first $\to$ see <a href="./DH.slides.html">DH slides</a></p>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div></section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=pke2-019">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7559,19 +7527,23 @@ $\Rightarrow$ From a mathematical point of view, the isomorphism $\mathbb{G} \ri
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="What-can-we-do-with-groups?">What can we do with groups?<a class="anchor-link" href="#What-can-we-do-with-groups?">¶</a></h3><ul>
-<li>So say we have a group $\mathbb{G}$ with hard computational problems <small>(such as DLog)</small></li>
-<li>How do we use this group to encrypt messages?<ul>
+<li><p>So say we have a group $\mathbb{G}$ with hard computational problems (such as DLog)</p>
+</li>
+<li><p>How do we use this group to encrypt messages?</p>
+<ul>
 <li>$\mathsf{Enc}(pk,m) = m^e$ ?<ul>
 <li>$m \mapsto m^e$ can be inverted by exponentiating with $d = e^{-1} \bmod p$ (similar to RSA, but with $p$)</li>
-<li><strong>Problem:</strong> $p$ is known <small>(since group operation typically requires $p$)</small>, so anybody can compute $d$</li>
+<li><strong>Problem:</strong> $p$ is known (since group operation typically requires $p$), so anybody can compute $d$</li>
 </ul>
 </li>
 <li>$\mathsf{Enc}(pk,m) = g^m$ ?<ul>
-<li>Hard to invert <small>(at least for random $m$, under the DLog assumption)</small></li>
+<li>Hard to invert (at least for random $m$, under the DLog assumption)</li>
 <li><strong>Problem:</strong> no trapdoor, i.e., no obvious $sk$ that would allow to invert $\mathsf{Enc}$</li>
 </ul>
 </li>
 </ul>
+</li>
+<li><p>Let's look at group-based <strong>key exchange</strong> first $\to$ see <a href="./DH.slides.html">DH slides</a></p>
 </li>
 </ul>
 </div>
