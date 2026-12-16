@@ -7497,7 +7497,7 @@ We need some preparations: <em>Cryptographically interesting</em> <strong>groups
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Cryptographically-interesting-groups">Cryptographically interesting groups<a class="anchor-link" href="#Cryptographically-interesting-groups">¶</a></h3><p><strong>Example 1:</strong> elliptic curves</p>
+<h3 id="Cryptographically-interesting-groups">Cryptographically interesting groups<a class="anchor-link" href="#Cryptographically-interesting-groups">¶</a></h3><p><strong>Example 1:</strong> Elliptic curves</p>
 <ul>
 <li>Derived from solution set of an curve equation over a finite field (see <a href="./ECC.slides.html">ECC slides</a>)</li>
 </ul>
@@ -7510,7 +7510,7 @@ We need some preparations: <em>Cryptographically interesting</em> <strong>groups
 <ul>
 <li>For suitable $\mathbb{G}$ with $|\mathbb{G}| \approx 2^{300}$, no feasible algorithms for DLog and friends known</li>
 </ul>
-<p><strong>Example 2:</strong> multiplicative subgroups of finite fields ($\mathbb{G} &lt; \mathbb{F}_q^*$)</p>
+<p><strong>Example 2:</strong> Multiplicative subgroups of finite fields ($\mathbb{G} &lt; \mathbb{F}_q^*$)</p>
 <ul>
 <li>More traditional approach, but much less efficient. Structure better understood $\Rightarrow$ good DLog algorithms $\Rightarrow$ larger parameters for hardness</li>
 <li>For suitable $\mathbb{G}$ with $|\mathbb{G}| \approx 2^{3000}$, no feasible algorithms for DLog and friends known</li>
@@ -7526,118 +7526,47 @@ We need some preparations: <em>Cryptographically interesting</em> <strong>groups
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="What-can-we-do-with-groups?">What can we do with groups?<a class="anchor-link" href="#What-can-we-do-with-groups?">¶</a></h3><ul>
-<li><p>So say we have a group $\mathbb{G}$ with hard computational problems (such as DLog)</p>
-</li>
-<li><p>How do we use this group to encrypt messages?</p>
+<h3 id="How-can-we-do-PKE-with-groups?">How can we do PKE with groups?<a class="anchor-link" href="#How-can-we-do-PKE-with-groups?">¶</a></h3><p>So say we have a group $\mathbb{G}$ such that DLog is hard. How do we use this group to encrypt messages?</p>
 <ul>
 <li>$\mathsf{Enc}(pk,m) = m^e$ ?<ul>
-<li>$m \mapsto m^e$ can be inverted by exponentiating with $d = e^{-1} \bmod p$ (similar to RSA, but with $p$)</li>
-<li><strong>Problem:</strong> $p$ is known (since group operation typically requires $p$), so anybody can compute $d$</li>
+<li>$m \mapsto m^e$ can be inverted by exponentiating with $d = e^{-1} \bmod \varphi(n)$</li>
+<li><strong>Problem:</strong> Similar to RSA, but this time we know the group order $\varphi(n)=p-1$</li>
+<li>$p$ is known (since group operation typically requires $p$), so anybody can compute $d$</li>
 </ul>
 </li>
+</ul>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=92753ab9-7cf8-409d-bdca-5cc354fe4511">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
 <li>$\mathsf{Enc}(pk,m) = g^m$ ?<ul>
 <li>Hard to invert (at least for random $m$, under the DLog assumption)</li>
 <li><strong>Problem:</strong> no trapdoor, i.e., no obvious $sk$ that would allow to invert $\mathsf{Enc}$</li>
 </ul>
 </li>
 </ul>
-</li>
-<li><p>Let's look at group-based <strong>key exchange</strong> first $\to$ see <a href="./DH.slides.html">DH slides</a></p>
-</li>
-</ul>
-</div>
-</div>
-</div>
-</div></section></section><section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=pke2-020">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Key-Exchange-as-Building-Block">Key Exchange as Building Block<a class="anchor-link" href="#Key-Exchange-as-Building-Block">¶</a></h2><ul>
-<li>Key exchange: another building block to achieve secure communication</li>
-</ul>
-<div style="text-align:center">
-<img alt="Alice and Bob talk, Eve listens" src="./img/PKE_2/ke_setting.svg" style="vertical-align:middle;width:55%"/>
-</div>
+<hr/>
 <ul>
-<li><strong>Technical setting:</strong> Alice-Bob channel authenticated, but not secret</li>
-<li><strong>Idea:</strong> Alice and Bob talk publicly, end up with shared secret key $K$<ul>
-<li>Useful as a way to set up keys for symmetric encryption</li>
-<li>Will also guide us towards group-based PKE (and ElGamal encryption)</li>
-</ul>
-</li>
+<li>Let's look at group-based <strong>key exchange</strong> first $\to$ see <a href="./DH.slides.html">DH slides</a></li>
 </ul>
 </div>
 </div>
 </div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=pke2-021">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Example:-Diffie-Hellman-key-exchange">Example: Diffie-Hellman key exchange<a class="anchor-link" href="#Example:-Diffie-Hellman-key-exchange">¶</a></h3><ul>
-<li>Diffie-Hellman key exchange (1976):</li>
-</ul>
-<div style="display:grid; width:70%; margin:0 auto">
-<img alt="Diffie-Hellman key exchange (step 0)" src="./img/PKE_2/steps/dh_ke_step0.svg" style="grid-area:1/1; width:100%"/>
-<img alt="Diffie-Hellman key exchange (step 1)" class="fragment" src="./img/PKE_2/steps/dh_ke_step1.svg" style="grid-area:1/1; width:100%"/>
-<img alt="Diffie-Hellman key exchange (step 2)" class="fragment" src="./img/PKE_2/steps/dh_ke_step2.svg" style="grid-area:1/1; width:100%"/>
-<img alt="Diffie-Hellman key exchange (step 3)" class="fragment" src="./img/PKE_2/steps/dh_ke_step3.svg" style="grid-area:1/1; width:100%"/>
-</div>
-<ul>
-<li><strong>Goal:</strong> some $K$ that (only!) Alice and Bob can compute<ul>
-<li>Alice knows $x$ and $Y = g^y$, Bob knows $y$ and $X = g^x$</li>
-<li>Both can compute $X^y = g^{xy} = Y^x$</li>
-<li><strong>But:</strong> seeing only $X = g^x$ and $Y = g^y$, not obvious how to compute $g^{xy}$</li>
-</ul>
-</li>
-<li><strong>So:</strong> let's try setting $K = g^{xy}$</li>
-</ul>
-</div>
-</div>
-</div>
-</div></section><section>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=pke2-022">
-<div class="jp-Cell-inputWrapper" tabindex="0">
-<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
-</div>
-<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
-</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="Example:-Diffie-Hellman-key-exchange">Example: Diffie-Hellman key exchange<a class="anchor-link" href="#Example:-Diffie-Hellman-key-exchange">¶</a></h3><ul>
-<li><strong>(Too) simple security notion:</strong> "weak security":</li>
-</ul>
-<div style="text-align:center">
-<img alt="Weak security of key exchange" src="./img/PKE_2/ke_weak.svg" style="vertical-align:middle;width:55%"/>
-</div>
-<ul>
-<li>Given the <em>transcript</em>, $A$ cannot distinguish $K$ from random (DH: given $g^x, g^y$, key $g^{xy}$ looks random)</li>
-<li>Realistic definitions more complex, not covered here<ul>
-<li>E.g., ad-hoc connections not authenticated, so model man-in-the-middle attacks explicitly:</li>
-</ul>
-</li>
-</ul>
-<div style="text-align:center">
-<img alt="Man-in-the-middle" src="./img/PKE_2/ke_mitm.svg" style="vertical-align:middle;width:50%"/>
-</div>
-<ul>
-<li>Also: active $A$ may register "bad public keys", different setups, "contributory" key exchange</li>
-</ul>
-</div>
-</div>
-</div>
-</div></section><section>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=pke2-023">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="From-DH-key-exchange-to-a-PKE-scheme">From DH key exchange to a PKE scheme<a class="anchor-link" href="#From-DH-key-exchange-to-a-PKE-scheme">¶</a></h3><ul>
+<h2 id="From-DH-key-exchange-to-a-PKE-scheme">From DH key exchange to a PKE scheme<a class="anchor-link" href="#From-DH-key-exchange-to-a-PKE-scheme">¶</a></h2><ul>
 <li>How can we turn DH key exchange into a PKE scheme?</li>
 </ul>
 <div style="display:grid; width:70%; margin:0 auto">
@@ -7646,10 +7575,20 @@ We need some preparations: <em>Cryptographically interesting</em> <strong>groups
 <img alt="From DH key exchange to PKE (step 2)" class="fragment" data-fragment-index="2" src="./img/PKE_2/steps/dh_pke_step2.svg" style="grid-area:1/1; width:100%"/>
 <img alt="From DH key exchange to PKE (step 3)" class="fragment" data-fragment-index="3" src="./img/PKE_2/steps/dh_pke_step3.svg" style="grid-area:1/1; width:100%"/>
 </div>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e5d60903-b4fc-477e-a24d-0da7a7e0ea58">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <ul>
 <li class="fragment" data-fragment-index="1"><b>Idea 1:</b> set $pk = X = g^x$, $sk = x$</li>
 <li class="fragment" data-fragment-index="2"><b>Idea 2:</b> setting $c = Y$ establishes shared $K$ between sender and receiver</li>
-<li class="fragment" data-fragment-index="3"><b>Idea 3:</b> so use $K$ as one-time pad (in $\mathbb{G}$) for message $m \in \mathbb{G}$: $c = (Y, K \cdot m)$</li>
+<li class="fragment" data-fragment-index="3"><b>Idea 3:</b> so use $K$ as "one-time pad" (in $\mathbb{G}$) for message $m \in \mathbb{G}$: $c = (Y, K \cdot m)$</li>
 </ul>
 <ul>
 <li>We analyze this for the DH KE, but this works for <strong>any</strong> such two-move KE!</li>
@@ -7657,7 +7596,7 @@ We need some preparations: <em>Cryptographically interesting</em> <strong>groups
 </div>
 </div>
 </div>
-</div></section></section><section><section>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=pke2-024">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -7677,7 +7616,7 @@ We need some preparations: <em>Cryptographically interesting</em> <strong>groups
 </li>
 <li><p>$\mathsf{Dec}(sk,c)$, for $c = (c_1, c_2)$, outputs $m' = c_2 / c_1^x$</p>
 </li>
-<li><p><strong>Correctness:</strong> Ideas?</p>
+<li><p><strong>Correctness:</strong></p>
 </li>
 </ul>
 <p>$$\mathsf{Dec}(sk,\mathsf{Enc}(pk,m)) = \frac{c_2}{c_1^x} = \frac{X^y \cdot m}{(g^y)^x} = \frac{g^{xy} \cdot m}{g^{xy}} = m$$</p>

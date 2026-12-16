@@ -7515,7 +7515,7 @@ main {
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="kn">import</span> <span class="nn">secrets</span>
@@ -7875,7 +7875,7 @@ At the same time, theoretical developments in information theory and computer sc
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">generate_subgroup</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">q</span><span class="p">):</span>
@@ -8443,7 +8443,7 @@ G.list()    = (1, f, f^2, f^3, f^4, f^5, f^6, f^7, f^8, f^9)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h2 id="Diffie-Hellman-Key-eXchange-(DHKX-or-DH)">Diffie-Hellman Key eXchange (DHKX or DH)<a class="anchor-link" href="#Diffie-Hellman-Key-eXchange-(DHKX-or-DH)">¶</a></h2><p>The underlying Diffie-Hellman algorithm can be used over different algebraic structures:</p>
+<h2 id="Diffie-Hellman-Key-eXchange-(DHKX-or-DH)">Diffie-Hellman Key eXchange (DHKX or DH)<a class="anchor-link" href="#Diffie-Hellman-Key-eXchange-(DHKX-or-DH)">¶</a></h2><p>The underlying Diffie-Hellman algorithm can be used over different algebraic structures, basically it is always a <em>cyclic group</em> $\mathbb{G}$:</p>
 <ul>
 <li><strong>FFDH:</strong> The variant without elliptic curves is called <em>algebraic</em> DH or <em>finite field</em> DH</li>
 <li><strong>ECDH:</strong> When used over <em>elliptic curves</em> it is referred to as <em>elliptic curve</em> DH</li>
@@ -8452,6 +8452,61 @@ G.list()    = (1, f, f^2, f^3, f^4, f^5, f^6, f^7, f^8, f^9)
 </div>
 </div>
 </div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba652779-e97d-4690-afaa-74ec8252068f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Key-Exchange-as-Building-Block">Key Exchange as Building Block<a class="anchor-link" href="#Key-Exchange-as-Building-Block">¶</a></h2><div style="text-align:center">
+<img alt="Alice and Bob talk, Eve listens" src="./img/PKE_2/ke_setting.svg" style="vertical-align:middle;width:55%"/>
+</div>
+<ul>
+<li><strong>Technical setting:</strong> Alice-Bob channel authenticated, but not secret, i.e., Eve <em>passive observer</em></li>
+<li><strong>Idea:</strong> Alice and Bob talk publicly, end up with shared secret key $K$<ul>
+<li>Useful as a way to set up keys for symmetric encryption</li>
+<li>Will also guide us towards group-based PKE (and ElGamal encryption)</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4270e5b3-01a7-4c51-b47d-4dc2b718b6c8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Diffie-Hellman-Key-Exchange">Diffie-Hellman Key Exchange<a class="anchor-link" href="#Diffie-Hellman-Key-Exchange">¶</a></h2><div style="display:grid; width:70%; margin:0 auto">
+<img alt="Diffie-Hellman key exchange (step 0)" src="./img/PKE_2/steps/dh_ke_step0.svg" style="grid-area:1/1; width:100%"/>
+<img alt="Diffie-Hellman key exchange (step 1)" class="fragment" src="./img/PKE_2/steps/dh_ke_step1.svg" style="grid-area:1/1; width:100%"/>
+<img alt="Diffie-Hellman key exchange (step 2)" class="fragment" src="./img/PKE_2/steps/dh_ke_step2.svg" style="grid-area:1/1; width:100%"/>
+<img alt="Diffie-Hellman key exchange (step 3)" class="fragment" src="./img/PKE_2/steps/dh_ke_step3.svg" style="grid-area:1/1; width:100%"/>
+</div>
+</div>
+</div>
+</div>
+</div><div class="fragment">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df432632-d3df-4395-9dff-0184b71a9e12">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<ul>
+<li><strong>Goal:</strong> some $K$ that <em>only</em> Alice and Bob can compute:<ul>
+<li>Alice knows $x$ and $Y = g^y$, Bob knows $y$ and $X = g^x$</li>
+<li>Both can compute $X^y = g^{xy} = Y^x = K$</li>
+<li><strong>But:</strong> seeing only $X = g^x$ and $Y = g^y$, not obvious how to compute $g^{xy}$</li>
+</ul>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></div></section></section><section><section>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b74134f0-7f0a-471e-b35f-defdb8be635d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
@@ -8471,8 +8526,8 @@ G.list()    = (1, f, f^2, f^3, f^4, f^5, f^6, f^7, f^8, f^9)
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <p>Key exchange between <em>Alice</em> and <em>Bob</em>:</p>
 <ul>
-<li>prime $ p \in $ Primes (in practise &gt;= 2048 bits in size)</li>
-<li>generator $ g &lt; p $ where $ g $ is a generator of the cyclic (sub-)group $\mathbb{Z}_q$ in which DDH is hard</li>
+<li>prime $ p \in $ Primes (in practise &gt;= 3072 bits in size)</li>
+<li>generator $ g &lt; p $ where $ g $ is a generator of the cyclic (sub-)group $\mathbb{Z}_q$ of oder $q \in $ Primes in which DDH is hard</li>
 <li>secret keys $ a, b \in \mathbb{Z}_q $, where only Alice knows $ a $ and only Bob knows $ b$</li>
 <li>Alice computes $ A = g^a \pmod p $ and sends it to -&gt; Bob</li>
 <li>Bob computes $ B = g^b \pmod p $ and sedns it to -&gt; Alice</li>
@@ -8498,7 +8553,7 @@ G.list()    = (1, f, f^2, f^3, f^4, f^5, f^6, f^7, f^8, f^9)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [30]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="k">def</span> <span class="nf">FFDH</span><span class="p">(</span><span class="n">p</span><span class="p">,</span><span class="n">g</span><span class="p">,</span><span class="n">x</span><span class="p">):</span>
@@ -8513,7 +8568,7 @@ G.list()    = (1, f, f^2, f^3, f^4, f^5, f^6, f^7, f^8, f^9)
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [31]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [38]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Values from https://en.wikipedia.org/wiki/Diffie%E2%80%93Hellman_key_exchange</span>
@@ -8607,12 +8662,12 @@ Bob   computes AB = A^b (mod p) = 2
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [34]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [41]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># calculate prime using sage math</span>
 <span class="c1"># sage has a built in floor function and eulers number e </span>
-<span class="n">p</span> <span class="o">=</span> <span class="mi">2</span><span class="o">^</span><span class="mi">2048</span> <span class="o">-</span> <span class="mi">2</span><span class="o">^</span><span class="mi">1984</span> <span class="o">+</span> <span class="p">(</span><span class="n">floor</span><span class="p">(</span><span class="mi">2</span><span class="o">^</span><span class="mi">1918</span> <span class="o">*</span> <span class="n">e</span><span class="p">)</span> <span class="o">+</span> <span class="mi">560316</span> <span class="p">)</span> <span class="o">*</span> <span class="mi">2</span><span class="o">^</span><span class="mi">64</span> <span class="o">-</span> <span class="mi">1</span>
+<span class="n">p</span> <span class="o">=</span> <span class="mi">2</span><span class="o">^</span><span class="mi">2048</span> <span class="o">-</span> <span class="mi">2</span><span class="o">^</span><span class="mi">1984</span> <span class="o">+</span> <span class="p">(</span><span class="n">floor</span><span class="p">(</span><span class="mi">2</span><span class="o">^</span><span class="mi">1918</span> <span class="o">*</span> <span class="n">e</span><span class="p">)</span> <span class="o">+</span> <span class="mi">560316</span> <span class="p">)</span> <span class="o">*</span> <span class="mi">2</span><span class="o">^</span><span class="mi">64</span> <span class="o">-</span> <span class="mi">1</span> <span class="c1"># bewrae not to overwrite e with some other variable needs to be eulers number</span>
 <span class="n">q</span> <span class="o">=</span> <span class="p">(</span><span class="n">p</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span><span class="o">/</span><span class="mi">2</span>
 <span class="n">g</span> <span class="o">=</span> <span class="mi">2</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"p = </span><span class="si">{</span><span class="nb">hex</span><span class="p">(</span><span class="n">p</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -8643,7 +8698,7 @@ g = 0x2
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [35]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [42]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="o">%</span><span class="k">time</span> assert p in Primes() and q in Primes()
@@ -8659,8 +8714,8 @@ g = 0x2
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>CPU times: user 19.2 s, sys: 113 ms, total: 19.3 s
-Wall time: 19.1 s
+<pre>CPU times: user 19.8 s, sys: 109 ms, total: 19.9 s
+Wall time: 19.8 s
 </pre>
 </div>
 </div>
@@ -8682,7 +8737,7 @@ Wall time: 19.1 s
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [36]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [43]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="n">a</span> <span class="o">=</span> <span class="n">gen_rand_int</span><span class="p">(</span><span class="n">lower_bound</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">upper_bound</span><span class="o">=</span><span class="n">q</span><span class="p">)</span>
@@ -8705,8 +8760,8 @@ Wall time: 19.1 s
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Alice computes  A = g^a (mod p) = 0xc3053b124fcc3a3bb566067cfc69bee118b007129b4a792be876cdf44ba7ffefb96eefe99564a9ef683298b9502dad856054d1dda39c502e7782f05d1ceae8118bec1287e23559472be74bc9980fd86873d02fcc7cae075eb4b31379e33bb1721fad238bddb8f25ce8738a91ac951ba539595c95b757662a9ce70062e7d70982e35c4c4160e039a90eb83d499a39b60c523a5d266eef182350945c63d3adff830b776aab0b721ebb3278b5e800d09bc1646d0ce2f80b99c3256ab19bd326772f26ad42a09c37ed6cacacbde0cad9c418954fad9118c9407fb5cd01c03ffee37c49c51498c07aeeb0a2d5dbaf3279f6876abc157cb2b1797af68489e11e649d72
-Bob   computes  B = g^b (mod p) = 0xdee57f44a6379b2d951019d926da8b0f1f946dd248132bc4b765c7d8bd5ecd295fa4aef0826183a0e18e4df92ca5d3516c913c5cdb635c67ff1bfa459e7afa6e180c6d846dabfbcb75b9b613b0b90b02de9aa0ef9f9cf6c156afe8f43fd6cd89d003f7f4ced51d02e5e2eedc848b76eaa8ef2d83c60cc68b9a002cb0dce92171c567f75e5913db6f7ab75e1b9a80f0acfc6fefe811d0e46786db92379221fe1f80d912561a8ee80d3425565d200268053ae5c4f28e7fb777fa0dbe6adf7ee3b4329200ac16a0803979b9d404e3511e6b04a121dc33fcaa89276a9614abe653e3d39044140fdc1f6a73d40ea25543c52e10aaa65bcf3514d386524c933c8ed885
+<pre>Alice computes  A = g^a (mod p) = 0x4a7d445a7993fd30dd2306a84c4cebd0bd30cb6a1954874493a028077d2b5b6a0c4b7c264bd637947a76d8fc6a81267cb54db1ddb031ff28f4fcfabeb80fa2befb1a60b97c807384d5b9fd9738019780e9c7e33fb7753c198bc8a376eba2df64ac987436ae0c6ea62425ab7c950d9340401b529a21a8c9601cb8351e64b7405277dff067bdd10d7e53d98e07d8463a426a8deb4f26212e59cc249689fcb58081a3528702c4d580e8784543c7ccc9f49500953d3097b8f9589430eb5d9a0a5004daa6b640e3d65a45c6536c7f8580d74bef2e8ffc5bc74ef691226d20feba6620314efa37d0f8e1a6ab572c27f5c3565f33f55e038111df485a97f3b0932274fd
+Bob   computes  B = g^b (mod p) = 0xffe2483d3054ae86aeffb0c45ca25fd4493bc114ba6bb769510bb83566c78b222f26393a55105d5fd3ccd17133929e2d63571bffdc3e498e2b13a51c579ce1e4e9774d16567cb8efe583d5e5aeb3f4b6c6352ae7c26f57eac99b695713080cf21bf97b48dbcca9e35e5717e575c10b04b07d2cba2e35cd74f89d8b0fa7034b930fa9e0cbb847e28ba4765e8d18a69e5f02830df63cc9c8a09a1afec28ff2e3e3f714daeed452efd147ea69881186f35a9944e3b591e5ec77354ed642e484106ade6b0fdffe56d41b46b7e5054a826296ea1ac77142ed4215229227964b74ae4c87383d0d60e68417036b0318431effab1ba71142abbde7a2ef5e253d2143d83e
 </pre>
 </div>
 </div>
@@ -8717,7 +8772,7 @@ Bob   computes  B = g^b (mod p) = 0xdee57f44a6379b2d951019d926da8b0f1f946dd24813
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [37]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [44]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Alice computes AB = B^a (mod p) = </span><span class="si">{</span><span class="nb">hex</span><span class="p">(</span><span class="n">AB_alice</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -8735,10 +8790,93 @@ Bob   computes  B = g^b (mod p) = 0xdee57f44a6379b2d951019d926da8b0f1f946dd24813
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>Alice computes AB = B^a (mod p) = 0xeecd5472861ce550400e32131e7bbb76321741720ee1760f78690d09c56dfc4056b969dd9f8fac60a85ad7c36902e60091641df7b9ff1e3811cf87742a21ff9031960b0af21c63eb4c6865b2e7653209fafc169c8e78db1311a6d9288670d857f003ff3bcc5dc7f7050aa235ecef1fcf758cbc71b9361de469dc2b7f87c26e3902201a1210cf5d4c10541abbedee6979b26da24382bcb420576ffb4dbd3ee717d4a37e1e886ad1b51e37dbce8a0ace91547264f188c4f4b68a5fdaa28dc96069315e4747f3a1b4edcb13d584034f2a24b9ed81a01e726afd0a1c839f222b352e88443759ebb19d31c7b3038ee68401463181629163dfdded41a7806dfe40e422
-Bob   computes AB = A^b (mod p) = 0xeecd5472861ce550400e32131e7bbb76321741720ee1760f78690d09c56dfc4056b969dd9f8fac60a85ad7c36902e60091641df7b9ff1e3811cf87742a21ff9031960b0af21c63eb4c6865b2e7653209fafc169c8e78db1311a6d9288670d857f003ff3bcc5dc7f7050aa235ecef1fcf758cbc71b9361de469dc2b7f87c26e3902201a1210cf5d4c10541abbedee6979b26da24382bcb420576ffb4dbd3ee717d4a37e1e886ad1b51e37dbce8a0ace91547264f188c4f4b68a5fdaa28dc96069315e4747f3a1b4edcb13d584034f2a24b9ed81a01e726afd0a1c839f222b352e88443759ebb19d31c7b3038ee68401463181629163dfdded41a7806dfe40e422
+<pre>Alice computes AB = B^a (mod p) = 0x35c8fa142fd0952857e29f6d12e93e1967753436f95949aba1ce9734b7ba22c20cf5e38616a1a390579b4f96cfc97d08c60444b214e57300d32f58c3338c797de936c6c3e9fc92e7eb202730eb1dbfbb1b65686a5c5d5d2de3048e1ce4edd13a05d45ac597ea6f3d68c262b75a1f4845d3db6eb41a3f0ed076f115c1ca5a8b1a50591b161afaf55d072ff53dc04fc3311c66889aab14e1da55548e5e73cca1461ce45052d9bbf0bedff23259fd9a92f8c4ab0d9784632ef85841daea6f56f34e2dbd1f90d2f2351f17314f8cf74c3f88f57a9d5976ab6e31c63ba93b9cbf1287c773b9e97f16eaa04d2c162f6f0497a8d14f63d433d274e51f0d35a20bfa5d48
+Bob   computes AB = A^b (mod p) = 0x35c8fa142fd0952857e29f6d12e93e1967753436f95949aba1ce9734b7ba22c20cf5e38616a1a390579b4f96cfc97d08c60444b214e57300d32f58c3338c797de936c6c3e9fc92e7eb202730eb1dbfbb1b65686a5c5d5d2de3048e1ce4edd13a05d45ac597ea6f3d68c262b75a1f4845d3db6eb41a3f0ed076f115c1ca5a8b1a50591b161afaf55d072ff53dc04fc3311c66889aab14e1da55548e5e73cca1461ce45052d9bbf0bedff23259fd9a92f8c4ab0d9784632ef85841daea6f56f34e2dbd1f90d2f2351f17314f8cf74c3f88f57a9d5976ab6e31c63ba93b9cbf1287c773b9e97f16eaa04d2c162f6f0497a8d14f63d433d274e51f0d35a20bfa5d48
 </pre>
 </div>
+</div>
+</div>
+</div>
+</div></section><section><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9c9352d6-f3b5-41bb-962e-2541f1270f0f">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [55]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># Naive encryption/decryption as in RSA does not work because order is known: </span>
+<span class="n">encexp</span> <span class="o">=</span> <span class="n">gen_rand_int</span><span class="p">(</span><span class="n">lower_bound</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">upper_bound</span><span class="o">=</span><span class="n">q</span><span class="p">)</span> <span class="c1"># can't pick some encryption exponent that is not easily invertable</span>
+<span class="n">m</span> <span class="o">=</span> <span class="n">gen_rand_int</span><span class="p">(</span><span class="n">lower_bound</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span><span class="n">upper_bound</span><span class="o">=</span><span class="n">q</span><span class="p">)</span>
+<span class="n">c</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="n">encexp</span><span class="p">,</span><span class="n">p</span><span class="p">)</span>
+<span class="n">decexp</span> <span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">encexp</span><span class="p">,</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span><span class="n">p</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="c1"># compute inverse as the order of the group is known to be (p-1) as p is prime</span>
+<span class="n">m2</span><span class="o">=</span> <span class="nb">pow</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="n">decexp</span><span class="p">,</span><span class="n">p</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"encexp = </span><span class="si">{</span><span class="n">encexp</span><span class="si">}</span><span class="se">\n</span><span class="s2"> m  = </span><span class="si">{</span><span class="n">m</span><span class="si">}</span><span class="se">\n</span><span class="s2"> c = </span><span class="si">{</span><span class="n">c</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"decexp = </span><span class="si">{</span><span class="n">decexp</span><span class="si">}</span><span class="se">\n</span><span class="s2"> m' = </span><span class="si">{</span><span class="n">m2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>encexp = 15450783675661474484092537887462443586281646641041174359606110414452414092574822234496851892046057935265005524593207310265034432408637022382613952218046246085597129528556952879811363031709579996723415906655044960466789252241315267265187650493976812420364097676601022638691566556260821865968594406261149165534595230077418965427604632009454690477574400904864272363187879967745120737745609071841951277625209921528130923303780901952664551044225903772640522108864546674310291447306929674846813049846385561324471894496627600069955013998029050201570085832405149585459008233100475848984928138968691924792612550057719739657173
+ m  = 12160770092295472785645714709664846920157507795456759141710153389670996427998971508218278757574763307967700692093268118930286854231995100922765931422732417814252506661482301939915967222005992551346961787274988537841804580510300343478995774197644364532471306669086946773153764301067931424655618951686565448296847247233461185491371626484008265420378689969271888015196395893366423606760922686554495215109868825362116784959521035435546330766337998919529885076099159895517555199584926978950860484284399539404232708767809919982730909689681778893707826932991492777193499128520317970287399512833242156202641516933750453969268
+ c = 27489512294976806049103053201306304033235736635332912686522652489350551229020336824815346247606803304943827690023181476977220623865019382185819811100035122469792537554430072541186660440344290384360192055461010128085522787710948348206986098430801541012790110045360381395712888126290759304788430431768425453030906009518561983090139562902191290712516160135659024160914693116784306294373869660162963205397287276955411213617606885035179750589977286998707367326092177706426025572070049908245888977244303579252248286322124805737456408412333988660483412650595828159612610376832005861240641721582956574946610707436409918395046
+
+decexp = 24675115342447635158022257406093065268869035270069249681880415840925000890070470904014761162315890318224681645767115968825901836985978597940556792599562397206511231985339307538863114854967648058982416123353140006786950050780211725925107506176084063018173369511470195444537575455173428693298594761173321941155879064742968649043532962980815959438609945948670636894301435033028547053994143093577957508759175416350722185753573888967278940707900846330821886504383941113696955982607264489098498473140767149510206319292536555555737760697658007269966920540273149386286832380260431120670626612137320156476722503486875676869479
+ m' = 12160770092295472785645714709664846920157507795456759141710153389670996427998971508218278757574763307967700692093268118930286854231995100922765931422732417814252506661482301939915967222005992551346961787274988537841804580510300343478995774197644364532471306669086946773153764301067931424655618951686565448296847247233461185491371626484008265420378689969271888015196395893366423606760922686554495215109868825362116784959521035435546330766337998919529885076099159895517555199584926978950860484284399539404232708767809919982730909689681778893707826932991492777193499128520317970287399512833242156202641516933750453969268
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=afd2ab80-7c4e-44ab-b87c-d2af1c7f61eb">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Security-Notion">Security Notion<a class="anchor-link" href="#Security-Notion">¶</a></h2><ul>
+<li><strong>Simple security notion:</strong></li>
+</ul>
+<div style="text-align:center">
+<img alt="Weak security of key exchange" src="./img/PKE_2/ke_weak.svg" style="vertical-align:middle;width:55%"/>
+</div>
+<ul>
+<li>Given the <em>transcript</em>, $A$ cannot distinguish $K$ from random (given $g^x, g^y$, key $g^{xy}$ looks random)<blockquote>
+<p>If the <strong>decisional Diffie–Hellman</strong> (DDH) problem is hard relative to $\mathbb{G}$, then the Diffie–Hellman key-exchange protocol is secure in the presence of an eavesdropper.</p>
+</blockquote>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div></section></section><section><section>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=03d1c12b-c24a-42ee-9bd5-2599c188a951">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h2 id="Practical-considerations">Practical considerations<a class="anchor-link" href="#Practical-considerations">¶</a></h2><ul>
+<li>Realistic definitions more complex, not covered here e.g.,<ul>
+<li>Ad-hoc connections not authenticated, so model man-in-the-middle attacks explicitly:</li>
+</ul>
+</li>
+</ul>
+<div style="text-align:center">
+<img alt="Man-in-the-middle" src="./img/PKE_2/ke_mitm.svg" style="vertical-align:middle;width:50%"/>
+</div>
+<ul>
+<li>Also: Active $A$ may register "bad public keys" and parameters, different setups etc. Since DH is a <em>contributory</em> key exchange (every party contributes values) the contributed values have to be sanity checked to not leak private inputs.</li>
+</ul>
 </div>
 </div>
 </div>
@@ -8750,7 +8888,6 @@ Bob   computes AB = A^b (mod p) = 0xeecd5472861ce550400e32131e7bbb76321741720ee1
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <h3 id="Practical-considerations">Practical considerations<a class="anchor-link" href="#Practical-considerations">¶</a></h3><ul>
-<li>Use a key derviation function (KDF) to get from a uniform (sub-)group element to a uniform bit string usable as secret key in other cryptographic schemes</li>
 <li>Use standardized group parameters to prevent small sub-group attacks<ul>
 <li>Validate each others public key $ 1 &lt; A,B &lt; p-1 $ to prevent forcing small sub-groups</li>
 </ul>
@@ -8759,6 +8896,7 @@ Bob   computes AB = A^b (mod p) = 0xeecd5472861ce550400e32131e7bbb76321741720ee1
 <li>especailly in so-called "semi-static" configuraitons where secret keys are reused across multiple runs/machines</li>
 </ul>
 </li>
+<li>Use a key derviation function (KDF) to get from a uniform (sub-)group element to a uniform bit string usable as secret key in other cryptographic schemes</li>
 </ul>
 </div>
 </div>
